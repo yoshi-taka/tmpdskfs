@@ -1018,7 +1018,8 @@ evict(fd)
 n = fills()
 data = b"C" * p + b"D" * 313
 assert os.pwrite(fd, data, 0) == len(data)
-assert fills() == n
+# First page is aligned; the packed final 313 bytes keep their read.
+assert fills() == n + 1
 assert os.pread(fd, len(data), 0) == data
 evict(fd)
 assert os.pwrite(fd, b"E" * 13, p) == 13

@@ -1911,6 +1911,25 @@ static int tmpdskfs_read_folio(struct file *file, struct folio *folio)
  * backing write happen in writepages, so nothing reaches the device before
  * writeback and a file removed while dirty writes no data at all.
  */
+static bool tmpdskfs_skip_fill(struct folio *folio, loff_t pos, unsigned len)
+{
+	struct inode *inode = folio->mapping->host;
+	u64 off, avail;
+
+	if (pos != folio_pos(folio))
+		return false;
+	if (pos >= i_size_read(inode))
+		return true;
+	/* For packed partial pages the backing filesystem must read the
+	 * neighbours anyway. Keep sequential readahead in that case rather
+	 * than forcing synchronous read/modify/write during writeback. */
+	if (len != folio_size(folio))
+		return false;
+	return !tmpdskfs_extent_run(tmpdskfs_ctx(inode->i_sb),
+				    tmpdskfs_handle(inode), pos, &off, &avail) &&
+	       IS_ALIGNED(off, PAGE_SIZE) && avail >= len;
+}
+
 static int tmpdskfs_write_begin(const struct kiocb *iocb, struct address_space *mapping,
 			       loff_t pos, unsigned len, struct folio **foliop,
 			       void **fsdata)
@@ -1926,9 +1945,7 @@ static int tmpdskfs_write_begin(const struct kiocb *iocb, struct address_space *
 	/* The writer holds i_rwsem. If the copy replaces every live byte
 	 * from the start of this folio, there is nothing to read from disk.
 	 * Leave it !uptodate until write_end sees a complete copy. */
-	if (!folio_test_uptodate(folio) &&
-	    (pos != folio_pos(folio) ||
-	     (len < folio_size(folio) && pos + len < i_size_read(mapping->host)))) {
+	if (!folio_test_uptodate(folio) && !tmpdskfs_skip_fill(folio, pos, len)) {
 		err = tmpdskfs_folio_fill(folio);
 		if (err) {
 			folio_unlock(folio);
