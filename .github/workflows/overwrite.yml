@@ -40,7 +40,7 @@ jobs:
             sudo apt-get install -y -qq "linux-headers-$(uname -r)"
           fi
           src=experiments/rust-freestanding/vfs_probe
-          git fetch --depth=1 origin a21f6bd876fe1714fe3eac0e96fb8c40eee9e540
+          git fetch --depth=1 origin c38c6620c568c01fd18792b3d8d939efaf0e02f7
           for v in base skip; do
             if [[ $v == skip ]]; then git restore --source=FETCH_HEAD -- "$src"; fi
             make -C "$src" clean >/dev/null
