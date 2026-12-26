@@ -1919,12 +1919,16 @@ static int tmpdskfs_write_begin(const struct kiocb *iocb, struct address_space *
 	int err;
 
 	(void)iocb;
-	(void)len;
 	folio = __filemap_get_folio(mapping, pos >> PAGE_SHIFT, FGP_WRITEBEGIN,
 				    mapping_gfp_mask(mapping));
 	if (IS_ERR(folio))
 		return PTR_ERR(folio);
-	if (!folio_test_uptodate(folio)) {
+	/* The writer holds i_rwsem. If the copy replaces every live byte
+	 * from the start of this folio, there is nothing to read from disk.
+	 * Leave it !uptodate until write_end sees a complete copy. */
+	if (!folio_test_uptodate(folio) &&
+	    (pos != folio_pos(folio) ||
+	     (len < folio_size(folio) && pos + len < i_size_read(mapping->host)))) {
 		err = tmpdskfs_folio_fill(folio);
 		if (err) {
 			folio_unlock(folio);
@@ -1945,11 +1949,20 @@ static int tmpdskfs_write_end(const struct kiocb *iocb, struct address_space *ma
 	loff_t end = pos + copied;
 
 	(void)iocb;
-	(void)len;
 	(void)fsdata;
+	if (!folio_test_uptodate(folio)) {
+		/* generic_perform_write reverts the iterator and retries with
+		 * the copied prefix. The retry must preserve the old suffix. */
+		if (unlikely(copied != len)) {
+			folio_unlock(folio);
+			folio_put(folio);
+			return 0;
+		}
+		if (copied < folio_size(folio))
+			folio_zero_segment(folio, copied, folio_size(folio));
+		folio_mark_uptodate(folio);
+	}
 	if (copied) {
-		if (!folio_test_uptodate(folio))
-			folio_mark_uptodate(folio);
 		if (end > i_size_read(inode)) {
 			i_size_write(inode, end);
 			tmpdskfs_ns_set_size(tmpdskfs_ctx(inode->i_sb),
