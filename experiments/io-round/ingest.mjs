@@ -7,7 +7,7 @@ const call=(cmd,...args)=>execFileSync(cmd,args,{encoding:'utf8',timeout:90000})
 const device=call('findmnt','-no','MAJ:MIN','-T',dir);
 assert.equal(call('findmnt','-no','FSTYPE','-T',dir),'ext4');
 const stat=`/sys/dev/block/${device}/stat`;
-const sectors=()=>fs.existsSync(stat)?Number(fs.readFileSync(stat,'utf8').trim().split(/\s+/)[6]):null;
+const sectors=()=>fs.readFileSync(stat,'utf8').trim().split(/\s+/).map(Number);
 const fsync=path=>{
   const fd=fs.openSync(path,'r+');
   try {fs.fsyncSync(fd)} finally {fs.closeSync(fd)}
@@ -50,7 +50,8 @@ for(let rep=0;rep<=5;rep++){
     row.write=t1-t0;
     row.flush=t2-t1;
     row.total=t2-t0;
-    row.deviceBytes=before===null?null:(after-before)*512;
+    row.deviceBytes=(after[6]-before[6])*512;
+    row.writeOps=after[4]-before[4];
     row.alloc=module?fs.statSync(img).blocks*512:Number(call('du','-s','-B1',m).split(/\s+/)[0]);
     if(module) {
       call('./drop',m,'cold');

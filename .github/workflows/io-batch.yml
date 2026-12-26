@@ -40,8 +40,9 @@ jobs:
             sudo apt-get install -y -qq "linux-headers-$(uname -r)"
           fi
           src=experiments/rust-freestanding/vfs_probe
+          git fetch --depth=1 origin c38c6620c568c01fd18792b3d8d939efaf0e02f7
           for v in base batch; do
-            if [[ $v == batch ]]; then git apply experiments/io-round/batch-write.patch; fi
+            if [[ $v == batch ]]; then git restore --source=FETCH_HEAD -- "$src"; fi
             make -C "$src" clean >/dev/null
             make -C "$src" RUST_TARGET="$target" >/dev/null
             cp "$src/tmpdskfs.ko" "$v.ko"
