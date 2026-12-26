@@ -998,6 +998,51 @@ run_mode() {
 }
 
 run_mode direct
+stamp "== buffered overwrite: full coverage, EOF and faulted prefix =="
+insmod "$HERE/tmpdskfs.ko" tmpdskfs_stats_enable=1 || fail "overwrite insmod"
+truncate -s 64M "$RIMG" || fail "overwrite backing"
+mount -t tmpdskfs "$RIMG" "$MNT" || fail "overwrite mount"
+python3 - "$MNT/replace" <<'PY' || fail "overwrite integrity"
+import ctypes as c, mmap, os, sys
+def fills():
+    with open("/sys/module/tmpdskfs/parameters/tmpdskfs_mmap_stats") as f:
+        return int(f.read().split(",")[0])
+def evict(fd):
+    os.fsync(fd)
+    os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+p = mmap.PAGESIZE
+fd = os.open(sys.argv[1], os.O_CREAT | os.O_RDWR, 0o600)
+initial = b"A" * p + b"B" * 313
+assert os.write(fd, initial) == len(initial)
+evict(fd)
+n = fills()
+data = b"C" * p + b"D" * 313
+assert os.pwrite(fd, data, 0) == len(data)
+assert fills() == n
+assert os.pread(fd, len(data), 0) == data
+evict(fd)
+assert os.pwrite(fd, b"E" * 13, p) == 13
+assert os.pread(fd, 313, p) == b"E" * 13 + b"D" * 300
+evict(fd)
+# An invalid second iovec forces the copy to stop part-way through
+# what appeared to be a complete page overwrite.
+class Iov(c.Structure):
+    _fields_ = [("base", c.c_void_p), ("size", c.c_size_t)]
+src = c.create_string_buffer(b"F" * 37)
+vec = (Iov * 2)(Iov(c.addressof(src), 37), Iov(None, p - 37))
+os.lseek(fd, 0, os.SEEK_SET)
+libc = c.CDLL(None, use_errno=True)
+assert libc.writev(fd, vec, 2) == 37, c.get_errno()
+evict(fd)
+assert os.pread(fd, p, 0) == b"F"*37 + b"C"*(p-37)
+assert os.pwrite(fd, b"G" * 313, p) == 313
+os.ftruncate(fd, 2*p)
+assert os.pread(fd, p, p) == b"G" * 313 + bytes(p - 313)
+os.close(fd)
+PY
+umount "$MNT" || fail "overwrite umount"
+rmmod tmpdskfs || fail "overwrite rmmod"
+rm -f "$RIMG"
 stamp "== partial-page packing: disk allocation and neighbor isolation =="
 insmod "$HERE/tmpdskfs.ko" || fail "packed insmod"
 truncate -s 64M "$RIMG" || fail "packed backing"
