@@ -1,0 +1,51 @@
+[17:57:07] == direct: insmod ==
+[17:57:08] == direct: mount ==
+[17:57:08] == direct: create/write ==
+[17:57:08] == direct: writable mmap ==
+[17:57:08] == direct: executable mode ==
+[17:57:08] == direct: write to setuid file ==
+[17:57:08] == direct: timestamp updates ==
+[17:57:08] == direct: hard link ==
+[17:57:08] == direct: O_TMPFILE ==
+[17:57:08] == direct: xattr ==
+[17:57:09] == direct: security xattr ==
+[17:57:09] == direct: overlayfs upper ==
+[17:57:09] == direct: block device backing ==
+[17:57:09] == direct: O_DIRECT ==
+[17:57:09] == direct: symlink ==
+[17:57:09] == direct: drop caches ==
+[17:57:09] == direct: big file ==
+[17:57:09] == direct: cp huge done (7ms) ==
+[17:57:09] == direct: cmp huge done (3ms) ==
+[17:57:09] == direct: range extents ==
+[17:57:09] == direct: many extents ==
+[17:57:09] == direct: fallocate punch ==
+[17:57:09] == direct: delayed allocation ==
+[17:57:09] == direct: fsync no-op ==
+[17:57:09] == direct: migrate_folio compaction ==
+[17:57:10] == direct: punch on unlink ==
+[17:57:10] == direct: punch vs mmap ==
+[17:57:10] == direct: metadata across eviction ==
+[17:57:10] == direct: pre-sized sparse ==
+[17:57:10] == direct: large sparse and offset ==
+[17:57:10] == direct: interleaved direct spans ==
+[17:57:10] == direct: sendfile ==
+[17:57:10] == direct: unlink ==
+[17:57:10] == direct: umount ==
+[17:57:10] == direct: rmmod ==
+[17:57:10] == buffered overwrite: full coverage, EOF and faulted prefix ==
+[17:57:10] == partial-page packing: disk allocation and neighbor isolation ==
+[17:57:10] == disposable: sync while active, discard only at final detach ==
+[17:57:10] == tar batch: truncation, ENOSPC, alignment, long names and links ==
+[17:57:11] == checkpoint: mount 1 (create) ==
+[17:57:11] == checkpoint: mount 2 (clone, private changes) ==
+[17:57:11] == checkpoint: mount 3 (verify isolation) ==
+[17:57:11] == clone: 4 simultaneous mounts ==
+[17:57:11] == clone: unmount half ==
+[17:57:11] == lifecycle: deferred clear/release ==
+[17:57:14] == lifecycle: repeated allocate/clear ==
+[17:57:16] == lifecycle: backlog beyond release capacity ==
+[17:57:22] == direct mmap (default): write/truncate/COW clone consistency ==
+[17:57:22] == COW failure: private backing full ==
+[17:57:23] == normal writer ENOSPC and bulk reclaim ==
+[17:57:23] == storage backends: multi/cpu/mem/block ==

@@ -1,7 +1,7 @@
-name: io-batch
+name: overwrite-disk
 on:
   push:
-    branches: [research/io-batch-27]
+    branches: [research/overwrite-27]
 permissions:
   contents: read
 jobs:
@@ -40,36 +40,21 @@ jobs:
             sudo apt-get install -y -qq "linux-headers-$(uname -r)"
           fi
           src=experiments/rust-freestanding/vfs_probe
-          git fetch --depth=1 origin c38c6620c568c01fd18792b3d8d939efaf0e02f7
-          for v in base batch; do
-            if [[ $v == batch ]]; then git restore --source=FETCH_HEAD -- "$src"; fi
+          git fetch --depth=1 origin a21f6bd876fe1714fe3eac0e96fb8c40eee9e540
+          for v in base skip; do
+            if [[ $v == skip ]]; then git restore --source=FETCH_HEAD -- "$src"; fi
             make -C "$src" clean >/dev/null
             make -C "$src" RUST_TARGET="$target" >/dev/null
             cp "$src/tmpdskfs.ko" "$v.ko"
           done
           sha256sum *.ko >> measures/host
-          gcc -O2 experiments/io-round/drop.c -o drop
-      - name: Make identical archives
+          gcc -O2 -Wall experiments/io-round/overwrite.c -o overwrite
+          sudo "$(which node)" experiments/io-round/overwrite.mjs "$RUNNER_TEMP"
+      - name: VFS tests
         run: |
-          mkdir "$RUNNER_TEMP/project"
-          cd "$RUNNER_TEMP/project"
-          echo '{"name":"io-install","version":"1.0.0","private":true,"dependencies":{"eslint":"9.17.0","webpack":"5.97.1","react":"19.0.0","express":"4.21.2"}}' > package.json
-          npm install --ignore-scripts --no-audit --no-fund
-          sha256sum package-lock.json >> "$GITHUB_WORKSPACE/measures/host"
-          tar cf "$RUNNER_TEMP/npm.tar" node_modules
-          node -e 'const fs=require("fs");for(const [name,sizes] of [["tiny",[53,181,313,501,975]],["mixed",[91,5127,643,11497,811,16499,299,8225]]]){fs.mkdirSync(name);for(let i=0;i<10000;i++){const b=Buffer.alloc(sizes[i%sizes.length],i%251);b.writeUInt32LE(i);fs.writeFileSync(`${name}/${i}`,b)}}'
-          for n in tiny mixed; do tar cf "$RUNNER_TEMP/$n.tar" "$n"; done
-          findmnt -T "$RUNNER_TEMP" >> "$GITHUB_WORKSPACE/measures/host"
-      - name: Measure synchronized disk use on runner
-        run: |
-          sudo "$(which node)" experiments/io-round/ingest.mjs "$RUNNER_TEMP"
-      - name: Check each candidate
-        run: |
-          src=experiments/rust-freestanding/vfs_probe
           target=x86_64-unknown-none
           if [[ $(uname -m) = aarch64 ]]; then target=aarch64-unknown-none-softfloat; fi
-          make -C "$src" clean >/dev/null
-          sudo env RUST_TARGET="$target" PATH="$PATH" HOME="$HOME" bash "$src/run.sh" "$PWD/regression"
+          sudo env RUST_TARGET="$target" PATH="$PATH" HOME="$HOME" bash experiments/rust-freestanding/vfs_probe/run.sh "$PWD/regression"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

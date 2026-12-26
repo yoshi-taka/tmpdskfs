@@ -1,0 +1,65 @@
+name: overwrite-disk
+on:
+  push:
+    branches: [research/overwrite-27]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        rep: [1,2]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: ./
+        id: reference
+        with:
+          mount-point: ${{ runner.temp }}/reference
+          fallback: "false"
+      - name: Keep verified module and build experiments
+        run: |
+          test '${{ steps.reference.outputs.module-origin }}' = bundled
+          node .github/tmpdskfs-action/post.js
+          mkdir measures
+          cp "$RUNNER_TEMP"/tmpdskfs-module/*.ko bundled.ko
+          uname -a | tee measures/host
+          target=x86_64-unknown-none
+          if [[ $(uname -m) = aarch64 ]]; then target=aarch64-unknown-none-softfloat; fi
+          rustup target add "$target"
+          if [[ ! -d /lib/modules/$(uname -r)/build ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq "linux-headers-$(uname -r)"
+          fi
+          src=experiments/rust-freestanding/vfs_probe
+          git fetch --depth=1 origin c38c6620c568c01fd18792b3d8d939efaf0e02f7
+          for v in base skip; do
+            if [[ $v == skip ]]; then git restore --source=FETCH_HEAD -- "$src"; fi
+            make -C "$src" clean >/dev/null
+            make -C "$src" RUST_TARGET="$target" >/dev/null
+            cp "$src/tmpdskfs.ko" "$v.ko"
+          done
+          sha256sum *.ko >> measures/host
+          gcc -O2 -Wall experiments/io-round/overwrite.c -o overwrite
+          sudo "$(which node)" experiments/io-round/overwrite.mjs "$RUNNER_TEMP"
+      - name: VFS tests
+        run: |
+          target=x86_64-unknown-none
+          if [[ $(uname -m) = aarch64 ]]; then target=aarch64-unknown-none-softfloat; fi
+          sudo env RUST_TARGET="$target" PATH="$PATH" HOME="$HOME" bash experiments/rust-freestanding/vfs_probe/run.sh "$PWD/regression"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.runner }}-${{ matrix.rep }}
+          path: |
+            measures/
+            regression/progress.txt
+            regression/kernel-errors.txt

@@ -1,0 +1,7 @@
+Linux ip-10-0-139-152 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+047ba57be58540178ca2ceed684568305136dc9c2b2b1196f87bb476cc623cec  base.ko
+1524c96f6e99f731572712fb0568abc51859238a7a45fb3b8d5a292a4c6234dd  batch.ko
+076db9090883c53d726c73a6dfa120a64a78f8873d7059a142608622756ad4a1  bundled.ko
+6cf585f82ffa24b4d5a8455950871ce76d356df4ee8e61f450a9817ece0ea716  package-lock.json
+TARGET SOURCE               FSTYPE OPTIONS
+/      /dev/mapper/cow-root ext4   rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback
