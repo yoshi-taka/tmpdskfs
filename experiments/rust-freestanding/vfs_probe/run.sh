@@ -1075,6 +1075,56 @@ done
 rmmod tmpdskfs || fail "disposable rmmod"
 # Capture now: later lifecycle churn can rotate the dmesg ring.
 
+stamp "== tar batch: truncation, ENOSPC, alignment, long names and links =="
+TROOT=$(mktemp -d) || fail "tar scratch"
+mkdir "$TROOT/limited"
+python3 - "$TROOT" <<'PY' || fail "build tar fixtures"
+import io, sys, tarfile
+root = sys.argv[1]
+with tarfile.open(root + "/data.tar", "w", format=tarfile.GNU_FORMAT) as t:
+    for i, n in enumerate([3, 0, 11, 55, 5001, 123, 65535, 65536, 65537, 17]):
+        info = tarfile.TarInfo("x"*120 if i == 3 else str(i))
+        info.size = n
+        t.addfile(info, io.BytesIO(bytes([i+1])*n))
+        if i == 4:
+            link = tarfile.TarInfo("link")
+            link.type = tarfile.SYMTYPE
+            link.linkname = "x"*120
+            t.addfile(link)
+with open(root+"/data.tar","rb") as f, open(root+"/short.tar","wb") as out:
+    out.write(f.read(2048+5))  # only 5 of 11 bytes in the third member
+with tarfile.open(root+"/full.tar","w") as t:
+    for i in range(16):
+        info = tarfile.TarInfo(str(i))
+        info.size = 1024
+        t.addfile(info, io.BytesIO(b"Z"*1024))
+PY
+insmod "$HERE/tmpdskfs.ko" || fail "tar insmod"
+mount -t tmpfs -o size=4k tmpfs "$TROOT/limited" || fail "tar limited mount"
+if mount -t tmpdskfs -o build="$TROOT/full.tar" "$TROOT/limited/img" "$MNT"; then
+	fail "tar final flush ENOSPC ignored"
+fi
+umount "$TROOT/limited" || fail "tar limited umount"
+if mount -t tmpdskfs -o build="$TROOT/short.tar" "$TROOT/bad" "$MNT"; then
+	fail "tar short payload accepted"
+fi
+[ "$(cat /sys/module/tmpdskfs/parameters/tmpdskfs_live_ctx)" = 0 ] || fail "tar failed mount leaked"
+mount -t tmpdskfs -o build="$TROOT/data.tar" "$TROOT/good" "$MNT" || fail "tar retry"
+python3 - "$TROOT/data.tar" "$MNT" <<'PY' || fail "tar batch contents"
+import os, sys, tarfile
+with tarfile.open(sys.argv[1]) as t:
+    for info in t:
+        path = os.path.join(sys.argv[2],info.name)
+        if info.issym():
+            assert os.readlink(path)==info.linkname
+        else:
+            with open(path,"rb") as f:
+                assert f.read()==t.extractfile(info).read(), info.name
+PY
+umount "$MNT" || fail "tar umount"
+rmmod tmpdskfs || fail "tar rmmod"
+rm -rf "$TROOT"
+
 # Checkpoint: mount 1 creates and saves. Later mounts are clones: they see the
 # saved state, may change it privately, and never write the base back.
 stamp "== checkpoint: mount 1 (create) =="

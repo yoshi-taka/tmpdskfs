@@ -3314,8 +3314,32 @@ static int tmpdskfs_tar_split(const char *path, char *parent, size_t pcap,
 	return *nlen ? 0 : -EINVAL;
 }
 
+#define TMPDSKFS_TAR_BYTES 65536
+
+/* The mount is private until ingest succeeds. Reuse its input buffer to
+ * assemble adjacent payloads, keeping the existing per-file disk offsets. */
+struct tmpdskfs_tar_batch {
+	u8 *buf;
+	u64 start;
+	size_t used;
+};
+
+static int tmpdskfs_tar_flush(u32 ctx, struct tmpdskfs_tar_batch *b)
+{
+	ssize_t n;
+
+	if (!b->used)
+		return 0;
+	n = tmpdskfs_backing_write_kbuf(tmpdskfs_mount_of(ctx), b->start,
+				       b->buf, b->used);
+	if (n != (ssize_t)b->used)
+		return n < 0 ? (int)n : -EIO;
+	b->used = 0;
+	return 0;
+}
+
 static int tmpdskfs_tar_file(u32 ctx, const char *path, u32 mode, u64 size,
-			   struct file *f, loff_t *pos, u8 *buf, size_t bcap)
+			   struct file *f, loff_t *pos, struct tmpdskfs_tar_batch *b)
 {
 	char parent[512];
 	const char *name;
@@ -3340,15 +3364,57 @@ static int tmpdskfs_tar_file(u32 ctx, const char *path, u32 mode, u64 size,
 	r = tmpdskfs_ns_set_aux(ctx, ino, (u64)h + 1);
 	if (r)
 		return (int)r;
+	if (size && size <= TMPDSKFS_TAR_BYTES) {
+		u64 off, len;
+		u32 count = 0;
+		u8 fresh;
+		size_t at = ALIGN(b->used, 8);
+
+		/* A newly created handle has no extents. No other writer is
+		 * visible. At most seven padding bytes separate packed runs. */
+		r = tmpdskfs_write_prepare(ctx, h, 0, size, &off, &len, &fresh,
+					   1, &count);
+		if (r < 0)
+			return (int)r;
+		if (count != 1 || !fresh || len != size)
+			return -EIO;
+		if (b->used && (off != b->start + at ||
+				at + size > TMPDSKFS_TAR_BYTES)) {
+			r = tmpdskfs_tar_flush(ctx, b);
+			if (r)
+				return (int)r;
+			at = 0;
+		}
+		if (!b->used)
+			b->start = off;
+		memset(b->buf + b->used, 0, at - b->used);
+		while (done < size) {
+			ssize_t n = kernel_read(f, b->buf + at + done, size - done, pos);
+
+			if (n <= 0)
+				return -EIO;
+			done += n;
+		}
+		b->used = at + size;
+		*pos += (512 - size % 512) % 512;
+		/* This also sets the file size. A failed flush cancels mount
+		 * and destroys the entire private context before publication. */
+		return (int)tmpdskfs_write_commit(ctx, h, ino, 0, off, size);
+	}
+	if (size) {
+		r = tmpdskfs_tar_flush(ctx, b);
+		if (r)
+			return (int)r;
+	}
 	while (done < size) {
-		size_t want = min_t(u64, size - done, bcap);
-		ssize_t got = kernel_read(f, buf, want, pos);
+		size_t want = min_t(u64, size - done, TMPDSKFS_TAR_BYTES);
+		ssize_t got = kernel_read(f, b->buf, want, pos);
 		ssize_t w;
 
 		if (got <= 0)
 			return -EIO;
 		w = tmpdskfs_write_kbuf_direct(tmpdskfs_mount_of(ctx), ctx, h, ino,
-					     done, buf, got);
+					     done, b->buf, got);
 		if (w != got)
 			return -EIO;
 		done += got;
@@ -3415,7 +3481,8 @@ static int tmpdskfs_tar_hardlink(u32 ctx, const char *path, const char *target)
 static int tmpdskfs_ingest_tar(u32 ctx, const char *tar_path)
 {
 	struct file *f;
-	u8 *hdr = NULL, *buf = NULL;
+	struct tmpdskfs_tar_batch batch = {};
+	u8 *hdr;
 	char *longname = NULL, *longlink = NULL;
 	loff_t pos = 0;
 	int err = 0;
@@ -3424,8 +3491,8 @@ static int tmpdskfs_ingest_tar(u32 ctx, const char *tar_path)
 	if (IS_ERR(f))
 		return PTR_ERR(f);
 	hdr = kmalloc(512, GFP_KERNEL);
-	buf = kmalloc(65536, GFP_KERNEL);
-	if (!hdr || !buf) {
+	batch.buf = kmalloc(TMPDSKFS_TAR_BYTES, GFP_KERNEL);
+	if (!hdr || !batch.buf) {
 		err = -ENOMEM;
 		goto out;
 	}
@@ -3443,14 +3510,21 @@ static int tmpdskfs_ingest_tar(u32 ctx, const char *tar_path)
 		if (type == 'L' || type == 'K') {
 			char **slot = type == 'L' ? &longname : &longlink;
 
+			err = tmpdskfs_tar_flush(ctx, &batch);
+			if (err)
+				break;
 			kfree(*slot);
 			*slot = NULL;
-			if (size && size < 65536) {
-				if (kernel_read(f, buf, size, &pos) != (ssize_t)size) {
+			if (size && size < TMPDSKFS_TAR_BYTES) {
+				if (kernel_read(f, batch.buf, size, &pos) != (ssize_t)size) {
 					err = -EIO;
 					break;
 				}
-				*slot = kstrndup((char *)buf, size, GFP_KERNEL);
+				*slot = kstrndup((char *)batch.buf, size, GFP_KERNEL);
+				if (!*slot) {
+					err = -ENOMEM;
+					break;
+				}
 			} else {
 				pos += size;
 			}
@@ -3493,10 +3567,13 @@ static int tmpdskfs_ingest_tar(u32 ctx, const char *tar_path)
 			tmpdskfs_tar_walk(ctx, p, true, mode);
 			pos += size + pad;
 		} else if (type == '0' || type == 0 || type == '7') {
-			err = tmpdskfs_tar_file(ctx, p, mode, size, f, &pos, buf, 65536);
+			err = tmpdskfs_tar_file(ctx, p, mode, size, f, &pos, &batch);
 			if (err)
 				break;
 		} else if (type == '2') {
+			err = tmpdskfs_tar_flush(ctx, &batch);
+			if (err)
+				break;
 			err = tmpdskfs_tar_symlink(ctx, p, mode, link);
 			if (err)
 				break;
@@ -3510,9 +3587,11 @@ static int tmpdskfs_ingest_tar(u32 ctx, const char *tar_path)
 			pos += size + pad;
 		}
 	}
+	if (!err)
+		err = tmpdskfs_tar_flush(ctx, &batch);
 out:
 	kfree(hdr);
-	kfree(buf);
+	kfree(batch.buf);
 	kfree(longname);
 	kfree(longlink);
 	filp_close(f, NULL);
