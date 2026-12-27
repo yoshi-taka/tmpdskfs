@@ -1,0 +1,9 @@
+base
+sparse allocated 262144
+partial writeback folios, bytes 256 1048576
+candidate
+sparse allocated 262144
+partial writeback folios, bytes 256 1048576
+large_folios
+sparse allocated 262144
+partial writeback folios, bytes 256 16777216
