@@ -32,7 +32,7 @@ Core mutex 分割は製品経路に含めていません。
   Core に置かない。Core は Linux 固有処理を持たない。
 - **OS 固有 Adapter** — `experiments/rust-freestanding/vfs_probe` の C shim。
   VFS の inode/dentry/file 操作、backing file の page cache / writeback、
-  mmap fault、kernel chunk registry を担当する。Rust の freestanding
+  mmap fault、カーネル側のチャンク割り当てと総数制限を担当する。Rust の freestanding
   `no_std` object を kernel module にリンクする。
 - **single backing** — workspace のデータは 1 本の backing file に置く。
   checkpoint は共有 base image として読み取り専用で使い、clone の書き込みは
