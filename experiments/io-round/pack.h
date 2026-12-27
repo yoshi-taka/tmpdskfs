@@ -4,6 +4,11 @@
 #define SNAP 16384
 #define GROUP 256
 #define CAP 65536
+struct piece { u32 h, len, at; int rc; };
+extern s64 pack_reserve(u32, const struct piece *, size_t);
+extern void pack_commit(u32, struct piece *, size_t, u64, size_t);
+static bool many;
+module_param(many, bool, 0444);
 static unsigned int width = GROUP;
 module_param(width, uint, 0444);
 static unsigned long groups, members, submitted;
@@ -16,6 +21,7 @@ struct pack_entry {
 	size_t at, len;
 };
 struct pack {
+	struct piece pieces[GROUP];
 	struct pack_entry e[GROUP];
 	u64 start;
 	size_t used, nr;
@@ -28,6 +34,14 @@ static int drain_pack(struct tmpdskfs_mount *m, struct pack *p)
 	int err = 0;
 	if (!p->nr)
 		return 0;
+	if (many) {
+		s64 off = pack_reserve(m->ctx, p->pieces, p->nr);
+		if (off < 0) {
+			err = off;
+			goto finish;
+		}
+		p->start = off;
+	}
 	if (tmpdskfs_stats_enabled) {
 		groups++;
 		members += p->nr;
@@ -42,15 +56,19 @@ static int drain_pack(struct tmpdskfs_mount *m, struct pack *p)
 		}
 		done += n;
 	}
+	if (many)
+		pack_commit(m->ctx, p->pieces, p->nr, p->start, done);
+finish:
 	for (i = 0; i < p->nr; i++) {
 		struct pack_entry *e = &p->e[i];
 		struct inode *in = e->inode;
 		struct address_space *map = in->i_mapping;
-		int rc = done < e->at + e->len ? err :
+		int rc = done < e->at + e->len ? err : many ? p->pieces[i].rc :
 			tmpdskfs_write_commit(m->ctx, tmpdskfs_handle(in),
 					in->i_ino, 0, p->start + e->at, e->len);
 		if (rc) {
-			mapping_set_error(map, rc);
+			if (rc != -EAGAIN)
+				mapping_set_error(map, rc);
 			if (!err)
 				err = rc;
 		}
@@ -74,7 +92,7 @@ static int drain_pack(struct tmpdskfs_mount *m, struct pack *p)
 		inode_unlock(in);
 	}
 	p->nr = p->used = 0;
-	return err;
+	return err == -EAGAIN ? 0 : err;
 }
 
 static int collect_one(struct tmpdskfs_mount *m, struct pack *p, struct inode *in)
@@ -91,7 +109,7 @@ static int collect_one(struct tmpdskfs_mount *m, struct pack *p, struct inode *i
 	if (!inode_trylock(in))
 		return 0;
 	size = i_size_read(in);
-	if (!in->i_nlink || !size || size > PAGE_SIZE || mapping_mapped(map))
+	if (!in->i_nlink || !size || size > PAGE_SIZE || (many && size > 4088) || mapping_mapped(map))
 		goto skip;
 #ifdef TINY_PACK
 	if (READ_ONCE(map->i_private_data)) {
@@ -111,13 +129,16 @@ static int collect_one(struct tmpdskfs_mount *m, struct pack *p, struct inode *i
 			goto release;
 		src = folio_address(f);
 	}
-	r = tmpdskfs_write_prepare(m->ctx, tmpdskfs_handle(in), 0, size,
+	off = 0;
+	if (!many) {
+		r = tmpdskfs_write_prepare(m->ctx, tmpdskfs_handle(in), 0, size,
 					&off, &len, &fresh, 1, &cnt);
-	if (r != size || cnt != 1 || !fresh || len != size)
-		goto release;
+		if (r != size || cnt != 1 || !fresh || len != size)
+			goto release;
+	}
 	at = ALIGN(p->used, 8);
 	if (p->nr && (p->nr >= min_t(unsigned int, width, GROUP) ||
-		      p->start + at != off || at + size > CAP)) {
+		      (!many && p->start + at != off) || at + size > CAP)) {
 		err = drain_pack(m, p);
 		if (err)
 			goto release;
@@ -133,6 +154,8 @@ static int collect_one(struct tmpdskfs_mount *m, struct pack *p, struct inode *i
 	memset(p->buf + p->used, 0, at - p->used);
 	memcpy(p->buf + at, src, size);
 	p->used = at + size;
+	if (many)
+		p->pieces[p->nr] = (struct piece){tmpdskfs_handle(in), size, at, -EIO};
 	p->e[p->nr++] = (struct pack_entry){in, f, at, size};
 	return 0;
 release:

@@ -3,7 +3,7 @@ d=$(mktemp -d "$1/full.XXXXXX")
 mkdir "$d/m" "$d/host"
 mount -t tmpfs -o size=4M tmpfs "$d/host"
 for mode in pack tiny arena; do
-  if [[ $mode == arena ]]; then insmod ./tiny.ko arena=1; else insmod "./$mode.ko"; fi
+  if [[ $mode == arena ]]; then insmod ./tiny.ko arena=1 many=1; else insmod "./$mode.ko" many=1; fi
   img=$d/host/img
   truncate -s 8M "$img"
   dd if=/dev/zero of="$d/host/fill" bs=4096 count=1022 status=none

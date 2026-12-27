@@ -6,9 +6,9 @@ const tmp=process.argv[2],dir=fs.mkdtempSync(tmp+'/pairs-'),m=dir+'/m',img=dir+'
 fs.mkdirSync(m);
 const run=(cmd,...args)=>execFileSync(cmd,args,{encoding:'utf8',timeout:120000,maxBuffer:8e6}).trim();
 const param=k=>fs.readFileSync('/sys/module/tmpdskfs/parameters/'+k,'utf8').trim();
-const modes=['bundled','base','rc','ext4','tmpfs','pack','single','tiny','arena','combined','both'];
+const modes=['bundled','base','rc','ext4','tmpfs','pack','bulk','dense','shared','combined','both'];
 const cases=['501','half','churn','tar','ci','edit','read','4096'];
-const parameters={pack:['pack'],single:['pack','width=1'],tiny:['tiny'],arena:['tiny','arena=1'],combined:['tiny'],both:['tiny','arena=1']};
+const parameters={pack:['pack'],bulk:['pack','many=1'],dense:['tiny','many=1'],shared:['tiny','many=1','arena=1'],combined:['tiny'],both:['tiny','arena=1']};
 const blocks=()=>fs.statSync(img).blocks*512;
 const now=()=>performance.now();
 const env=['--offline','--cache',tmp+'/cache','--ignore-scripts','--no-audit','--no-fund'];
@@ -19,7 +19,7 @@ for(let rep=1;rep<=5;rep++){
   for(const {test,mode,trace=false} of order){
     const mod=!['ext4','tmpfs'].includes(mode),type=mode==='rc'?'rustfs':'tmpdskfs';
     const row={test,mode,rep,trace};
-    const pack=['pack','single','combined','both'].includes(mode);
+    const pack=mode in parameters;
     const [ko,...args]=parameters[mode]??[mode];
     if(mod){
       run('truncate','-s','4G',img);

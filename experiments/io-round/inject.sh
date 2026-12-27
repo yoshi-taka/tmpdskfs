@@ -1,5 +1,6 @@
 set -eu
 src=experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+cat experiments/io-round/many.rs >> "${src%/*}/vfs_probe_rust.rs"
 if [[ $1 == tiny ]]; then
   git apply experiments/io-round/revise.patch
   sed -i '

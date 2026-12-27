@@ -70,6 +70,7 @@ jobs:
           )
           sudo bash experiments/io-round/full-pack.sh "$RUNNER_TEMP" | tee measures/check
           sudo env PATH="$PATH" node experiments/io-round/packed.mjs "$RUNNER_TEMP"
+          sudo bash experiments/io-round/pack-memory.sh "$RUNNER_TEMP" | tee measures/limited
           sudo env RUST_TARGET="$target" PATH="$PATH" HOME="$HOME" bash "$src/run.sh" "$PWD/regression"
       - uses: actions/upload-artifact@v4
         if: always()
