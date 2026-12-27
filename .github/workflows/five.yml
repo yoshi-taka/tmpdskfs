@@ -40,28 +40,17 @@ jobs:
             sudo apt-get install -y -qq "linux-headers-$(uname -r)"
           fi
           src=experiments/rust-freestanding/vfs_probe
-          for v in base candidate; do
-            if [[ $v == candidate ]]; then git apply experiments/io-round/stream.patch; fi
+          for v in trial base candidate; do
+            git restore "$src/vfs_probe_main.c"
+            if [[ $v == trial ]]; then git apply experiments/io-round/five.patch; fi
+            if [[ $v == candidate ]]; then git apply experiments/io-round/wait.patch; fi
             make -C "$src" clean >/dev/null
             make -C "$src" RUST_TARGET="$target" >/dev/null
             cp "$src/tmpdskfs.ko" "$v.ko"
           done
           sha256sum *.ko >> measures/host
           gcc -Wall -O2 experiments/io-round/five.c -o five
-          sudo "$(which node)" experiments/io-round/stream.mjs "$RUNNER_TEMP"
-          mkdir "$RUNNER_TEMP/edits"
-          for v in base candidate large_folios; do
-            ko=$v
-            opt=defaults
-            if [[ $v == large_folios ]]; then ko=candidate; opt=$v; fi
-            echo "$v" | tee -a measures/check
-            truncate -s 4G "$RUNNER_TEMP/$v.img"
-            sudo insmod "./$ko.ko" tmpdskfs_stats_enable=1
-            sudo mount -t tmpdskfs -o "$opt" "$RUNNER_TEMP/$v.img" "$RUNNER_TEMP/edits"
-            sudo python3 experiments/io-round/boundaries.py "$RUNNER_TEMP/edits" "$RUNNER_TEMP/$v.img" | tee -a measures/check
-            sudo umount "$RUNNER_TEMP/edits"
-            sudo rmmod tmpdskfs
-          done
+          sudo "$(which node)" experiments/io-round/wait.mjs "$RUNNER_TEMP"
           sudo env RUST_TARGET="$target" PATH="$PATH" HOME="$HOME" bash "$src/run.sh" "$PWD/regression"
       - uses: actions/upload-artifact@v4
         if: always()

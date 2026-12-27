@@ -1,0 +1,85 @@
+# 読み込み・同期・連続書き込みの比較
+
+対象は Linux の tmpdskfs VFS。比較元は `c38c662`。`base` はソースから
+ビルドし、`bundled` は GitHub Action で検証済みの同梱モジュールを取り出す。
+各テストで新しいマウントと 4 GiB の sparse backing を使う。ext4 は
+runner 上のディレクトリ、tmpfs は個別に新規マウント。runner の kernel と
+モジュールの SHA-256 は各 `host` に記録する。
+
+## 試験内容
+
+`69f5da2` の `five.mjs` で各案を個別に比較する。`five.patch` の
+`trial` は実験専用のモジュールパラメータ。`folio.patch` は別ビルド。
+
+| 対象 | 試験 |
+|---|---|
+| clean | 書き戻し後、mapping にページがあれば `filemap_read` を使用 |
+| wait | tmpdskfs と保存先の両方で書き戻しを待ち、後者の `vfs_fsync_range` を省略 |
+| noop | 既存の `tmpdskfs_fsync_noop=1`。書き戻しも待たない |
+| time | 通常ファイルの保存先に `O_NOATIME` と `FMODE_NOCMTIME` を指定 |
+| size | `i_size` は各 folio で更新し、名前空間への反映を `generic_perform_write` 後に集約 |
+| folio | 4 KiB ページの最大 order 4、書き込み長に応じて要求 |
+| hint | checkpoint clone の保存先先頭 16 MiB に `WILLNEED` |
+| ra | tmpdskfs 側の `filemap_read` で各 open の readahead を使用 |
+
+- `tree`: 501 bytes のファイルを4,096件作成し、同期後に open・read・比較・close
+  を8周。`evict` は tmpdskfs 側にだけ DONTNEED を要求してから同じ処理。
+  `warm` のミリ秒差を 32,768 で割って1回分に換算する。
+- `seq`: 1 MiB × 64 回の write、同期、全バイトの読み戻し。`cpu` は
+  書き込みプロセスの CPU 時間で、非同期のカーネル処理は含めない。
+- `sync`: 4 KiB の上書きと fsync を100回。最後のページを検証する。
+  `wait` はジャーナルのコミットや電源断時の耐久性を保証しない。
+- `restore`: 64 MiB を checkpoint 化。保存先に DONTNEED を要求し、
+  clone マウント開始から先頭 4 KiB (`p`) または全体 (`v`) の検証完了まで。
+  ext4 と tmpfs ではマウント済みファイルを読む。`pbytes` と `vbytes`
+  はデバイスのセクタ差分で、runner の他の処理も含む。
+
+`c743293` の `check.mjs` は `b51a398` を `candidate` とする。clean の
+利用を1ページ以内のファイルに絞り、size と併用。SQLite の `DELETE` +
+`synchronous=FULL` で50トランザクションを実行し、再オープン後に整合性と
+全レコードを確認する。npm は依存ツリーを tar 展開し同期した後、再アーカイブ
+時間と元ファイルとの差分を確認する。npm のインストール時間は含まない。
+
+`750786b` は `boundaries.py` で512回の書き込み・サイズ変更・mmap・穴あけを
+メモリ上の正解と照合する。さらに疎ファイルの mmap 更新でのディスク割り当てと、
+32 MiB 書いた後に256か所を1 byte ずつ変更したときの書き戻し量を測る。
+この試験の `folio` は `candidate` に large folio を追加したもの。
+
+## 初回の結果
+
+[52067905344](https://github.com/yoshi-taka/tmpdskfs/actions/runs/52067905344)
+の `screen/`。4台で全計測が終わった後、large folio ビルドの回帰試験が
+4台とも `assert fills() == n + 1` で停止。次表は候補選別用の値であり、
+このビルドは不採用。Linux 7.0.0-1020-azure と 7.0.0-1018-aws。
+
+| 対象 | 指標 | x86_64 | arm64 |
+|---|---|---:|---:|
+| clean | 501 bytes の open/read/close | −5.78% | −0.55% |
+| clean | 64 MiB の再読込 | +15.32% | +73.62% |
+| wait | 上書き＋fsync 100回 | −15.93% | −14.49% |
+| noop | 同上 | −95.57% | −98.02% |
+| time | 同上 | −11.89% | −9.97% |
+| time | 501 bytes の open/read/close | −0.99% | −2.60% |
+| size | 64 MiB 書き込み CPU | −3.04% | −2.61% |
+| folio | 同上 | −56.30% | −62.90% |
+| hint | 復元＋先頭 4 KiB | +5.34% | +31.61% |
+| hint | 復元＋全体 | +0.25% | +0.26% |
+| ra | 復元＋全体 | +28.47% | +11.71% |
+
+clean の1回当たりの短縮幅はペア差の中央値で 0.074 / 0.008 µs。
+wait は各100回のデバイス書き込み量が中央値 400 KiB、noop は 0。
+hint では先頭だけの読み込みで 16 KiB → 1,088 / 1,152 KiB に増えた。
+time は保存先の時刻更新を省くため、外部から確認できるファイルの意味が変わる。
+
+`9289bb0` の再試験では、`write_begin` に渡る要求長が実際の folio より
+長くても、ページ全体を覆い、かつ保存先の連続領域がその folio を覆えば、
+上書き前の読み出しを省略する。既存の読み込み回数の判定は維持し、既定と
+`large_folios` の両モードで検証する。
+
+## 集計
+
+各アーキテクチャ2台、各5反復。順序は各反復でシャッフルし、同じ runner の
+同じ反復で基準値と比較する。`report.mjs` の表示は中央値（対 base 比の変化率の
+中央値、短縮した回数）。時間は ms、容量は bytes。`total` は補助プロセスの起動を
+含み、tree・seq・npm は `sync -f` とモジュールの場合は保存先の `fsync` まで。
+PMU、SSD 内部の物理書き込み量、電源断時の復旧は測定対象外。
