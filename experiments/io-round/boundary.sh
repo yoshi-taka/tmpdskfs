@@ -1,14 +1,14 @@
 set -euo pipefail
 d=$(mktemp -d "$1/range.XXXXXX")
 mkdir "$d/m"
-for variant in base fresh candidate; do
+for variant in base "${2:-fresh}" candidate; do
   insmod "./$variant.ko" tmpdskfs_stats_enable=1
   for test in range mmap splice fsync; do
     truncate -s 1G "$d/img"
     mount -t tmpdskfs "$d/img" "$d/m"
-    python3 - "$d/m" "$d/img" "$variant" "$test" <<'PY'
+    python3 - "$d/m" "$d/img" "$variant" "$test" "${2:-fresh}" <<'PY'
 import ctypes,os,mmap,sys,json
-root,img,mode,test=sys.argv[1:]
+root,img,mode,test,control=sys.argv[1:]
 os.chdir(root)
 payload=b"A"*501
 out=dict(mode=mode,test=test)
@@ -38,7 +38,7 @@ with open("new","w+b",buffering=0) as f:
     except OSError as ex:
         out.update(ok=False,errno=ex.errno)
     out["blocks"]=os.stat(img).st_blocks
-    if mode!="candidate": assert out["ok"],out
+    if mode!="candidate" or (test!="range" and control=="dirty"): assert out["ok"],out
 print(json.dumps(out))
 os.unlink("new")
 PY

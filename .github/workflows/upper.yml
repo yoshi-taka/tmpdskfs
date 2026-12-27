@@ -47,10 +47,10 @@ jobs:
           git archive 10fa4256558b26f9528bc6965a2c5fcfa18aca11 experiments | tar xf - -C rc
           make -C "rc/$src" RUST_TARGET="$target" >/dev/null
           cp "rc/$src/rustfs_probe.ko" rc.ko
-          for v in base candidate fresh; do
+          for v in base candidate dirty; do
             git restore -- "$src"
-            if [[ $v == candidate ]]; then git apply experiments/io-round/inode.patch; fi
-            if [[ $v == fresh ]]; then git apply experiments/io-round/fresh.patch; fi
+            if [[ $v == candidate ]]; then git apply experiments/io-round/revise.patch; fi
+            if [[ $v == dirty ]]; then head -15 experiments/io-round/light.patch | git apply; fi
             make -C "$src" clean >/dev/null
             make -C "$src" RUST_TARGET="$target" >/dev/null
             cp "$src/tmpdskfs.ko" "$v.ko"
@@ -69,7 +69,7 @@ jobs:
             npm -v >> "$GITHUB_WORKSPACE/measures/host"
             npm ci --cache "$RUNNER_TEMP/cache" --offline --ignore-scripts --no-audit --no-fund
           )
-          sudo bash experiments/io-round/boundary.sh "$RUNNER_TEMP" | tee measures/boundaries.jsonl
+          sudo bash experiments/io-round/boundary.sh "$RUNNER_TEMP" dirty | tee measures/boundaries.jsonl
           sudo env PATH="$PATH" node experiments/io-round/causal.mjs "$RUNNER_TEMP"
           sudo bash experiments/io-round/memory.sh "$RUNNER_TEMP" limited | tee measures/limited
           sudo env RUST_TARGET="$target" PATH="$PATH" HOME="$HOME" bash "$src/run.sh" "$PWD/regression"

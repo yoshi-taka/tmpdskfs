@@ -1,0 +1,259 @@
+diff --git a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+index 1836019..809ef60 100644
+--- a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
++++ b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+@@ -1235,6 +1235,100 @@ static int tmpdskfs_dio_prepare(struct inode *inode, loff_t start, loff_t end)
+ 					    end >> PAGE_SHIFT);
+ }
+ 
++/* Research probe for a fresh sequential file on a private CI test mount.
++ * No mapped, direct or concurrent modifications to the same file. Not for
++ * production: inode dirty accounting is not folio dirty accounting. */
++static unsigned int limit = 1024;
++static bool page_bytes;
++module_param(limit, uint, 0444);
++module_param(page_bytes, bool, 0444);
++static int tmpdskfs_write_range_direct(struct tmpdskfs_mount *, u32, u32,
++				       u64, u64, struct iov_iter *, size_t *);
++
++static int tiny_flush(struct inode *inode)
++{
++	struct address_space *map = inode->i_mapping;
++	struct iov_iter iter;
++	struct kvec v;
++	size_t done = 0;
++	int err = 0;
++
++	if (!READ_ONCE(map->i_private_data))
++		return 0;
++	filemap_invalidate_lock(map);
++	v.iov_base = map->i_private_data;
++	if (v.iov_base) {
++		v.iov_len = i_size_read(inode);
++		iov_iter_kvec(&iter, ITER_SOURCE, &v, 1, v.iov_len);
++		err = tmpdskfs_write_range_direct(inode->i_sb->s_fs_info,
++			tmpdskfs_ctx(inode->i_sb), tmpdskfs_handle(inode),
++			inode->i_ino, 0, &iter, &done);
++		if (!err && done != v.iov_len)
++			err = -EIO;
++		if (!err) {
++			kfree(v.iov_base);
++			WRITE_ONCE(map->i_private_data, NULL);
++		} else {
++			mapping_set_error(map, err);
++		}
++	}
++	filemap_invalidate_unlock(map);
++	return err;
++}
++
++/* On a second modification transfer ownership to an ordinary dirty folio. */
++static int tiny_promote(struct inode *inode)
++{
++	struct address_space *map = inode->i_mapping;
++	struct folio *folio;
++	int err = 0;
++
++	if (!READ_ONCE(map->i_private_data))
++		return 0;
++	filemap_invalidate_lock(map);
++	if (map->i_private_data) {
++		size_t len = i_size_read(inode);
++		folio = __filemap_get_folio(map, 0, FGP_WRITEBEGIN, mapping_gfp_mask(map));
++		if (IS_ERR(folio)) {
++			err = PTR_ERR(folio);
++		} else {
++			memcpy(folio_address(folio), map->i_private_data, len);
++			folio_zero_segment(folio, len, folio_size(folio));
++			flush_dcache_folio(folio);
++			folio_mark_uptodate(folio);
++			folio_mark_dirty(folio);
++			kfree(map->i_private_data);
++			WRITE_ONCE(map->i_private_data, NULL);
++			folio_unlock(folio);
++			folio_put(folio);
++		}
++	}
++	filemap_invalidate_unlock(map);
++	return err;
++}
++
++/* Snapshot before touching user memory: a user fault can re-enter the FS. */
++static noinline ssize_t tiny_read(struct kiocb *iocb, struct iov_iter *to)
++{
++	struct address_space *map = iocb->ki_filp->f_mapping;
++	unsigned char bytes[1024];
++	loff_t size, pos = iocb->ki_pos;
++	size_t n = 0;
++
++	filemap_invalidate_lock_shared(map);
++	size = i_size_read(map->host);
++	if (map->i_private_data && pos < size && size <= sizeof(bytes)) {
++		n = min_t(size_t, size - pos, iov_iter_count(to));
++		memcpy(bytes, (u8 *)map->i_private_data + pos, n);
++	}
++	filemap_invalidate_unlock_shared(map);
++	if (!n)
++		return 0;
++	n = copy_to_iter(bytes, n, to);
++	iocb->ki_pos += n;
++	return n ? (ssize_t)n : -EFAULT;
++}
++
+ static ssize_t tmpdskfs_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ {
+ 	struct inode *inode = file_inode(iocb->ki_filp);
+@@ -1245,6 +1339,17 @@ static ssize_t tmpdskfs_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 
+ 	if (pos < 0 || pos >= size)
+ 		return 0;
++	if (READ_ONCE(inode->i_mapping->i_private_data)) {
++		int err;
++		if (!(iocb->ki_flags & IOCB_DIRECT)) {
++			done = tiny_read(iocb, to);
++			if (done)
++				return done;
++		}
++		err = tiny_promote(inode);
++		if (err)
++			return err;
++	}
+ 	if (left > (size_t)(size - pos))
+ 		left = size - pos;
+ 	if (!left)
+@@ -1357,6 +1462,46 @@ static ssize_t tmpdskfs_write_iter_locked(struct kiocb *iocb, struct iov_iter *f
+ 	ret = file_modified(iocb->ki_filp);
+ 	if (ret)
+ 		return ret;
++	left = iov_iter_count(from);
++	if (READ_ONCE(inode->i_mapping->i_private_data) && left && left <= 128 &&
++	    !(iocb->ki_flags & (IOCB_DIRECT | IOCB_DSYNC)) &&
++	    iocb->ki_pos >= 0 && iocb->ki_pos <= i_size_read(inode) - (loff_t)left) {
++		u8 delta[128];
++		struct address_space *map = inode->i_mapping;
++
++		if (copy_from_iter_full(delta, left, from)) {
++			filemap_invalidate_lock(map);
++			if (map->i_private_data) {
++				memcpy((u8 *)map->i_private_data + iocb->ki_pos, delta, left);
++				iocb->ki_pos += left;
++				mark_inode_dirty(inode);
++				filemap_invalidate_unlock(map);
++				return left;
++			}
++			filemap_invalidate_unlock(map);
++			iov_iter_revert(from, left);
++		}
++	}
++	ret = tiny_promote(inode);
++	if (ret)
++		return ret;
++	if (!(iocb->ki_flags & (IOCB_DIRECT | IOCB_DSYNC)) && !iocb->ki_pos &&
++	    left && left <= min_t(size_t, limit, PAGE_SIZE) && !i_size_read(inode) &&
++	    !tmpdskfs_ckpt && mapping_empty(inode->i_mapping) &&
++	    !mapping_mapped(inode->i_mapping)) {
++		void *bytes = kmalloc(page_bytes ? PAGE_SIZE : left, GFP_NOFS | __GFP_ACCOUNT);
++		if (bytes && copy_from_iter_full(bytes, left, from)) {
++			filemap_invalidate_lock(inode->i_mapping);
++			WRITE_ONCE(inode->i_mapping->i_private_data, bytes);
++			i_size_write(inode, left);
++			tmpdskfs_ns_set_size(tmpdskfs_ctx(inode->i_sb), inode->i_ino, left);
++			mark_inode_dirty(inode);
++			filemap_invalidate_unlock(inode->i_mapping);
++			iocb->ki_pos = left;
++			return left;
++		}
++		kfree(bytes);
++	}
+ 	/* Buffered writes stay in the page cache: extents are allocated and
+ 	 * written by writepages, so a file deleted before writeback never
+ 	 * reaches the backing file. */
+@@ -1518,6 +1663,9 @@ static int tmpdskfs_fsync(struct file *file, loff_t start, loff_t end, int datas
+ 
+ 	if (tmpdskfs_skip_sync(m))
+ 		return file_check_and_advance_wb_err(file);
++	err = tiny_flush(file_inode(file));
++	if (err)
++		return err;
+ 	err = filemap_write_and_wait_range(file->f_mapping, start, end);
+ 	if (err)
+ 		return err;
+@@ -1807,6 +1955,17 @@ static int tmpdskfs_mmap(struct file *file, struct vm_area_struct *vma)
+ 	struct inode *inode = file_inode(file);
+ 	struct tmpdskfs_mount *m = inode->i_sb->s_fs_info;
+ 
++	if (READ_ONCE(inode->i_mapping->i_private_data)) {
++		int err;
++
++		if (!inode_trylock(inode))
++			return -EAGAIN;
++		err = tiny_promote(inode);
++		inode_unlock(inode);
++		if (err)
++			return err;
++	}
++
+ 	if (S_ISREG(inode->i_mode) && m && m->be &&
+ 	    tmpdskfs_has_handle(inode) &&
+ 	    !((vma->vm_flags & VM_SHARED) && (vma->vm_flags & VM_MAYWRITE))) {
+@@ -1831,10 +1990,20 @@ static int tmpdskfs_mmap(struct file *file, struct vm_area_struct *vma)
+ 	return generic_file_mmap(file, vma);
+ }
+ 
++static ssize_t tiny_splice_read(struct file *file, loff_t *pos,
++				struct pipe_inode_info *pipe, size_t len, unsigned int flags)
++{
++	int err = tiny_promote(file_inode(file));
++
++	if (err)
++		return err;
++	return filemap_splice_read(file, pos, pipe, len, flags);
++}
++
+ static const struct file_operations tmpdskfs_file_operations = {
+ 	.read_iter = tmpdskfs_read_iter,
+ 	.write_iter = tmpdskfs_write_iter,
+-	.splice_read = filemap_splice_read,
++	.splice_read = tiny_splice_read,
+ 	.splice_write = iter_file_splice_write,
+ 	.mmap = tmpdskfs_mmap,
+ 	.fsync = tmpdskfs_fsync,
+@@ -2122,6 +2291,11 @@ static int tmpdskfs_writepages_common(struct address_space *mapping,
+ 	 */
+ 	if (current->flags & PF_MEMALLOC)
+ 		return 0;
++	if (READ_ONCE(mapping->i_private_data)) {
++		err = tiny_flush(inode);
++		if (err || mapping_empty(mapping))
++			return err;
++	}
+ 	while ((folio = writeback_iter(mapping, wbc, folio, &err))) {
+ 		loff_t pos = folio_pos(folio);
+ 		loff_t isize = i_size_read(inode);
+@@ -2202,6 +2376,7 @@ static void tmpdskfs_init_mapping(struct inode *inode)
+ 	struct tmpdskfs_mount *m = inode->i_sb->s_fs_info;
+ 
+ 	inode->i_mapping->a_ops = &tmpdskfs_aops;
++	inode->i_mapping->i_private_data = NULL;
+ 	/* One-byte edits can dirty an entire folio. Opt in only for
+ 	 * streaming workloads on the supported direct-mapped targets. */
+ 	if (m->large_folios && S_ISREG(inode->i_mode))
+@@ -2653,6 +2828,8 @@ static void tmpdskfs_evict_inode(struct inode *inode)
+ 	u32 ctx = tmpdskfs_ctx(inode->i_sb);
+ 
+ 	truncate_inode_pages_final(inode->i_mapping);
++	kfree(inode->i_mapping->i_private_data);
++	inode->i_mapping->i_private_data = NULL;
+ 	/* No re-iget or checkpoint after final detach. The whole namespace,
+ 	 * file table and metadata are freed together by ctx_destroy. */
+ 	if (m && READ_ONCE(m->disposing) && inode->i_nlink) {
+@@ -3210,6 +3387,9 @@ static int tmpdskfs_setattr(struct mnt_idmap *idmap, struct dentry *dentry,
+ 		loff_t size = iattr->ia_size;
+ 		loff_t old_size = i_size_read(inode);
+ 
++		err = tiny_promote(inode);
++		if (err)
++			return err;
+ 		truncate_setsize(inode, size);
+ 		inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
+ 		if (S_ISREG(inode->i_mode)) {
