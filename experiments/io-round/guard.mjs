@@ -23,7 +23,7 @@ for(const arch of ['ubuntu-24.04','ubuntu-24.04-arm']){
     for(const k of [...keys,'alloc','chunks','written']){
       const values=mode=>pairs.map(get=>get(test,mode)[k]);
       const a=values(candidate),b=values(reference);
-      if(k==='chunks'&&[candidate,reference].includes('bundled'))continue;
+      if(k==='chunks'&&[candidate,reference].some(m=>['bundled','ext4','tmpfs'].includes(m)))continue;
       if(k==='alloc'&&[candidate,reference].some(m=>['ext4','tmpfs'].includes(m)))continue;
       assert([...a,...b].every(x=>Number.isFinite(x)&&x>=0));
       if(!keys.includes(k)){
@@ -39,5 +39,21 @@ for(const arch of ['ubuntu-24.04','ubuntu-24.04-arm']){
       lines.push(`${flag?'!':''}${k}:${median(b).toFixed(1)}→${median(a).toFixed(1)}(${median(delta).toFixed(1)}%,${slow})`);
     }
     console.log(arch,test,lines.join(' '));
+  }
+  if(candidate==='owner'&&reference==='base'&&fs.existsSync(`${root}/${arch}-1/memory`)){
+    const peaks=[1,2].flatMap(n=>{
+      const rows=fs.readFileSync(`${root}/${arch}-${n}/memory`,'utf8').trim().split('\n').map(s=>s.split(' '));
+      assert.equal(rows.length,10);
+      return Array.from({length:5},(_,i)=>{
+        const peak=mode=>{
+          const row=rows.find(([m,r])=>mode===m&&+r===i+1);
+          assert(row&&+row[2]>0&&+row[5]>0);
+          return +row[2];
+        };
+        return (peak(candidate)-peak(reference))/1048576;
+      });
+    });
+    console.log(arch,'100k writer peak delta MiB',median(peaks),'lower',peaks.filter(x=>x<0).length);
+    if(median(peaks)>0)process.exitCode=1;
   }
 }

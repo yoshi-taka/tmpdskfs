@@ -1,4 +1,5 @@
 name: tiny-guard
+# Archived one-off workflow.
 on:
   push:
     branches: [research/tiny-guard]

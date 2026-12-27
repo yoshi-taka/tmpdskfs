@@ -1,0 +1,14 @@
+Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+59475481b0b11ab0e9fde990d330b35f1fa1ab2b2fe99d281bd3f7f5d1ad0b56  base.ko
+d0ce13ae58da49583f1192e4168bc67cfbea2e02de0e2a6d3db6673b4d1f9696  both.ko
+5ade5209360627d5efe3964807ebf00a04a46d7d4db2768ac3dd24896f8a40ca  bundled.ko
+c3f49d75f1c80acc68f89496301fa410622da3ce2119f02dfa682fb94d432be6  empty.ko
+275825e63c2c464ea6fa90d8d658ec908bf0de80f85d4aba19229f28232326a0  owner.ko
+   text	   data	    bss	    dec	    hex	filename
+ 148724	   6608	2006400	2161732	 20fc44	base.ko
+ 148674	   6312	 433536	 588522	  8faea	both.ko
+ 121778	   4728	1904512	2031018	 1efdaa	bundled.ko
+ 149128	   6608	2006400	2162136	 20fdd8	empty.ko
+ 148270	   6312	 433536	 588118	  8f956	owner.ko
+bfbbc53c86b298f06d269539036928508e8a6627eed3801961edc765c96a9bd3  package-lock.json
+[ 1627.951084] chunk size classes: 4096 8192
