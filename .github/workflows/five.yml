@@ -42,7 +42,7 @@ jobs:
           src=experiments/rust-freestanding/vfs_probe
           for v in base candidate; do
             ref=ca155340344d29dfd848089949d59dca94a26314
-            if [[ $v == candidate ]]; then ref=0ff9d51842bed79d04db13a907d4ad8d249ed84d; fi
+            if [[ $v == candidate ]]; then ref=178a055101eeb9e41a7da9ea39b9f7d8c1f12068; fi
             git fetch --depth=1 origin "$ref"
             git restore --source=FETCH_HEAD -- "$src"
             echo "$v $ref" >> measures/host
