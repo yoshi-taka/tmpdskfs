@@ -1,0 +1,450 @@
+ubuntu-24.04 2 jobs
+501 base total=66.045 create=38.617 pack=0.002 syncfs=16.136 backing=11.96 alloc=5042176 calls=10000/10000
+501 pack total=63.661 create=38.376 pack=10.4 syncfs=3.142 backing=11.518 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta 501 pack base -3.74 10 -4.076/-2.297
+delta 501 pack single -4.22 8 -5.032/-2.273
+501 single total=65.622 create=37.876 pack=13.217 syncfs=3.043 backing=11.189 alloc=5042176 calls=10000/10000 members=10000/10000 groups=10000/10000 submitted=5010000/5010000
+delta 501 single base 0.41 4 0.536/-2.157
+501 tiny total=51.276 create=28.833 pack=0.002 syncfs=10.375 backing=12.406 alloc=5042176 calls=10000/10000
+delta 501 tiny base -22.648 10 -19.517/-25.433
+501 arena total=49.205 create=27.94 pack=0.002 syncfs=9.245 backing=11.861 alloc=5042176 calls=10000/10000
+delta 501 arena base -24.797 10 -23.446/-30.383
+delta 501 arena tiny -4.96 9 -3.384/-6.99
+501 combined total=48.916 create=28.568 pack=6.068 syncfs=2.871 backing=10.773 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta 501 combined base -26.18 10 -24.11/-27.978
+delta 501 combined tiny -5.171 10 -4.647/-5.485
+delta 501 combined bundled 19.316 3 -0.437/26.859
+501 both total=46.158 create=27.866 pack=4.979 syncfs=2.526 backing=10.852 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta 501 both base -29.582 10 -26.725/-34.947
+delta 501 both arena -4.174 9 -4.607/-3.741
+delta 501 both combined -5.018 9 -3.276/-6.079
+delta 501 both bundled 13.664 3 -4.935/19.764
+501 bundled total=41.581 create=29.879 pack=0.002 syncfs=0.004 backing=11.481 alloc=5042176
+delta 501 bundled base -37.935 9 -22.921/-45.277
+501 rc total=41.431 create=30.001 pack=0.002 syncfs=0.004 backing=11.459 alloc=5042176
+delta 501 rc base -38.478 10 -32.035/-44.305
+501 ext4 total=218.888 create=96.072 pack=0.002 syncfs=123.16 backing=0
+delta 501 ext4 base 221.687 0 273.54/178.387
+501 tmpfs total=37.593 create=37.585 pack=0.002 syncfs=0.003 backing=0
+delta 501 tmpfs base -42.146 10 -46.559/-37.437
+half base total=64.707 create=38.193 pack=0.002 syncfs=7.879 backing=6.546 alloc=2523136 calls=5000/5000
+half pack total=63.7 create=38.339 pack=5.48 syncfs=1.711 backing=5.438 alloc=2523136 calls=39/39 members=5000/5000 groups=39/39 submitted=2519883/2519883
+delta half pack base -1.697 8 -1.736/-1.013
+delta half pack single -2.547 9 -2.3/-4.333
+half single total=65.719 create=38.392 pack=6.997 syncfs=1.507 backing=6.618 alloc=2523136 calls=5000/5000 members=5000/5000 groups=5000/5000 submitted=2505000/2505000
+delta half single base 0.776 4 0.232/1.32
+half tiny total=50.318 create=29.071 pack=0.002 syncfs=5.276 backing=6.291 alloc=2523136 calls=5000/5000
+delta half tiny base -23.628 9 -20.19/-25.153
+half arena total=47.994 create=28.074 pack=0.003 syncfs=4.717 backing=5.824 alloc=2523136 calls=5000/5000
+delta half arena base -25.94 9 -22.106/-28.126
+delta half arena tiny -3.729 9 -3.485/-3.973
+half combined total=48.806 create=28.886 pack=3.234 syncfs=1.364 backing=5.359 alloc=2523136 calls=39/39 members=5000/5000 groups=39/39 submitted=2519883/2519883
+delta half combined base -23.955 10 -22.569/-26.597
+delta half combined tiny -2.035 7 -4.06/-1.929
+delta half combined bundled 2.268 5 -8.297/12.583
+half both total=46.678 create=27.902 pack=2.695 syncfs=1.482 backing=5.294 alloc=2523136 calls=39/39 members=5000/5000 groups=39/39 submitted=2519883/2519883
+delta half both base -28.154 10 -26.118/-31.467
+delta half both arena -1.309 8 -1.856/-0.762
+delta half both combined -5.285 9 -2.912/-6.28
+delta half both bundled -2.575 5 -13.2/5.95
+half bundled total=49.385 create=29.914 pack=0.002 syncfs=0.004 backing=11.355 alloc=5042176
+delta half bundled base -24.602 10 -14.769/-34.441
+half rc total=49.332 create=29.535 pack=0.002 syncfs=0.004 backing=12.102 alloc=5042176
+delta half rc base -24.786 10 -17.423/-34.598
+half ext4 total=226.839 create=111.234 pack=0.003 syncfs=73.473 backing=0
+delta half ext4 base 227.229 0 241.764/167.462
+half tmpfs total=49.151 create=36.81 pack=0.002 syncfs=0.003 backing=0
+delta half tmpfs base -23.88 10 -25.584/-22.014
+churn base total=65.549 create=39.029 pack=0.003 syncfs=0.004 backing=0.349 alloc=0 calls=0/0
+churn pack total=63.144 create=37.999 pack=0.041 syncfs=0.004 backing=0.367 alloc=0 calls=0/0 members=0/0 groups=0/0 submitted=0/0
+delta churn pack base -1.344 8 -2.127/-0.805
+delta churn pack single 0.831 4 0.987/-0.169
+churn single total=62.885 create=38.009 pack=0.041 syncfs=0.004 backing=0.406 alloc=0 calls=0/0 members=0/0 groups=0/0 submitted=0/0
+delta churn single base -2.833 6 -2.752/-2.915
+churn tiny total=49.885 create=28.952 pack=0.002 syncfs=0.004 backing=0.453 alloc=0 calls=0/0
+delta churn tiny base -21.926 9 -21.167/-22.685
+churn arena total=47.105 create=27.944 pack=0.002 syncfs=0.004 backing=0.401 alloc=0 calls=0/0
+delta churn arena base -26.79 10 -27.518/-26.063
+delta churn arena tiny -6.046 10 -5.738/-6.355
+churn combined total=49.673 create=28.803 pack=0.044 syncfs=0.004 backing=0.34 alloc=0 calls=0/0 members=0/0 groups=0/0 submitted=0/0
+delta churn combined base -22.819 9 -22.523/-23.114
+delta churn combined tiny -0.811 7 -1.086/-0.107
+delta churn combined bundled -2.546 6 -25.073/0.045
+churn both total=47.889 create=28.333 pack=0.046 syncfs=0.004 backing=0.403 alloc=0 calls=0/0 members=0/0 groups=0/0 submitted=0/0
+delta churn both base -26.68 10 -29.301/-25.984
+delta churn both arena -1.353 6 -3.457/0.107
+delta churn both combined -5.329 9 -7.194/-4.361
+delta churn both bundled -18.656 9 -30.14/-4.068
+churn bundled total=58.675 create=30.023 pack=0.002 syncfs=0.004 backing=11.534 alloc=5042176
+delta churn bundled base -14.337 6 4.071/-22.845
+churn rc total=58.258 create=29.708 pack=0.002 syncfs=0.004 backing=12.099 alloc=5042176
+delta churn rc base -14.567 8 -0.406/-22.172
+churn ext4 total=167.046 create=95.834 pack=0.003 syncfs=13.739 backing=0
+delta churn ext4 base 161.716 0 184.104/148.324
+churn tmpfs total=64.322 create=37.183 pack=0.003 syncfs=0.004 backing=0
+delta churn tmpfs base -0.854 6 -0.029/-1.678
+edit base total=70.559 create=42.575 pack=0.002 syncfs=16.074 backing=11.837 alloc=5042176 calls=10000/10000
+edit pack total=69.166 create=42.89 pack=10.339 syncfs=3.411 backing=11.171 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta edit pack base -4.698 9 -5.459/-2.886
+delta edit pack single -3.617 7 -3.998/-0.231
+edit single total=70.85 create=42.882 pack=13.699 syncfs=2.95 backing=11.014 alloc=5042176 calls=10000/10000 members=10000/10000 groups=10000/10000 submitted=5010000/5010000
+delta edit single base -1.994 6 -1.232/-2.755
+edit tiny total=54.865 create=32.444 pack=0.002 syncfs=10.398 backing=11.986 alloc=5042176 calls=10000/10000
+delta edit tiny base -26.066 10 -20.51/-27.418
+edit arena total=52.155 create=31.436 pack=0.002 syncfs=9.115 backing=11.275 alloc=5042176 calls=10000/10000
+delta edit arena base -30.068 10 -22.772/-30.389
+delta edit arena tiny -3.469 8 -2.464/-4.593
+edit combined total=53.091 create=32.517 pack=6.049 syncfs=2.769 backing=12.143 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta edit combined base -26.804 10 -23.806/-28.406
+delta edit combined tiny -2.6 8 -4.146/-1.213
+delta edit combined bundled 17.549 0 8.02/17.975
+edit both total=50.237 create=31.022 pack=5.151 syncfs=2.913 backing=10.944 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta edit both base -30.879 10 -26.804/-32.809
+delta edit both arena -3.975 8 -4.698/-0.925
+delta edit both combined -4.043 10 -3.744/-4.343
+delta edit both bundled 9.543 0 4.628/13.736
+edit bundled total=46.805 create=35.637 pack=0.002 syncfs=0.003 backing=11.249 alloc=5042176
+delta edit bundled base -38.762 10 -29.406/-39.362
+edit rc total=46.222 create=35.071 pack=0.002 syncfs=0.003 backing=11.143 alloc=5042176
+delta edit rc base -38.858 10 -29.661/-39.196
+edit ext4 total=226.306 create=100.4 pack=0.002 syncfs=125.183 backing=0
+delta edit ext4 base 179.518 0 246.816/170.201
+edit tmpfs total=39.606 create=39.598 pack=0.002 syncfs=0.003 backing=0
+delta edit tmpfs base -42.204 10 -47.242/-37.252
+read base total=70.764 create=41.767 pack=0.002 syncfs=16.623 backing=12.172 alloc=5042176 calls=10000/10000
+read pack total=66.441 create=41.662 pack=10.361 syncfs=3.381 backing=11.538 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta read pack base -4.484 10 -5.541/-1.904
+delta read pack single -4.343 8 -5.406/-2.015
+read single total=69.187 create=41.263 pack=13.468 syncfs=3.01 backing=11.969 alloc=5042176 calls=10000/10000 members=10000/10000 groups=10000/10000 submitted=5010000/5010000
+delta read single base -0.32 5 0.875/-1.515
+read tiny total=53.11 create=31.438 pack=0.002 syncfs=10.466 backing=11.383 alloc=5042176 calls=10000/10000
+delta read tiny base -24.137 10 -20.221/-26.805
+read arena total=50.803 create=30.666 pack=0.002 syncfs=9.165 backing=10.894 alloc=5042176 calls=10000/10000
+delta read arena base -26.283 9 -24.045/-30.341
+delta read arena tiny -4.546 9 -4.821/-4.271
+read combined total=51.523 create=31.78 pack=6.024 syncfs=2.805 backing=10.906 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta read combined base -26.421 10 -23.001/-29.537
+delta read combined tiny -3.138 8 -3.485/-2.687
+delta read combined bundled 15.124 1 8.48/18.238
+read both total=49.603 create=30.622 pack=5.299 syncfs=2.882 backing=11.428 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta read both base -27.461 10 -27.268/-32.256
+delta read both arena -2.732 8 -4.51/-1.935
+delta read both combined -3.993 9 -4.936/-2.01
+delta read both bundled 9.239 1 3.125/13.584
+read bundled total=45.912 create=34.087 pack=0.002 syncfs=0.004 backing=11.428 alloc=5042176
+delta read bundled base -34.88 9 -29.02/-39.438
+read rc total=45.386 create=33.929 pack=0.002 syncfs=0.004 backing=10.996 alloc=5042176
+delta read rc base -35.867 9 -30.236/-40.24
+read ext4 total=223.87 create=99.081 pack=0.002 syncfs=125.215 backing=0
+delta read ext4 base 216.901 0 259.137/172.555
+read tmpfs total=39.654 create=39.647 pack=0.002 syncfs=0.003 backing=0
+delta read tmpfs base -42.718 10 -46.262/-36.394
+4096 base total=155.835 create=38.057 pack=0.002 syncfs=31.294 backing=90.297 alloc=40960000 calls=10000/10000
+4096 pack total=148.394 create=38.019 pack=20.992 syncfs=3.397 backing=87.07 alloc=40960000 calls=625/625 members=10000/10000 groups=625/625 submitted=40960000/40960000
+delta 4096 pack base -6.876 8 -3.127/-7.837
+delta 4096 pack single -5.64 8 -3.763/-10.163
+4096 single total=156.272 create=38.458 pack=27.396 syncfs=3.418 backing=87.246 alloc=40960000 calls=10000/10000 members=10000/10000 groups=10000/10000 submitted=40960000/40960000
+delta 4096 single base 2.764 4 2.471/3.056
+4096 tiny total=154.507 create=38.196 pack=0.002 syncfs=29.08 backing=86.892 alloc=40960000 calls=10000/10000
+delta 4096 tiny base 0.081 5 0.347/-0.471
+4096 arena total=153.97 create=38.413 pack=0.002 syncfs=28.929 backing=86.689 alloc=40960000 calls=10000/10000
+delta 4096 arena base -0.089 5 -0.325/0.147
+delta 4096 arena tiny -1.161 6 -0.401/-1.921
+4096 combined total=149.433 create=38.32 pack=20.786 syncfs=3.437 backing=87.228 alloc=40960000 calls=625/625 members=10000/10000 groups=625/625 submitted=40960000/40960000
+delta 4096 combined base -4.662 8 -4.13/-6.486
+delta 4096 combined tiny -4.764 9 -3.952/-5.577
+delta 4096 combined bundled 21.95 0 9.699/43.841
+4096 both total=148.216 create=37.992 pack=20.943 syncfs=3.26 backing=86.322 alloc=40960000 calls=625/625 members=10000/10000 groups=625/625 submitted=40960000/40960000
+delta 4096 both base -7.202 10 -3.418/-7.549
+delta 4096 both arena -3.996 10 -3.193/-6.462
+delta 4096 both combined -0.549 6 0.019/-1.124
+delta 4096 both bundled 21.333 1 9.805/43.272
+4096 bundled total=129.318 create=42.469 pack=0.002 syncfs=0.004 backing=86.707 alloc=40960000
+delta 4096 bundled base -32.955 10 -12.245/-34.988
+4096 rc total=129.461 create=42.273 pack=0.002 syncfs=0.004 backing=87.246 alloc=40960000
+delta 4096 rc base -20.688 9 -11.401/-34.147
+4096 ext4 total=218.63 create=99.441 pack=0.002 syncfs=120.998 backing=0
+delta 4096 ext4 base 79.265 1 29.103/92.864
+4096 tmpfs total=36.643 create=36.635 pack=0.002 syncfs=0.003 backing=0
+delta 4096 tmpfs base -70.297 10 -82.162/-54.97
+tar base total=154.575 create=55.576 syncfs=26.84 alloc=33251328 calls=5866/5866
+tar pack total=156.916 create=55.172 syncfs=24.759 alloc=33249280 calls=1598/1598 members=4341/4341 groups=73/73 submitted=4474924/4474936
+delta tar pack base -0.144 5 -0.656/0.326
+delta tar pack single -0.404 6 -0.068/-1.136
+tar single total=154.298 create=55.266 syncfs=26.246 alloc=33249280 calls=5866/5866 members=4341/4341 groups=4341/4341 submitted=4460173/4460173
+delta tar single base 0.001 5 -0.589/0.233
+tar tiny total=150.424 create=52.823 syncfs=24.84 alloc=33251328 calls=5866/5866
+delta tar tiny base -2.296 9 -2.616/-1.975
+tar arena total=149.626 create=52.23 syncfs=24.38 alloc=33251328 calls=5866/5866
+delta tar arena base -4.085 9 -2.495/-5.179
+delta tar arena tiny -0.898 6 0.135/-1.225
+tar combined total=150.188 create=53.392 syncfs=24.247 alloc=33249280 calls=1598/1598 members=4341/4341 groups=73/73 submitted=4474924/4474936
+delta tar combined base -1.769 10 -1.625/-1.913
+delta tar combined tiny -0.639 6 -0.74/0.063
+delta tar combined bundled 7.651 5 -9.572/17.065
+tar both total=149.549 create=52.212 syncfs=23.594 alloc=33249280 calls=1598/1598 members=4341/4341 groups=73/73 submitted=4474924/4474936
+delta tar both base -3.669 8 -3.519/-3.669
+delta tar both arena -0.58 7 -0.288/-0.651
+delta tar both combined -0.505 5 0.691/-1.79
+delta tar both bundled 7.202 4 -3.964/16.963
+tar bundled total=147.131 create=57.387 syncfs=4.029 alloc=38356992
+delta tar bundled base -15.405 7 6.029/-17.64
+tar rc total=146.472 create=57.819 syncfs=4.006 alloc=38359040
+delta tar rc base -16.28 8 -1.427/-19.024
+tar ext4 total=247.053 create=96.542 syncfs=150.509
+delta tar ext4 base 59.023 0 60.949/56.758
+tar tmpfs total=58.035 create=53.338 syncfs=1.952
+delta tar tmpfs base -56.398 10 -70.985/-38.984
+ci base total=1224.282 create=1123.342 syncfs=25.162 alloc=33384448 calls=5869/5869
+ci pack total=1237.347 create=1126.257 syncfs=24.668 alloc=33382400 calls=1598/1598 members=4342/4342 groups=71/71 submitted=4475101/4475061
+delta ci pack base 0.37 4 2.842/-0.297
+delta ci pack single 0.425 2 0.67/0.42
+ci single total=1226.488 create=1126.843 syncfs=25.96 alloc=33384448 calls=5869/5869 members=4342/4342 groups=4342/4342 submitted=4460301/4460301
+delta ci single base -0.106 6 0.956/-0.322
+ci tiny total=1245.932 create=1147.482 syncfs=24.769 alloc=33388544 calls=5869/5869
+delta ci tiny base 0.546 2 1.051/0.235
+ci arena total=1287.876 create=1179.337 syncfs=23.935 alloc=33388544 calls=5869/5869
+delta ci arena base 1.558 3 2.681/0.17
+delta ci arena tiny 0.468 4 0.34/0.595
+ci combined total=1245.862 create=1137.419 syncfs=23.902 alloc=33382400 calls=1598/1598 members=4342/4342 groups=71/71 submitted=4475098/4475087
+delta ci combined base 1.573 3 4.801/-0.334
+delta ci combined tiny -0.654 7 1.799/-0.741
+delta ci combined bundled 2.304 1 2.278/2.331
+ci both total=1238.524 create=1140.738 syncfs=23.39 alloc=33380352 calls=1598/1598 members=4342/4342 groups=71/71 submitted=4475040/4475083
+delta ci both base 0.624 3 5.123/0.466
+delta ci both arena 0.084 5 3.655/-1.036
+delta ci both combined 0.469 3 0.195/0.708
+delta ci both bundled 4.332 2 3.87/4.794
+ci bundled total=1209.51 create=1120.285 syncfs=1.862 alloc=38436864
+delta ci bundled base -1.421 6 2.467/-2.474
+ci rc total=1238.959 create=1142.7 syncfs=1.916 alloc=38459392
+delta ci rc base 0.487 5 3.498/-1.173
+ci ext4 total=1382.402 create=1167.763 syncfs=213.64
+delta ci ext4 base 6.191 0 7.683/2.302
+ci tmpfs total=1128.337 create=1123.876 syncfs=1.802
+delta ci tmpfs base -6.272 10 -9.903/-3.537
+ubuntu-24.04-arm 2 jobs
+501 base total=80.545 create=49.112 pack=0.002 syncfs=19.778 backing=13.22 alloc=5042176 calls=10000/10000
+501 pack total=77.343 create=48.835 pack=14.468 syncfs=2.813 backing=12.682 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta 501 pack base -7.179 7 -2.308/-25.037
+delta 501 pack single -6.995 8 -8.249/-5.74
+501 single total=83.552 create=49.702 pack=18.817 syncfs=2.818 backing=12.67 alloc=5042176 calls=10000/10000 members=10000/10000 groups=10000/10000 submitted=5010000/5010000
+delta 501 single base 1.338 4 3.856/-5.634
+501 tiny total=62.175 create=38.21 pack=0.001 syncfs=11.322 backing=12.897 alloc=5042176 calls=10000/10000
+delta 501 tiny base -24.984 10 -23.557/-38.497
+501 arena total=60.917 create=37.084 pack=0.001 syncfs=9.446 backing=14.314 alloc=5042176 calls=10000/10000
+delta 501 arena base -28.895 10 -24.97/-36.511
+delta 501 arena tiny -3.623 7 -3.291/-3.955
+501 combined total=59.748 create=38.148 pack=6.598 syncfs=2.788 backing=12.554 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta 501 combined base -27.521 10 -25.99/-32.377
+delta 501 combined tiny -3.174 8 -6.309/-2.127
+delta 501 combined bundled 11.364 3 10.99/11.739
+501 both total=57.605 create=36.859 pack=5.282 syncfs=2.822 backing=12.533 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta 501 both base -35.183 10 -34.489/-42.903
+delta 501 both arena -4.845 8 -5.015/-4.675
+delta 501 both combined -3.759 8 -1.956/-4.209
+delta 501 both bundled 4.937 3 3.179/6.695
+501 bundled total=52.772 create=40.088 pack=0.002 syncfs=0.004 backing=12.932 alloc=5042176
+delta 501 bundled base -35.791 9 -35.075/-36.642
+501 rc total=54.622 create=40.547 pack=0.002 syncfs=0.004 backing=13.916 alloc=5042176
+delta 501 rc base -37.4 10 -37.032/-47.005
+501 ext4 total=236.161 create=105.011 pack=0.002 syncfs=130.514 backing=0
+delta 501 ext4 base 192.049 0 207.736/185.021
+501 tmpfs total=46.61 create=46.602 pack=0.002 syncfs=0.003 backing=0
+delta 501 tmpfs base -42.168 10 -39.204/-53.09
+half base total=82.876 create=49.836 pack=0.001 syncfs=10.201 backing=7.194 alloc=2523136 calls=5000/5000
+half pack total=79.157 create=49.369 pack=7.817 syncfs=1.416 backing=7.039 alloc=2523136 calls=39/39 members=5000/5000 groups=39/39 submitted=2519883/2519883
+delta half pack base -2.933 8 -4.5/-1.324
+delta half pack single -1.617 8 -4.115/-1.259
+half single total=80.5 create=49.093 pack=9.648 syncfs=1.437 backing=4.41 alloc=2523136 calls=5000/5000 members=5000/5000 groups=5000/5000 submitted=2505000/2505000
+delta half single base -0.082 6 -1.342/-0.066
+half tiny total=59.327 create=38.092 pack=0.001 syncfs=5.754 backing=4.375 alloc=2523136 calls=5000/5000
+delta half tiny base -24.799 10 -26.171/-23.11
+half arena total=56.783 create=36.904 pack=0.001 syncfs=4.703 backing=4.472 alloc=2523136 calls=5000/5000
+delta half arena base -29 10 -31.623/-28.07
+delta half arena tiny -6.257 10 -6.601/-6.228
+half combined total=57.795 create=38.272 pack=3.541 syncfs=1.362 backing=4.088 alloc=2523136 calls=39/39 members=5000/5000 groups=39/39 submitted=2519883/2519883
+delta half combined base -27.151 9 -28.457/-24.455
+delta half combined tiny -2.58 7 -2.541/-2.619
+delta half combined bundled -5.586 8 -12.952/-2.401
+half both total=55.113 create=36.864 pack=2.733 syncfs=1.375 backing=4.129 alloc=2523136 calls=39/39 members=5000/5000 groups=39/39 submitted=2519883/2519883
+delta half both base -30.846 9 -31.798/-28.894
+delta half both arena -1.578 8 -1.98/-1.145
+delta half both combined -5.012 9 -4.844/-5.876
+delta half both bundled -10.324 9 -15.042/-8.438
+half bundled total=63.504 create=40.516 pack=0.001 syncfs=0.005 backing=14.383 alloc=5042176
+delta half bundled base -22.78 10 -27.645/-22.647
+half rc total=61.467 create=40.439 pack=0.001 syncfs=0.005 backing=12.575 alloc=5042176
+delta half rc base -22.978 10 -26.363/-21.967
+half ext4 total=220.338 create=104.871 pack=0.001 syncfs=81.311 backing=0
+delta half ext4 base 169.901 0 179.599/165.351
+half tmpfs total=60.246 create=46.163 pack=0.002 syncfs=0.004 backing=0
+delta half tmpfs base -26.504 10 -23.284/-26.574
+churn base total=80.452 create=49.46 pack=0.001 syncfs=0.005 backing=0.389 alloc=0 calls=0/0
+churn pack total=79.383 create=48.779 pack=0.021 syncfs=0.005 backing=0.358 alloc=0 calls=0/0 members=0/0 groups=0/0 submitted=0/0
+delta churn pack base -1.384 7 1.241/-2.32
+delta churn pack single -1.246 7 -0.497/-1.98
+churn single total=80.562 create=49.573 pack=0.021 syncfs=0.005 backing=0.335 alloc=0 calls=0/0 members=0/0 groups=0/0 submitted=0/0
+delta churn single base 0.66 5 2.657/-1.356
+churn tiny total=60.321 create=38.238 pack=0.001 syncfs=0.005 backing=0.383 alloc=0 calls=0/0
+delta churn tiny base -24.409 10 -23.78/-25.061
+churn arena total=57.222 create=36.762 pack=0.001 syncfs=0.005 backing=0.364 alloc=0 calls=0/0
+delta churn arena base -27.154 10 -26.689/-27.399
+delta churn arena tiny -4.012 9 -3.817/-5.849
+churn combined total=59.743 create=38.026 pack=0.021 syncfs=0.005 backing=0.38 alloc=0 calls=0/0 members=0/0 groups=0/0 submitted=0/0
+delta churn combined base -25.811 10 -22.57/-26.786
+delta churn combined tiny -1.151 7 1.058/-1.844
+delta churn combined bundled -15.475 10 -11.992/-18.6
+churn both total=57.389 create=36.89 pack=0.022 syncfs=0.004 backing=0.347 alloc=0 calls=0/0 members=0/0 groups=0/0 submitted=0/0
+delta churn both base -28.714 10 -28.53/-29.399
+delta churn both arena 0.323 5 -0.482/1.128
+delta churn both combined -3.979 10 -3.985/-3.138
+delta churn both bundled -18.452 10 -15.5/-21.9
+churn bundled total=71.207 create=40.322 pack=0.001 syncfs=0.005 backing=13.008 alloc=5042176
+delta churn bundled base -10.917 10 -15.893/-9.726
+churn rc total=73.363 create=40.411 pack=0.001 syncfs=0.005 backing=14.41 alloc=5042176
+delta churn rc base -10.578 10 -12.567/-10.143
+churn ext4 total=195.514 create=104.845 pack=0.002 syncfs=21.255 backing=0
+delta churn ext4 base 142.774 0 137.684/143.049
+churn tmpfs total=75.084 create=45.866 pack=0.002 syncfs=0.004 backing=0
+delta churn tmpfs base -5.71 10 -2.196/-7.304
+edit base total=88.127 create=54.516 pack=0.002 syncfs=19.645 backing=14.101 alloc=5042176 calls=10000/10000
+edit pack total=83.118 create=54.182 pack=14.145 syncfs=2.824 backing=11.87 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta edit pack base -4.335 10 -4.533/-3.753
+delta edit pack single -6.138 9 -5.757/-6.518
+edit single total=88.338 create=54.589 pack=18.62 syncfs=2.819 backing=12.057 alloc=5042176 calls=10000/10000 members=10000/10000 groups=10000/10000 submitted=5010000/5010000
+delta edit single base -0.516 7 -3.322/-0.466
+edit tiny total=68.987 create=42.85 pack=0.001 syncfs=11.16 backing=14.009 alloc=5042176 calls=10000/10000
+delta edit tiny base -23.983 9 -24.317/-21.743
+edit arena total=64.434 create=42.001 pack=0.001 syncfs=9.499 backing=12.933 alloc=5042176 calls=10000/10000
+delta edit arena base -27.667 10 -28.161/-26.751
+delta edit arena tiny -5.676 8 -5.8/-5.552
+edit combined total=64.746 create=42.955 pack=6.555 syncfs=2.825 backing=12.337 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta edit combined base -26.072 9 -28.104/-22.906
+delta edit combined tiny -3.342 6 -4.971/-1.713
+delta edit combined bundled 5.588 4 3.647/7.528
+edit both total=61.467 create=41.795 pack=5.273 syncfs=2.783 backing=11.644 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta edit both base -28.605 8 -32.758/-26.603
+delta edit both arena -2.742 7 -6.398/1.179
+delta edit both combined -4.821 7 -4.984/-4.658
+delta edit both bundled 2.295 4 0.145/4.445
+edit bundled total=60.563 create=47.99 pack=0.002 syncfs=0.004 backing=12.95 alloc=5042176
+delta edit bundled base -30.746 8 -32.69/-29.787
+edit rc total=61.653 create=48.027 pack=0.001 syncfs=0.004 backing=13.652 alloc=5042176
+delta edit rc base -30.047 10 -32.209/-29.688
+edit ext4 total=249.324 create=110.03 pack=0.001 syncfs=138.984 backing=0
+delta edit ext4 base 184.541 0 186.885/175.196
+edit tmpfs total=50.661 create=50.653 pack=0.002 syncfs=0.003 backing=0
+delta edit tmpfs base -42.371 10 -40.707/-43.422
+read base total=87.863 create=54.095 pack=0.001 syncfs=19.955 backing=14.56 alloc=5042176 calls=10000/10000
+read pack total=82.403 create=53.633 pack=14.657 syncfs=2.835 backing=12.425 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta read pack base -4.528 6 -8.613/-0.443
+delta read pack single -6.658 10 -8.201/-4.398
+read single total=89.138 create=54.4 pack=18.731 syncfs=2.89 backing=12.478 alloc=5042176 calls=10000/10000 members=10000/10000 groups=10000/10000 submitted=5010000/5010000
+delta read single base 4.05 3 0.722/4.935
+read tiny total=66.725 create=42.3 pack=0.001 syncfs=11.454 backing=12.534 alloc=5042176 calls=10000/10000
+delta read tiny base -25.878 9 -27.185/-20.815
+read arena total=64.765 create=41.089 pack=0.001 syncfs=9.544 backing=14.058 alloc=5042176 calls=10000/10000
+delta read arena base -26.688 10 -26.966/-26.41
+delta read arena tiny -5.857 9 -3.819/-6.106
+read combined total=64.644 create=42.349 pack=6.601 syncfs=2.79 backing=12.435 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta read combined base -25.019 9 -28.66/-24.728
+delta read combined tiny -3.567 7 -2.026/-5.108
+delta read combined bundled 10.392 1 11.341/9.721
+read both total=60.985 create=40.838 pack=5.257 syncfs=2.819 backing=12.577 alloc=5042176 calls=77/77 members=10000/10000 groups=77/77 submitted=5039769/5039769
+delta read both base -28.905 10 -30.127/-27.684
+delta read both arena -3.156 8 -7.578/-2.227
+delta read both combined -6.338 9 -6.589/-6.087
+delta read both bundled 5.694 2 8.331/3.042
+read bundled total=57.518 create=46.209 pack=0.001 syncfs=0.004 backing=11.223 alloc=5042176
+delta read bundled base -33.52 9 -36.479/-31.315
+read rc total=59.812 create=46.301 pack=0.001 syncfs=0.004 backing=13.188 alloc=5042176
+delta read rc base -31.033 10 -31.739/-30.326
+read ext4 total=249.9 create=109.214 pack=0.002 syncfs=139.749 backing=0
+delta read ext4 base 193.296 0 191.647/414.83
+read tmpfs total=50.239 create=50.231 pack=0.001 syncfs=0.003 backing=0
+delta read tmpfs base -41.288 10 -38.561/-43.651
+4096 base total=199.572 create=49.964 pack=0.002 syncfs=35.277 backing=114.982 alloc=40960000 calls=10000/10000
+4096 pack total=189.931 create=50.481 pack=25.5 syncfs=2.938 backing=111.875 alloc=40960000 calls=625/625 members=10000/10000 groups=625/625 submitted=40960000/40960000
+delta 4096 pack base -4.141 8 -4.471/-2.491
+delta 4096 pack single -4.313 8 -4.342/-3.308
+4096 single total=199.276 create=49.709 pack=34.922 syncfs=2.908 backing=113.213 alloc=40960000 calls=10000/10000 members=10000/10000 groups=10000/10000 submitted=40960000/40960000
+delta 4096 single base 0.7 3 0.555/0.845
+4096 tiny total=194.982 create=49.855 pack=0.001 syncfs=34.78 backing=112.339 alloc=40960000 calls=10000/10000
+delta 4096 tiny base 0.206 4 -0.362/1.134
+4096 arena total=199.373 create=50.164 pack=0.002 syncfs=34.519 backing=113.811 alloc=40960000 calls=10000/10000
+delta 4096 arena base 1.26 2 0.726/5.922
+delta 4096 arena tiny 1.74 2 1.601/2.556
+4096 combined total=190.388 create=50.039 pack=24.089 syncfs=2.809 backing=112.641 alloc=40960000 calls=625/625 members=10000/10000 groups=625/625 submitted=40960000/40960000
+delta 4096 combined base -4.674 9 -6.931/-3.469
+delta 4096 combined tiny -4.565 8 -5.376/-2.984
+delta 4096 combined bundled 12.866 0 7.193/13.946
+4096 both total=193.196 create=50.659 pack=25.399 syncfs=2.849 backing=113.35 alloc=40960000 calls=625/625 members=10000/10000 groups=625/625 submitted=40960000/40960000
+delta 4096 both base -3.464 8 -5.269/-2.543
+delta 4096 both arena -5.061 9 -5.211/-4.727
+delta 4096 both combined 0.717 4 0.38/1.054
+delta 4096 both bundled 13.597 0 11.942/18.316
+4096 bundled total=169.408 create=54.611 pack=0.001 syncfs=0.004 backing=114.565 alloc=40960000
+delta 4096 bundled base -15.389 10 -15.65/-15.128
+4096 rc total=169.429 create=54.929 pack=0.001 syncfs=0.004 backing=114.839 alloc=40960000
+delta 4096 rc base -14.292 7 -15.301/-7.276
+4096 ext4 total=243.556 create=105.772 pack=0.001 syncfs=136.624 backing=0
+delta 4096 ext4 base 22.797 0 22.59/23.005
+4096 tmpfs total=46.483 create=46.474 pack=0.001 syncfs=0.003 backing=0
+delta 4096 tmpfs base -76.629 10 -76.071/-76.698
+tar base total=199.998 create=71.443 syncfs=31.836 alloc=33263616 calls=5866/5866
+tar pack total=197.385 create=71.828 syncfs=30.411 alloc=33243136 calls=1598/1598 members=4341/4341 groups=73/73 submitted=4474960/4474960
+delta tar pack base -0.776 7 -0.728/-0.824
+delta tar pack single -1.029 7 -1.719/-0.96
+tar single total=197.978 create=71.515 syncfs=32.729 alloc=33243136 calls=5866/5866 members=4341/4341 groups=4341/4341 submitted=4460173/4460173
+delta tar single base 0.648 3 1.158/0.134
+tar tiny total=196.865 create=70.684 syncfs=30.992 alloc=33263616 calls=5866/5866
+delta tar tiny base -0.832 9 -0.535/-1.595
+tar arena total=194.697 create=69.776 syncfs=29.835 alloc=33263616 calls=5866/5866
+delta tar arena base -2.602 10 -2.879/-1.949
+delta tar arena tiny -1.666 9 -1.925/-0.941
+tar combined total=195.814 create=69.476 syncfs=29.168 alloc=33243136 calls=1598/1598 members=4341/4341 groups=73/73 submitted=4474960/4474960
+delta tar combined base -0.985 8 -1.389/-0.497
+delta tar combined tiny -0.416 6 -0.87/5.367
+delta tar combined bundled 4.883 2 4.49/8.986
+tar both total=193.407 create=68.396 syncfs=29.389 alloc=33243136 calls=1598/1598 members=4341/4341 groups=73/73 submitted=4474960/4474960
+delta tar both base -2.535 8 -1.882/-3.187
+delta tar both arena 0.458 3 0.686/0.36
+delta tar both combined -0.277 7 2.238/-8.517
+delta tar both bundled 0.047 5 4.829/-3.168
+tar bundled total=188.078 create=75.088 syncfs=3.95 alloc=38379520
+delta tar bundled base -5.747 8 -5.164/-6.486
+tar rc total=203.42 create=74.9 syncfs=3.993 alloc=38379520
+delta tar rc base 0.44 5 -2.971/47.903
+tar ext4 total=295.829 create=118.883 syncfs=177.568
+delta tar ext4 base 48.44 0 49.926/46.953
+tar tmpfs total=75.151 create=69.104 syncfs=2.295
+delta tar tmpfs base -62.205 10 -62.172/-62.54
+ci base total=1637.489 create=1504.603 syncfs=29.915 alloc=33402880 calls=5869/5869
+ci pack total=1635.041 create=1510.839 syncfs=29.561 alloc=33390592 calls=1598/1598 members=4342/4342 groups=71/71 submitted=4475065/4475068
+delta ci pack base 0.034 4 -1.062/0.835
+delta ci pack single 0.122 4 0.187/0.058
+ci single total=1633.883 create=1499.717 syncfs=32.134 alloc=33390592 calls=5869/5869 members=4342/4342 groups=4342/4342 submitted=4460301/4460301
+delta ci single base 0.006 5 -1.292/0.013
+ci tiny total=1627.091 create=1500.983 syncfs=29.052 alloc=33402880 calls=5869/5869
+delta ci tiny base -0.583 6 -0.278/-0.887
+ci arena total=1640.794 create=1513.705 syncfs=27.696 alloc=33402880 calls=5869/5869
+delta ci arena base 0.664 4 -2.194/0.779
+delta ci arena tiny 0.112 5 -1.329/2.564
+ci combined total=1638.299 create=1510.079 syncfs=28.224 alloc=33390592 calls=1599/1598 members=4342/4342 groups=72/71 submitted=4475061/4475058
+delta ci combined base -0.891 6 -0.455/-1.471
+delta ci combined tiny 0.456 4 -1.478/0.595
+delta ci combined bundled -0.233 5 1.369/-0.965
+ci both total=1629.236 create=1506.719 syncfs=27.819 alloc=33390592 calls=1598/1598 members=4342/4342 groups=71/71 submitted=4475051/4475071
+delta ci both base 0.242 5 -0.213/0.697
+delta ci both arena -0.944 7 -0.749/-1.232
+delta ci both combined 0.496 4 0.787/0.206
+delta ci both bundled -0.041 5 1.089/-0.587
+ci bundled total=1630.025 create=1514.897 syncfs=2.501 alloc=38418432
+delta ci bundled base -1.014 6 -1.288/0.357
+ci rc total=1620.477 create=1497.001 syncfs=2.407 alloc=38391808
+delta ci rc base -0.998 6 -1.223/0.043
+ci ext4 total=1682.738 create=1505.093 syncfs=177.633
+delta ci ext4 base 3.04 0 2.787/3.514
+ci tmpfs total=1510.314 create=1504.706 syncfs=2.38
+delta ci tmpfs base -7.918 10 -7.981/-7.703

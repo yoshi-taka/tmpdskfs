@@ -1,0 +1,3 @@
+pack short write -> ENOSPC, readback, retry, evict and reread OK
+tiny short write -> ENOSPC, readback, retry, evict and reread OK
+arena short write -> ENOSPC, readback, retry, evict and reread OK
