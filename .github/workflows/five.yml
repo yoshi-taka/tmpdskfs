@@ -40,17 +40,25 @@ jobs:
             sudo apt-get install -y -qq "linux-headers-$(uname -r)"
           fi
           src=experiments/rust-freestanding/vfs_probe
-          for v in trial base folio; do
+          git fetch --depth=1 origin b51a3989b37c16187884e0cff12597b09c3e758f
+          for v in trial base candidate; do
             git restore "$src/vfs_probe_main.c"
             if [[ $v == trial ]]; then git apply experiments/io-round/five.patch; fi
-            if [[ $v == folio ]]; then git apply experiments/io-round/folio.patch; fi
+            if [[ $v == candidate ]]; then git restore --source=FETCH_HEAD -- "$src"; fi
             make -C "$src" clean >/dev/null
             make -C "$src" RUST_TARGET="$target" >/dev/null
             cp "$src/tmpdskfs.ko" "$v.ko"
           done
           sha256sum *.ko >> measures/host
           gcc -Wall -O2 experiments/io-round/five.c -o five
-          sudo "$(which node)" experiments/io-round/five.mjs "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/project"
+          (
+            cd "$RUNNER_TEMP/project"
+            npm install --ignore-scripts --no-audit --no-fund eslint@9.17.0 webpack@5.97.1 express@4.21.2 react@19.0.0
+            sha256sum package-lock.json >> "$GITHUB_WORKSPACE/measures/host"
+            tar cf "$RUNNER_TEMP/npm.tar" node_modules
+          )
+          sudo "$(which node)" experiments/io-round/check.mjs "$RUNNER_TEMP"
           sudo env RUST_TARGET="$target" PATH="$PATH" HOME="$HOME" bash "$src/run.sh" "$PWD/regression"
       - uses: actions/upload-artifact@v4
         if: always()
