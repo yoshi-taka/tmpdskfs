@@ -2052,6 +2052,10 @@ static int tmpdskfs_write_range_direct(struct tmpdskfs_mount *m, u32 ctx,
 
 			if (l > len - done)
 				l = len - done;
+			/* A short write can hide ENOSPC. The iterator has
+			 * advanced; retry only the unwritten part of this
+			 * reservation and propagate the backing error. */
+retry_segment:
 			n = tmpdskfs_backing_write(m, doffs[i], from, l);
 			if (n < 0)
 				return (int)n;
@@ -2065,8 +2069,11 @@ static int tmpdskfs_write_range_direct(struct tmpdskfs_mount *m, u32 ctx,
 			}
 			done += (size_t)n;
 			*written = done;
-			if ((size_t)n < l)
-				return -EIO;
+			if (unlikely((size_t)n < l)) {
+				doffs[i] += n;
+				l -= n;
+				goto retry_segment;
+			}
 		}
 	}
 	return 0;

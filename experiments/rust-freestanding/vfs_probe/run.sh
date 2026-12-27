@@ -1674,6 +1674,7 @@ if mount -t tmpdskfs -o fsync_noop,fsync_full "$NORM/backing.img" "$MNT"; then
 	fail "conflicting sync options accepted"
 fi
 for sync_mode in defaults fsync_full large_folios; do
+stamp "== ENOSPC: $sync_mode =="
 mount -t tmpdskfs -o "$sync_mode" "$NORM/backing.img" "$MNT" || fail "enospc mount $sync_mode"
 if [ "$sync_mode" = fsync_full ]; then
 	echo 1 > /sys/module/tmpdskfs/parameters/tmpdskfs_fsync_noop || fail "enable global noop"
@@ -1682,7 +1683,8 @@ python3 - "$MNT" "$NORM" <<'PY' || fail "normal writer ENOSPC"
 import errno, hashlib, os, sys
 root, host = sys.argv[1], sys.argv[2]
 keep = os.path.join(root, "keep")
-data = bytes((i * 29 + 7) & 255 for i in range(512 * 1024))
+# Leave less than a full writeback batch even with order-0 folios.
+data = bytes((i * 29 + 7) & 255 for i in range(512 * 1024 + 4096))
 with open(keep, "wb") as f:
     f.write(data)
     f.flush()
