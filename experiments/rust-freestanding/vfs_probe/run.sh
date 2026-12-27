@@ -1001,7 +1001,8 @@ run_mode direct
 stamp "== buffered overwrite: full coverage, EOF and faulted prefix =="
 insmod "$HERE/tmpdskfs.ko" tmpdskfs_stats_enable=1 || fail "overwrite insmod"
 truncate -s 64M "$RIMG" || fail "overwrite backing"
-mount -t tmpdskfs "$RIMG" "$MNT" || fail "overwrite mount"
+for option in defaults large_folios; do
+mount -t tmpdskfs -o "$option" "$RIMG" "$MNT" || fail "overwrite mount $option"
 python3 - "$MNT/replace" <<'PY' || fail "overwrite integrity"
 import ctypes as c, mmap, os, sys
 def fills():
@@ -1019,7 +1020,7 @@ n = fills()
 data = b"C" * p + b"D" * 313
 assert os.pwrite(fd, data, 0) == len(data)
 # First page is aligned; the packed final 313 bytes keep their read.
-assert fills() == n + 1
+assert fills() == n + 1, (n, fills())
 assert os.pread(fd, len(data), 0) == data
 evict(fd)
 assert os.pwrite(fd, b"E" * 13, p) == 13
@@ -1073,6 +1074,7 @@ with open(sys.argv[1], "r+b", buffering=0) as f:
     assert os.pread(f.fileno(), 501, 0) == expected[:18]+bytes(483)
 PY
 umount "$MNT" || fail "overwrite umount"
+done
 rmmod tmpdskfs || fail "overwrite rmmod"
 rm -f "$RIMG"
 stamp "== partial-page packing: disk allocation and neighbor isolation =="

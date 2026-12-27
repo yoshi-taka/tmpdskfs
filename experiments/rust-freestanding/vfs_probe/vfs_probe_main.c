@@ -151,6 +151,7 @@ struct tmpdskfs_mount {
 	bool fsync_noop;
 	bool disposable;
 	bool disposing;
+	bool large_folios;
 	struct list_head node;
 };
 
@@ -159,6 +160,7 @@ struct tmpdskfs_fs_context {
 	bool overwrite;
 	bool fsync_noop;
 	bool disposable;
+	bool large_folios;
 };
 
 static struct tmpdskfs_mount *tmpdskfs_mounts[TMPDSKFS_MAX_CTX];
@@ -1934,11 +1936,13 @@ static bool tmpdskfs_skip_fill(struct folio *folio, loff_t pos, unsigned len)
 	/* For packed partial pages the backing filesystem must read the
 	 * neighbours anyway. Keep sequential readahead in that case rather
 	 * than forcing synchronous read/modify/write during writeback. */
-	if (len != folio_size(folio))
+	/* generic_perform_write clips the request to the actual folio
+	 * after write_begin. Allocation may have fallen back to order 0. */
+	if (len < folio_size(folio))
 		return false;
 	return !tmpdskfs_extent_run(tmpdskfs_ctx(inode->i_sb),
 				    tmpdskfs_handle(inode), pos, &off, &avail) &&
-	       IS_ALIGNED(off, PAGE_SIZE) && avail >= len;
+	       IS_ALIGNED(off, PAGE_SIZE) && avail >= folio_size(folio);
 }
 
 static int tmpdskfs_write_begin(const struct kiocb *iocb, struct address_space *mapping,
@@ -1949,7 +1953,8 @@ static int tmpdskfs_write_begin(const struct kiocb *iocb, struct address_space *
 	int err;
 
 	(void)iocb;
-	folio = __filemap_get_folio(mapping, pos >> PAGE_SHIFT, FGP_WRITEBEGIN,
+	folio = __filemap_get_folio(mapping, pos >> PAGE_SHIFT,
+				    FGP_WRITEBEGIN | fgf_set_order(len),
 				    mapping_gfp_mask(mapping));
 	if (IS_ERR(folio))
 		return PTR_ERR(folio);
@@ -2202,6 +2207,17 @@ static const struct address_space_operations tmpdskfs_aops = {
 };
 
 /* ---------------- inode bridge ---------------- */
+
+static void tmpdskfs_init_mapping(struct inode *inode)
+{
+	struct tmpdskfs_mount *m = inode->i_sb->s_fs_info;
+
+	inode->i_mapping->a_ops = &tmpdskfs_aops;
+	/* One-byte edits can dirty an entire folio. Opt in only for
+	 * streaming workloads on the supported direct-mapped targets. */
+	if (m->large_folios && S_ISREG(inode->i_mode))
+		mapping_set_folio_order_range(inode->i_mapping, 0, 4);
+}
 
 /* VFS times are timespec64; the cold side table stores exact nanoseconds. */
 static u64 tmpdskfs_ts_pack(struct timespec64 ts)
@@ -2602,7 +2618,7 @@ static struct inode *tmpdskfs_iget_fill(struct super_block *sb, struct inode *in
 			&tmpdskfs_symlink_inode_operations :
 			&tmpdskfs_file_inode_operations;
 		inode->i_fop = &tmpdskfs_file_operations;
-		inode->i_mapping->a_ops = &tmpdskfs_aops;
+		tmpdskfs_init_mapping(inode);
 		if (kind == TMPDSKFS_KIND_REG || kind == TMPDSKFS_KIND_LNK) {
 			if (!aux) {
 				tmpdskfs_ns_close(ctx, ino);
@@ -2855,7 +2871,7 @@ static struct inode *tmpdskfs_new_file_inode(struct super_block *sb, u64 ino,
 	}
 	inode->i_op = &tmpdskfs_file_inode_operations;
 	inode->i_fop = &tmpdskfs_file_operations;
-	inode->i_mapping->a_ops = &tmpdskfs_aops;
+	tmpdskfs_init_mapping(inode);
 	inode->i_private = (void *)(unsigned long)aux;
 	unlock_new_inode(inode);
 	return inode;
@@ -3898,6 +3914,7 @@ static int tmpdskfs_fill_super(struct super_block *sb, struct fs_context *fc)
 	if (!m)
 		return -ENOMEM;
 	m->fsync_noop = fctx && fctx->fsync_noop;
+	m->large_folios = fctx && fctx->large_folios;
 	mutex_init(&m->direct_lock);
 	sb->s_fs_info = m;
 
@@ -4019,6 +4036,8 @@ static int tmpdskfs_parse_monolithic(struct fs_context *fc, void *data)
 			fctx->overwrite = true;
 		} else if (!strcmp(p, "disposable")) {
 			fctx->disposable = true;
+		} else if (!strcmp(p, "large_folios")) {
+			fctx->large_folios = true;
 		} else if (!strcmp(p, "fsync_noop") || !strcmp(p, "no_sync")) {
 			fctx->fsync_noop = true;
 		} else if (strchr(p, '=')) {
