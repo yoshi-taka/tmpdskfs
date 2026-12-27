@@ -16,7 +16,7 @@ static char src[1048576],buf[1048576];
 int main(int argc,char **argv) {
     assert(argc==3 && !chdir(argv[1]));
     const char op=argv[2][0];
-    int count=10000;
+    int count=getenv("COUNT")?atoi(getenv("COUNT")):10000;
     memset(src,87,sizeof(src));
     memset(buf,3,sizeof(buf));
     double a=now(1),c=now(2);
