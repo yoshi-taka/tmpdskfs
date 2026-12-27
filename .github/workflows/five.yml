@@ -40,8 +40,10 @@ jobs:
             sudo apt-get install -y -qq "linux-headers-$(uname -r)"
           fi
           src=experiments/rust-freestanding/vfs_probe
-          for v in trial base; do
-            if [[ $v == trial ]]; then git apply experiments/io-round/five.patch; else git restore "$src/vfs_probe_main.c"; fi
+          for v in trial base folio; do
+            git restore "$src/vfs_probe_main.c"
+            if [[ $v == trial ]]; then git apply experiments/io-round/five.patch; fi
+            if [[ $v == folio ]]; then git apply experiments/io-round/folio.patch; fi
             make -C "$src" clean >/dev/null
             make -C "$src" RUST_TARGET="$target" >/dev/null
             cp "$src/tmpdskfs.ko" "$v.ko"
@@ -49,6 +51,7 @@ jobs:
           sha256sum *.ko >> measures/host
           gcc -Wall -O2 experiments/io-round/five.c -o five
           sudo "$(which node)" experiments/io-round/five.mjs "$RUNNER_TEMP"
+          sudo env RUST_TARGET="$target" PATH="$PATH" HOME="$HOME" bash "$src/run.sh" "$PWD/regression"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

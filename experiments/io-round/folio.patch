@@ -1,0 +1,31 @@
+diff --git a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+index 3b0c6bb..aa6399d 100644
+--- a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
++++ b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+@@ -1938,7 +1938,8 @@ static int tmpdskfs_write_begin(const struct kiocb *iocb, struct address_space *
+ 	int err;
+ 
+ 	(void)iocb;
+-	folio = __filemap_get_folio(mapping, pos >> PAGE_SHIFT, FGP_WRITEBEGIN,
++	folio = __filemap_get_folio(mapping, pos >> PAGE_SHIFT,
++				    FGP_WRITEBEGIN | fgf_set_order(len),
+ 				    mapping_gfp_mask(mapping));
+ 	if (IS_ERR(folio))
+ 		return PTR_ERR(folio);
+@@ -2595,6 +2596,8 @@ static struct inode *tmpdskfs_iget_fill(struct super_block *sb, struct inode *in
+ 			&tmpdskfs_file_inode_operations;
+ 		inode->i_fop = &tmpdskfs_file_operations;
+ 		inode->i_mapping->a_ops = &tmpdskfs_aops;
++		if (kind == TMPDSKFS_KIND_REG)
++			mapping_set_folio_order_range(inode->i_mapping, 0, 4);
+ 		if (kind == TMPDSKFS_KIND_REG || kind == TMPDSKFS_KIND_LNK) {
+ 			if (!aux) {
+ 				tmpdskfs_ns_close(ctx, ino);
+@@ -2848,6 +2851,7 @@ static struct inode *tmpdskfs_new_file_inode(struct super_block *sb, u64 ino,
+ 	inode->i_op = &tmpdskfs_file_inode_operations;
+ 	inode->i_fop = &tmpdskfs_file_operations;
+ 	inode->i_mapping->a_ops = &tmpdskfs_aops;
++	mapping_set_folio_order_range(inode->i_mapping, 0, 4);
+ 	inode->i_private = (void *)(unsigned long)aux;
+ 	unlock_new_inode(inode);
+ 	return inode;

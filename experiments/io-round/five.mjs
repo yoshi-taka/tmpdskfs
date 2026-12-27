@@ -13,7 +13,7 @@ const flush=mod=>{
  if(mod){const f=fs.openSync(img,'r+');fs.fsyncSync(f);fs.closeSync(f)}
 };
 const drop=()=>run('dd','if='+img,'of=/dev/null','iflag=nocache','count=0','status=none');
-const tests={tree:['clean','time'],seq:['size','time'],sync:['wait','noop','time'],restore:['hint','ra']};
+const tests={tree:['clean','time','folio'],seq:['size','time','folio','clean'],sync:['wait','noop','time'],restore:['hint','ra']};
 const ids=['','clean','wait','time','size','hint','ra'];
 for(let rep=1;rep<=5;rep++){
  const order=Object.entries(tests).flatMap(([test,modes])=>['base','bundled','ext4','tmpfs',...modes].map(mode=>({test,mode})));
@@ -24,7 +24,7 @@ for(let rep=1;rep<=5;rep++){
    if(mod){
      run('truncate','-s','4G',img);
      const id=ids.indexOf(mode);
-     run('insmod',id>0?'./trial.ko':mode==='bundled'?'./bundled.ko':'./base.ko',
+     run('insmod',id>0?'./trial.ko':mode==='noop'?'./base.ko':`./${mode}.ko`,
          ...id>0?[`trial=${id}`]:[],...clone?['tmpdskfs_checkpoint='+ck]:[],...mode==='noop'?['tmpdskfs_fsync_noop=1']:[]);
      mount();
    }else if(mode==='tmpfs')run('mount','-t','tmpfs','tmpfs',m);

@@ -2,10 +2,11 @@ diff --git a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c b/experime
 index 3b0c6bb..1c3a88d 100644
 --- a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
 +++ b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
-@@ -669,6 +669,8 @@ static ssize_t tmpdskfs_be_write_iov(struct tmpdskfs_mount *m, bool priv, u64 of
+@@ -669,6 +669,9 @@ static ssize_t tmpdskfs_be_write_iov(struct tmpdskfs_mount *m, bool priv, u64 of
  	return n;
  }
  
++#include <linux/fadvise.h>
 +static unsigned int trial;
 +module_param(trial, uint, 0444);
  static int tmpdskfs_be_fsync_range(struct tmpdskfs_mount *m, bool priv, u64 off,
