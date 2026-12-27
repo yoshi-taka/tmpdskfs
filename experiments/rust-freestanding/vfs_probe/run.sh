@@ -1670,7 +1670,11 @@ rm -rf "$NORM"
 mkdir -p "$NORM"
 mount -t tmpfs -o size=4m tmpfs "$NORM" || fail "enospc tmpfs mount"
 insmod "$HERE/tmpdskfs.ko" || fail "enospc insmod"
-mount -t tmpdskfs "$NORM/backing.img" "$MNT" || fail "enospc mount"
+if mount -t tmpdskfs -o fsync_noop,fsync_writeback "$NORM/backing.img" "$MNT"; then
+	fail "conflicting sync options accepted"
+fi
+for sync_mode in defaults fsync_writeback fsync_writeback,large_folios; do
+mount -t tmpdskfs -o "$sync_mode" "$NORM/backing.img" "$MNT" || fail "enospc mount $sync_mode"
 python3 - "$MNT" "$NORM" <<'PY' || fail "normal writer ENOSPC"
 import errno, hashlib, os, sys
 root, host = sys.argv[1], sys.argv[2]
@@ -1719,6 +1723,7 @@ assert backing.st_blocks * 512 <= limit, (backing.st_blocks * 512, limit)
 PY
 umount "$MNT" || fail "enospc umount"
 rm -f "$NORM/backing.img"
+done
 mount -t tmpdskfs "$NORM/backing.img" "$MNT" || fail "enospc recreate mount"
 python3 - "$MNT" <<'PY' || fail "normal writer forward progress after reclaim"
 import os, sys
