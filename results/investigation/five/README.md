@@ -119,6 +119,31 @@ SQLite の wait は10組中6 / 10組で短縮。デバイス書き込みの中�
 `64bc9e1` で別途、`-o fsync_writeback` を指定した場合と指定しない場合を
 同じモジュールで比較し、容量不足の試験を両モードで実行する。
 
+## マウント単位の同期設定
+
+[52071611659](https://github.com/yoshi-taka/tmpdskfs/actions/runs/52071611659)
+の `wait/`。`dc40554` 相当の `wait.patch` を `c38c662` に適用した構成で、
+4台とも SQLite の整合性検査と VFS 回帰試験に合格。通常の同期と
+`fsync_writeback` の両方で ENOSPC を検出した。large folio と統合する前の計測。
+
+| 対象 | 同一モジュールの既定比 | 短縮回数 | `c38c662` 比 |
+|---|---:|---:|---:|
+| SQLite 50回 | −22.64% / −39.74% | 7/10・10/10 | −22.04% / −36.11% |
+| 4 KiB 上書き＋fsync 100回 | −17.29% / −14.51% | 7/10・7/10 | −23.20% / −36.90% |
+
+SQLite でのデバイス書き込みは `c38c662` の 2,648 / 2,640 KiB から
+両方とも 1,456 KiB に減少。`fsync_noop` は 0 KiB で、SQLite の時間は
+`c38c662` 比 −90.00% / −95.89%。書き戻し待ちと同期省略には大きな差がある。
+時刻更新の省略は上書き＋fsync で −21.16% / −40.59%、SQLite では
++1.97% / +2.74%。保存先の時刻が変わらなくなるため既定化は見送る。
+
+```sh
+for d in screen validation stream wait; do
+  node experiments/io-round/report.mjs results/investigation/five/"$d"
+done
+REF=candidate node experiments/io-round/report.mjs results/investigation/five/wait
+```
+
 ## 集計
 
 各アーキテクチャ2台、各5反復。順序は各反復でシャッフルし、同じ runner の

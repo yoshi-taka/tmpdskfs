@@ -19,7 +19,7 @@ for(const d of fs.readdirSync(root)){
  const pairs=groups[arch]??={};
  for(const row of rows){
    const id=row.test+' '+row.mode;
-   const ref=rows.filter(x=>x.test===row.test&&x.rep===row.rep&&x.mode==='base');
+   const ref=rows.filter(x=>x.test===row.test&&x.rep===row.rep&&x.mode===(process.env.REF||'base'));
    assert.equal(ref.length,1);
    (pairs[id]??=[]).push([ref[0],row]);
  }
