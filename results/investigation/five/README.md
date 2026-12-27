@@ -1,5 +1,39 @@
 # 読み込み・同期・連続書き込みの比較
 
+## 通常ファイルの既定同期（最終版）
+
+`178a055` は通常ファイルを使う一時マウントで両層の書き戻しを待つ。
+保存先のジャーナルコミットやデバイス FLUSH は要求しない。電源断時に
+同期済みデータを失うことがある。`-o fsync_full` で従来の同期に戻せる。
+checkpoint・clone・ブロックデバイスは従来の同期が既定。以下の初期実験の
+`fsync_writeback` オプションは製品版には不要。
+
+[最終試験 52095286460](https://github.com/yoshi-taka/tmpdskfs/actions/runs/52095286460)
+（`130172b`、`optout/`）は4台、計280件。各値は x86_64 / arm64 の順。
+`base` は直前の `ca15534`、`candidate` は `178a055` の既定、
+`full` は同一ビルドの `-o fsync_full`。両 arch とも各10組。
+
+| 指標 | 直前の main 比 | 同一ビルドの full 比 | full より短縮した回数 |
+|---|---:|---:|---:|
+| SQLite 50トランザクション | −29.98% / −32.77% | −29.88% / −34.20% | 10 / 10 |
+| 4 KiB の上書き＋fsync 100回 | −17.94% / −32.49% | −19.73% / −25.77% | 8 / 10 |
+
+SQLite のデバイス書き込み中央値は 2,662 / 2,650 KiB から両方 1,456 KiB。
+`integrity_check` は正常終了後の検査であり、電源断の耐久性は評価していない。
+同梱モジュールは変更していない。
+
+[修正前 52074619704](https://github.com/yoshi-taka/tmpdskfs/actions/runs/52074619704)
+（`b232754`、`default/`）は測定後の容量不足試験が全台で失敗。書き戻しの
+途中で一部だけ書けると `EIO` を返していた。残りを同じ予約範囲で再試行し、
+実際の `ENOSPC` を返すようにした。試験では既存データを 512 KiB＋4 KiB に
+して通常ページでもバッチ途中で容量が尽きる条件を作成。最終版は4台とも
+既定・`fsync_full`・`large_folios` の全条件で既存データを保持し試験に合格。
+
+```sh
+node experiments/io-round/report.mjs results/investigation/five/optout
+REF=full node experiments/io-round/report.mjs results/investigation/five/optout
+```
+
 対象は Linux の tmpdskfs VFS。比較元は `c38c662`。`base` はソースから
 ビルドし、`bundled` は GitHub Action で検証済みの同梱モジュールを取り出す。
 各テストで新しいマウントと 4 GiB の sparse backing を使う。ext4 は

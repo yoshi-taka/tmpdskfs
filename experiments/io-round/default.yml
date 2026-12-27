@@ -1,4 +1,5 @@
 name: five-io
+# Archived after the opt-out retest.
 on:
   push:
     branches: [research/io-five]
