@@ -1,0 +1,138 @@
+diff --git a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+index 0ac15e6..f2aa267 100644
+--- a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
++++ b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+@@ -1342,6 +1342,21 @@ static ssize_t tmpdskfs_write_iter_direct(struct kiocb *iocb,
+ 	return 0;
+ }
+ 
++/* Research-only: a single writer, first write to an empty unmapped file. */
++static bool eager;
++module_param(eager, bool, 0444);
++static atomic64_t spans[8];
++static int spans_get(char *buf, const struct kernel_param *kp)
++{
++	int i, len = 0;
++	for (i = 0; i < 8; i++)
++		len += scnprintf(buf + len, PAGE_SIZE - len, "%s%lld", i ? "," : "", atomic64_read(&spans[i]));
++	return len;
++}
++static const struct kernel_param_ops spans_ops = { .get = spans_get };
++module_param_cb(spans, &spans_ops, NULL, 0444);
++#define START() (tmpdskfs_stats_enabled ? ktime_get_ns() : 0)
++#define LAP(i,t) do { if (t) { u64 stamp = ktime_get_ns(); atomic64_add(stamp - (t), &spans[i]); (t) = stamp; } } while (0)
+ static ssize_t tmpdskfs_write_iter_locked(struct kiocb *iocb, struct iov_iter *from)
+ {
+ 	struct inode *inode = file_inode(iocb->ki_filp);
+@@ -1360,11 +1375,20 @@ static ssize_t tmpdskfs_write_iter_locked(struct kiocb *iocb, struct iov_iter *f
+ 	/* Buffered writes stay in the page cache: extents are allocated and
+ 	 * written by writepages, so a file deleted before writeback never
+ 	 * reaches the backing file. */
++	if (!(iocb->ki_flags & IOCB_DIRECT) && eager && !iocb->ki_pos &&
++	    !i_size_read(inode) && mapping_empty(inode->i_mapping) &&
++	    !mapping_mapped(inode->i_mapping) && iov_iter_count(from) <= PAGE_SIZE) {
++		start = pos = old_size = 0;
++		left = iov_iter_count(from);
++		goto issue;
++	}
+ 	if (!(iocb->ki_flags & IOCB_DIRECT)) {
++		u64 t = START();
+ 		/* write_end publishes i_size before dirtying each folio. Mirror
+ 		 * the final size once under i_rwsem, including short writes. */
+ 		old_size = i_size_read(inode);
+ 		ret = generic_perform_write(iocb, from);
++		LAP(0,t);
+ 		pos = i_size_read(inode);
+ 		if (pos > old_size)
+ 			tmpdskfs_ns_set_size(tmpdskfs_ctx(inode->i_sb),
+@@ -1383,6 +1407,7 @@ static ssize_t tmpdskfs_write_iter_locked(struct kiocb *iocb, struct iov_iter *f
+ 	ret = tmpdskfs_dio_prepare(inode, start, start + left - 1);
+ 	if (ret)
+ 		return ret;
++issue:
+ 	tmpdskfs_write_iter_direct(iocb, from, &pos, &left, &done, &derr,
+ 				 &committed_end);
+ 	if (derr < 0)
+@@ -1935,10 +1960,12 @@ static int tmpdskfs_write_begin(const struct kiocb *iocb, struct address_space *
+ 	struct folio *folio;
+ 	int err;
+ 
++	u64 t = START();
+ 	(void)iocb;
+ 	folio = __filemap_get_folio(mapping, pos >> PAGE_SHIFT,
+ 				    FGP_WRITEBEGIN | fgf_set_order(len),
+ 				    mapping_gfp_mask(mapping));
++	LAP(1,t);
+ 	if (IS_ERR(folio))
+ 		return PTR_ERR(folio);
+ 	/* The writer holds i_rwsem. If the copy replaces every live byte
+@@ -1963,6 +1990,7 @@ static int tmpdskfs_write_end(const struct kiocb *iocb, struct address_space *ma
+ {
+ 	struct inode *inode = mapping->host;
+ 	loff_t end = pos + copied;
++	u64 t = START();
+ 
+ 	(void)iocb;
+ 	(void)fsdata;
+@@ -1981,7 +2009,9 @@ static int tmpdskfs_write_end(const struct kiocb *iocb, struct address_space *ma
+ 	if (copied) {
+ 		if (end > i_size_read(inode))
+ 			i_size_write(inode, end);
++		LAP(2,t);
+ 		folio_mark_dirty(folio);
++		LAP(3,t);
+ 	}
+ 	folio_unlock(folio);
+ 	folio_put(folio);
+@@ -2023,7 +2053,11 @@ static int tmpdskfs_write_range_direct(struct tmpdskfs_mount *m, u32 ctx,
+ 			 * advanced; retry only the unwritten part of this
+ 			 * reservation and propagate the backing error. */
+ retry_segment:
++			{
++			u64 t = START();
+ 			n = tmpdskfs_backing_write(m, doffs[i], from, l);
++			LAP(4,t);
++			}
+ 			if (n < 0)
+ 				return (int)n;
+ 			if (!n)
+@@ -2064,6 +2098,7 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
+ 	struct bio_vec bvec[TMPDSKFS_WP_BATCH];
+ 	struct iov_iter iter;
+ 	size_t total = 0, done = 0, written = 0;
++	u64 t = START();
+ 	int err;
+ 	unsigned int i;
+ 
+@@ -2078,6 +2113,7 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
+ 	/* Keep ENOSPC and other errors even after committing a prefix. */
+ 	err = tmpdskfs_write_range_direct(m, ctx, h, ino, b->start, &iter,
+ 					 &written);
++	LAP(5,t);
+ 	if (err && !*errp)
+ 		*errp = err;
+ 	for (i = 0; i < b->nr; i++) {
+@@ -2089,6 +2125,7 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
+ 	for (i = 0; i < b->nr; i++)
+ 		folio_unlock(b->folios[i]);
+ 	b->nr = 0;
++	LAP(6,t);
+ }
+ 
+ static int tmpdskfs_writepages_common(struct address_space *mapping,
+@@ -2099,6 +2136,7 @@ static int tmpdskfs_writepages_common(struct address_space *mapping,
+ 	u32 ctx = tmpdskfs_ctx(inode->i_sb);
+ 	u32 h = tmpdskfs_handle(inode);
+ 	struct tmpdskfs_wp_batch batch = {};
++	u64 t = START();
+ 	struct folio *folio = NULL;
+ 	int err = 0;
+ 
+@@ -2154,6 +2192,7 @@ static int tmpdskfs_writepages_common(struct address_space *mapping,
+ 					  &err);
+ 	}
+ 	tmpdskfs_wp_flush(&batch, wbc, m, ctx, h, inode->i_ino, &err);
++	LAP(7,t);
+ 	return err;
+ }
+ 
