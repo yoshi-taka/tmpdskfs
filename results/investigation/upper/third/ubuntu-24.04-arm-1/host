@@ -1,0 +1,54 @@
+Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               ARM
+Model name:                              Neoverse-N2
+Model:                                   0
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                r0p0
+BogoMIPS:                                2000.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16
+L1d cache:                               256 KiB (4 instances)
+L1i cache:                               256 KiB (4 instances)
+L2 cache:                                4 MiB (4 instances)
+L3 cache:                                128 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+6106758abdc77f37bdf8f8be2573b72db8e52d79fdb1a6e34c3670e6ee620f40  base.ko
+4841bf8504f76be4b1573cefd910bfcaf86297379841d15e2d71e375f79009c2  bundled.ko
+d82dc27ba73b11040dfbdeb92cee5c6f2d9def1fc6b481014cf1cf473183a75a  candidate.ko
+a316b2127a7bc43cc675d29cd4fa9ffdeddd40bf28b195210cdcbca7c20a7b9e  dirty.ko
+506ef53338c525cce382bf4450e6dbe23425239c0d66637beea9b5b5fef8329d  rc.ko
+   text	   data	    bss	    dec	    hex	filename
+ 157319	   5676	 433528	 596523	  91a2b	base.ko
+ 124313	   4252	1904504	2033069	 1f05ad	bundled.ko
+ 161500	   5808	 433536	 600844	  92b0c	candidate.ko
+ 157343	   5676	 433528	 596547	  91a43	dirty.ko
+ 123609	   4012	1904504	2032125	 1f01fd	rc.ko
+bfbbc53c86b298f06d269539036928508e8a6627eed3801961edc765c96a9bd3  package-lock.json
+v24.24.0
+11.21.3

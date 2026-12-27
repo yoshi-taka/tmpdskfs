@@ -1,0 +1,8 @@
+base delay, unlink, syncfs, read, sparse edit, truncate and fsync OK
+base ENOSPC OK
+candidate delay, unlink, syncfs, read, sparse edit, truncate and fsync OK
+candidate ENOSPC OK
+dirty delay, unlink, syncfs, read, sparse edit, truncate and fsync OK
+dirty ENOSPC OK
+finish delay, unlink, syncfs, read, sparse edit, truncate and fsync OK
+finish ENOSPC OK

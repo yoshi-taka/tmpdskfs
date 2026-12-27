@@ -1,0 +1,13 @@
+
+ Performance counter stats for 'true':
+
+           1119280      cycles                                                                
+            722284      instructions                                                          
+              5338      cache-misses                                                          
+
+       0.001082340 seconds time elapsed
+
+       0.000000000 seconds user
+       0.001164000 seconds sys
+
+

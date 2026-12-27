@@ -1,0 +1,164 @@
+ubuntu-24.04
+501 base create=50.068(0%) cpu=50.064(0%) syncfs=20.278(0%) total=75.276(0%) verify=29.818(0%) throughRead=105.498(0%) wins=0 runner=0,0 alloc=5042176
+501 candidate create=40.225(-20.45%) cpu=40.222(-20.445%) syncfs=12.324(-39.115%) total=56.483(-22.926%) verify=22.633(-22.502%) throughRead=79.116(-23.262%) wins=10 runner=-21.054,-28 alloc=5042176
+501 bundled create=41.84(-16.382%) cpu=41.83(-16.38%) syncfs=0.003(-99.988%) total=46.404(-39.216%) verify=23.251(-21.618%) throughRead=69.587(-34.564%) wins=10 runner=-36.02,-42.746 alloc=5042176
+501 rc create=41.9(-15.256%) cpu=41.896(-15.28%) syncfs=0.003(-99.985%) total=46.208(-37.841%) verify=22.998(-19.878%) throughRead=70.123(-32.718%) wins=10 runner=-34.591,-39.86 alloc=5042176
+501 tmpfs create=48.922(-2.02%) cpu=48.906(-2.031%) syncfs=0.002(-99.989%) total=48.927(-35.805%) verify=22.787(-18.785%) throughRead=71.714(-29.797%) wins=10 runner=-36.658,-35.372 alloc=-
+501 ext4 create=132.378(164.255%) cpu=132.367(164.239%) syncfs=110.015(438.572%) total=242.896(221.331%) verify=835.34(2858.153%) throughRead=1078.469(1103.734%) wins=0 runner=232.546,196.699 alloc=-
+501 fresh create=49.508(1.326%) cpu=49.507(1.315%) syncfs=20.295(0.114%) total=77.106(1.633%) verify=30.216(1.566%) throughRead=108.647(1.737%) wins=2 runner=1.54,2.365 alloc=5042176
+trace 501 base upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+trace 501 candidate upper wb folios 0,0 backing calls incl checks unless tar/ci 20000,20000
+trace 501 fresh upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+half base create=49.136(0%) cpu=49.129(0%) syncfs=9.965(0%) total=75.276(0%) verify=15.016(0%) throughRead=90.293(0%) wins=0 runner=0,0 alloc=2523136
+half candidate create=39.855(-20.411%) cpu=39.854(-20.408%) syncfs=5.978(-39.055%) total=58.575(-21.324%) verify=11.562(-20.576%) throughRead=69.978(-21.647%) wins=10 runner=-19.037,-26.032 alloc=2523136
+half bundled create=42.407(-15.228%) cpu=42.397(-15.238%) syncfs=0.003(-99.975%) total=53.958(-28.898%) verify=11.87(-20.971%) throughRead=66.209(-26.158%) wins=10 runner=-23.065,-29.787 alloc=5042176
+half rc create=41.758(-16.841%) cpu=41.751(-16.852%) syncfs=0.003(-99.971%) total=54.348(-28.957%) verify=11.61(-22.133%) throughRead=65.962(-27.759%) wins=10 runner=-16.727,-33.422 alloc=5042176
+half tmpfs create=48.388(-2.145%) cpu=48.365(-2.192%) syncfs=0.002(-99.976%) total=64.08(-14.978%) verify=12.423(-17.379%) throughRead=76.503(-14.948%) wins=10 runner=-12.606,-17.5 alloc=-
+half ext4 create=132.976(168.581%) cpu=132.974(168.604%) syncfs=59.102(493.122%) total=231.849(207.322%) verify=422.209(2742.55%) throughRead=653.063(620.229%) wins=0 runner=216.841,183.509 alloc=-
+half fresh create=49.777(0.77%) cpu=49.773(0.788%) syncfs=9.822(-0.313%) total=76.401(0.573%) verify=14.918(-0.884%) throughRead=91.319(0.138%) wins=4 runner=1.069,0.076 alloc=2523136
+churn base create=49.689(0%) cpu=49.684(0%) syncfs=0.003(0%) total=81.256(0%) verify=0(0%) throughRead=81.256(0%) wins=0 runner=0,0 alloc=0
+churn candidate create=40.35(-21.107%) cpu=40.344(-21.128%) syncfs=0.003(2.802%) total=63.535(-22.793%) verify=0(-9.369%) throughRead=63.535(-22.793%) wins=10 runner=-23.571,-22.016 alloc=0
+churn bundled create=42.792(-15.773%) cpu=42.785(-15.802%) syncfs=0.003(1.987%) total=68.064(-19.965%) verify=0(14.988%) throughRead=68.064(-19.965%) wins=10 runner=-11.906,-22.572 alloc=5042176
+churn rc create=42.219(-17.705%) cpu=42.215(-17.723%) syncfs=0.003(3.774%) total=64.75(-22.123%) verify=0(5.197%) throughRead=64.751(-22.122%) wins=10 runner=-18.125,-22.585 alloc=5042176
+churn tmpfs create=49.613(-2.387%) cpu=49.596(-2.391%) syncfs=0.002(-19.469%) total=81.002(-3.289%) verify=0(-23.994%) throughRead=81.002(-3.289%) wins=7 runner=0.102,-6.462 alloc=-
+churn ext4 create=132.446(166.399%) cpu=132.436(166.382%) syncfs=5.764(227466.437%) total=217.278(162.049%) verify=0(-27.917%) throughRead=217.278(162.048%) wins=0 runner=172.03,159.677 alloc=-
+churn fresh create=48.81(-1.535%) cpu=48.808(-1.539%) syncfs=0.004(15.91%) total=81.109(-1.383%) verify=0(0.485%) throughRead=81.109(-1.383%) wins=6 runner=-0.94,-1.825 alloc=0
+trace churn base upper wb folios 0,0 backing calls incl checks unless tar/ci 0,0
+trace churn candidate upper wb folios 0,0 backing calls incl checks unless tar/ci 0,0
+trace churn fresh upper wb folios 0,0 backing calls incl checks unless tar/ci 0,0
+edit base create=55.157(0%) cpu=55.156(0%) syncfs=20.077(0%) total=80.927(0%) verify=29.45(0%) throughRead=110.882(0%) wins=0 runner=0,0 alloc=5042176
+edit candidate create=57.647(2.951%) cpu=57.586(2.974%) syncfs=20.507(0.549%) total=83.612(3.551%) verify=30.425(-1.291%) throughRead=114.124(2.917%) wins=3 runner=4.883,2.54 alloc=5042176
+edit bundled create=50.459(-10.221%) cpu=50.431(-10.274%) syncfs=0.003(-99.988%) total=54.675(-32.074%) verify=23.387(-20.126%) throughRead=78.239(-29.465%) wins=10 runner=-29.471,-35.171 alloc=5042176
+edit rc create=49.744(-12.562%) cpu=49.737(-12.565%) syncfs=0.002(-99.987%) total=54.594(-34.245%) verify=22.907(-20.957%) throughRead=77.659(-30.638%) wins=10 runner=-30.225,-38.014 alloc=5042176
+edit tmpfs create=52.612(-4.906%) cpu=52.603(-4.897%) syncfs=0.002(-99.99%) total=52.615(-34.845%) verify=22.793(-19.18%) throughRead=75.394(-30.082%) wins=10 runner=-35.301,-34.57 alloc=-
+edit ext4 create=168.3(143.867%) cpu=168.282(143.93%) syncfs=163.766(485.22%) total=346.667(204.538%) verify=806.499(2859.054%) throughRead=1157.647(906.993%) wins=0 runner=210.219,188.07 alloc=-
+edit fresh create=54.299(-0.982%) cpu=54.298(-0.974%) syncfs=20.168(0.352%) total=79.99(-1.963%) verify=29.75(0.901%) throughRead=111.105(-1.435%) wins=7 runner=-3.609,-1.432 alloc=5042176
+trace edit base upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+trace edit candidate upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+trace edit fresh upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+repeat base create=124.034(0%) cpu=124.023(0%) syncfs=20.81(0%) total=149.214(0%) verify=29.822(0%) throughRead=179.037(0%) wins=0 runner=0,0 alloc=5042176
+repeat candidate create=124.338(0.791%) cpu=124.32(0.794%) syncfs=20.722(-0.723%) total=151.477(0.696%) verify=30.116(0.214%) throughRead=181.861(0.558%) wins=4 runner=1.374,0.017 alloc=5042176
+repeat bundled create=150.462(21.58%) cpu=150.367(21.583%) syncfs=0.003(-99.983%) total=155.353(4.427%) verify=23.057(-18.958%) throughRead=178.363(0.14%) wins=1 runner=6.216,0.963 alloc=5042176
+repeat rc create=153.414(20.918%) cpu=153.402(20.896%) syncfs=0.003(-99.986%) total=157.596(4.161%) verify=23.68(-20.376%) throughRead=181.275(-0.322%) wins=2 runner=5.211,3.11 alloc=5042176
+repeat tmpfs create=102.517(-15.496%) cpu=102.5(-15.503%) syncfs=0.002(-99.99%) total=102.521(-30.081%) verify=22.505(-20.114%) throughRead=125.142(-28.726%) wins=10 runner=-32.965,-28.102 alloc=-
+repeat ext4 create=201.192(64.964%) cpu=201.122(64.96%) syncfs=109.139(420.491%) total=309.063(104.074%) verify=831.707(2868.953%) throughRead=1140.369(575.281%) wins=0 runner=114.444,101.947 alloc=-
+repeat fresh create=121.925(-0.081%) cpu=121.901(-0.083%) syncfs=20.452(-0.055%) total=145.425(-0.446%) verify=30.138(0.868%) throughRead=175.563(0.143%) wins=6 runner=2.464,-0.535 alloc=5042176
+read base create=54.231(0%) cpu=54.223(0%) syncfs=20.107(0%) total=80.224(0%) verify=29.574(0%) throughRead=110.308(0%) wins=0 runner=0,0 alloc=5042176
+read candidate create=56.324(4.801%) cpu=56.311(4.78%) syncfs=20.622(4.124%) total=83.434(4.623%) verify=29.932(1.253%) throughRead=113.789(3.102%) wins=2 runner=4.373,4.874 alloc=5042176
+read bundled create=48.161(-9.361%) cpu=48.038(-9.445%) syncfs=0.003(-99.988%) total=53.308(-32.556%) verify=23.442(-19.556%) throughRead=76.945(-28.771%) wins=10 runner=-29.244,-35.962 alloc=5042176
+read rc create=47.728(-9.313%) cpu=47.716(-9.298%) syncfs=0.003(-99.987%) total=52.938(-32.668%) verify=23.044(-20.702%) throughRead=75.959(-29.895%) wins=10 runner=-31.477,-37.574 alloc=5042176
+read tmpfs create=52.407(-1.527%) cpu=52.393(-1.529%) syncfs=0.002(-99.99%) total=52.411(-33.69%) verify=22.786(-20.714%) throughRead=75.459(-31.541%) wins=10 runner=-33.914,-33.466 alloc=-
+read ext4 create=135.21(155.402%) cpu=135.202(155.458%) syncfs=110.262(458.126%) total=246.841(217.364%) verify=879.087(3147.19%) throughRead=1134.631(989.858%) wins=0 runner=228.045,190.982 alloc=-
+read fresh create=52.836(-0.641%) cpu=52.832(-0.629%) syncfs=20.227(3.345%) total=79.256(1.126%) verify=29.722(0.957%) throughRead=109.456(0.828%) wins=4 runner=1.927,0.325 alloc=5042176
+trace read base upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+trace read candidate upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+trace read fresh upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+warm base create=50.338(0%) cpu=50.332(0%) syncfs=20.263(0%) total=75.688(0%) verify=20.895(0%) throughRead=96.435(0%) wins=0 runner=0,0 alloc=5042176
+warm candidate create=40.046(-21.134%) cpu=40.04(-21.134%) syncfs=12.538(-38.832%) total=58.761(-24.498%) verify=20.166(-7.194%) throughRead=79.593(-20.04%) wins=9 runner=-17.247,-30.061 alloc=5042176
+warm bundled create=41.925(-17.925%) cpu=41.918(-17.796%) syncfs=0.003(-99.987%) total=46.104(-39.842%) verify=20.461(-4.725%) throughRead=66.536(-31.885%) wins=10 runner=-34.83,-43.879 alloc=5042176
+warm rc create=41.803(-17.972%) cpu=41.797(-18.03%) syncfs=0.002(-99.988%) total=47.16(-39.406%) verify=20.206(-5.524%) throughRead=67.549(-31.871%) wins=10 runner=-34.294,-43.783 alloc=5042176
+warm tmpfs create=48.992(-4.152%) cpu=48.969(-4.011%) syncfs=0.002(-99.989%) total=48.997(-35.722%) verify=21.433(3.106%) throughRead=70.331(-26.811%) wins=10 runner=-36.45,-35.719 alloc=-
+warm ext4 create=132.552(161.585%) cpu=132.543(162.032%) syncfs=112.902(438.004%) total=246.045(208.602%) verify=29.48(39.613%) throughRead=275.242(168.042%) wins=0 runner=235.17,201.924 alloc=-
+warm fresh create=49.672(-1.997%) cpu=49.668(-1.993%) syncfs=20.356(0.791%) total=75.573(-1.921%) verify=21.185(-0.466%) throughRead=96.892(-1.415%) wins=7 runner=0.602,-1.991 alloc=5042176
+trace warm base upper wb folios 10000,10000 backing calls incl checks unless tar/ci 10000,10000
+trace warm candidate upper wb folios 0,0 backing calls incl checks unless tar/ci 20000,20000
+trace warm fresh upper wb folios 10000,10000 backing calls incl checks unless tar/ci 10000,10000
+tar base create=65.337(0%) syncfs=29.017(0%) total=152.935(0%) wins=0 runner=0,0 alloc=33251328
+tar candidate create=62.939(-3.435%) syncfs=27.334(-4.351%) total=149.843(-4.245%) wins=9 runner=-2.589,-4.583 alloc=33251328
+tar bundled create=69.313(4.455%) syncfs=3.998(-87.231%) total=144.214(-11.309%) wins=9 runner=-2.438,-18.762 alloc=38356992
+tar rc create=71.693(6.806%) syncfs=3.975(-86.567%) total=145.175(-9.149%) wins=8 runner=-5.378,-15.15 alloc=38356992
+tar tmpfs create=62.996(-2.998%) syncfs=1.686(-94.181%) total=67.492(-50.397%) wins=10 runner=-61.165,-38.891 alloc=-
+tar ext4 create=125.762(87.329%) syncfs=130.323(282.812%) total=256.088(61.039%) wins=0 runner=67.442,56.967 alloc=-
+tar fresh create=64.483(-0.785%) syncfs=29.19(-1.194%) total=155.09(-0.388%) wins=5 runner=0.045,-0.822 alloc=33251328
+ci base create=832.889(0%) syncfs=29.478(0%) total=935.552(0%) wins=0 runner=0,0 alloc=33384448
+ci candidate create=841.556(1.096%) syncfs=28.357(-2.499%) total=927.548(0.691%) wins=3 runner=1.034,0.498 alloc=33390592
+ci bundled create=845.688(1.013%) syncfs=2.096(-92.196%) total=920.041(-0.493%) wins=7 runner=0.516,-2.051 alloc=38510592
+ci rc create=846.361(0.372%) syncfs=2.043(-92.809%) total=909.348(-1.189%) wins=7 runner=-0.969,-1.353 alloc=38504448
+ci tmpfs create=848.796(1.382%) syncfs=2.035(-92.522%) total=853.714(-7.964%) wins=9 runner=-12.609,-3.591 alloc=-
+ci ext4 create=857.109(2.67%) syncfs=130.065(297.192%) total=1025.283(7.294%) wins=0 runner=8.534,3.018 alloc=-
+ci fresh create=842.222(0.16%) syncfs=29.551(-0.565%) total=926.543(0.068%) wins=5 runner=1.388,-0.267 alloc=33388544
+peak MiB 384 156.391 -227.609
+current MiB 381.738 104.547 -277.195
+slab MiB 89.477 104.387 14.91
+ubuntu-24.04-arm
+501 base create=48.529(0%) cpu=48.5(0%) syncfs=18.95(0%) total=79.897(0%) verify=29.754(0%) throughRead=110.625(0%) wins=0 runner=0,0 alloc=5042176
+501 candidate create=37.522(-22.786%) cpu=37.518(-22.742%) syncfs=10.658(-43.288%) total=62.505(-20.42%) verify=23.121(-21.783%) throughRead=85.632(-20.758%) wins=9 runner=-20.358,-20.441 alloc=5042176
+501 bundled create=39.373(-18.103%) cpu=39.369(-18.109%) syncfs=0.004(-99.979%) total=53.757(-34.931%) verify=22.883(-23.35%) throughRead=76.872(-31.735%) wins=9 runner=-32.963,-36.968 alloc=5042176
+501 rc create=39.541(-17.871%) cpu=39.533(-17.864%) syncfs=0.004(-99.979%) total=53.984(-35.511%) verify=22.925(-22.325%) throughRead=76.644(-32.439%) wins=10 runner=-35.778,-35.245 alloc=5042176
+501 tmpfs create=45.741(-5.57%) cpu=45.736(-5.534%) syncfs=0.003(-99.983%) total=45.748(-43.203%) verify=24.304(-16.948%) throughRead=70.052(-37.952%) wins=10 runner=-46.176,-40.686 alloc=-
+501 ext4 create=102.886(112.891%) cpu=102.881(112.839%) syncfs=135.436(606.273%) total=238.734(202.736%) verify=883.834(2951.15%) throughRead=1138.071(987.573%) wins=0 runner=192.473,204.336 alloc=-
+501 fresh create=48.022(-1.067%) cpu=48.01(-1.067%) syncfs=19.15(-1.651%) total=80.361(0.485%) verify=29.834(-1.254%) throughRead=110.206(-0.537%) wins=4 runner=-3.445,0.56 alloc=5042176
+trace 501 base upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+trace 501 candidate upper wb folios 0,0 backing calls incl checks unless tar/ci 20000,20000
+trace 501 fresh upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+half base create=48.339(0%) cpu=48.34(0%) syncfs=9.384(0%) total=77.381(0%) verify=14.883(0%) throughRead=92.552(0%) wins=0 runner=0,0 alloc=2523136
+half candidate create=37.396(-22.361%) cpu=37.392(-22.358%) syncfs=5.242(-43.51%) total=60.463(-24.879%) verify=11.371(-23.49%) throughRead=71.873(-24.638%) wins=10 runner=-24.934,-22.848 alloc=2523136
+half bundled create=39.586(-18.089%) cpu=39.582(-18.06%) syncfs=0.004(-99.955%) total=60.576(-23.124%) verify=11.492(-22.048%) throughRead=71.975(-22.603%) wins=8 runner=-23.668,-22.58 alloc=5042176
+half rc create=39.568(-17.715%) cpu=39.559(-17.71%) syncfs=0.005(-99.952%) total=62.922(-22.133%) verify=11.519(-21.783%) throughRead=74.395(-22.228%) wins=10 runner=-22.168,-19.698 alloc=5042176
+half tmpfs create=45.329(-6.084%) cpu=45.322(-6.007%) syncfs=0.003(-99.964%) total=59.155(-23.525%) verify=13.039(-12.688%) throughRead=72.473(-21.723%) wins=10 runner=-29.005,-20.514 alloc=-
+half ext4 create=102.838(112.786%) cpu=102.824(112.812%) syncfs=77.607(731.196%) total=214.834(189.381%) verify=442.321(2878.535%) throughRead=669.152(655.211%) wins=0 runner=189.64,189.122 alloc=-
+half fresh create=48.409(-0.05%) cpu=48.372(-0.104%) syncfs=9.497(-0.265%) total=77.254(-0.985%) verify=15.007(0.412%) throughRead=92.202(-1.199%) wins=7 runner=-0.368,-1.185 alloc=2523136
+churn base create=47.781(0%) cpu=47.778(0%) syncfs=0.005(0%) total=76.45(0%) verify=0(0%) throughRead=76.45(0%) wins=0 runner=0,0 alloc=0
+churn candidate create=36.979(-22.114%) cpu=36.977(-22.12%) syncfs=0.005(-0.43%) total=57.697(-24.707%) verify=0(-1.471%) throughRead=57.697(-24.707%) wins=9 runner=-24.916,-24.498 alloc=0
+churn bundled create=39.653(-17.152%) cpu=39.618(-17.192%) syncfs=0.005(-0.954%) total=69.205(-11.866%) verify=0(8.929%) throughRead=69.206(-11.866%) wins=10 runner=-6.788,-15.513 alloc=5042176
+churn rc create=39.638(-17.098%) cpu=39.623(-17.089%) syncfs=0.005(8.315%) total=71.16(-6.713%) verify=0(4.644%) throughRead=71.16(-6.713%) wins=9 runner=-5.171,-12.492 alloc=5042176
+churn tmpfs create=45.31(-5.223%) cpu=45.299(-5.244%) syncfs=0.004(-18.641%) total=73.11(-4.707%) verify=0(7.956%) throughRead=73.11(-4.707%) wins=10 runner=-4.767,-4.648 alloc=-
+churn ext4 create=103.07(116.312%) cpu=103.062(116.368%) syncfs=17.259(389421.323%) total=185.281(142%) verify=0(8.944%) throughRead=185.281(141.999%) wins=0 runner=150.356,139.462 alloc=-
+churn fresh create=48.134(0.767%) cpu=48.133(0.756%) syncfs=0.005(1.599%) total=78.226(1.658%) verify=0(4.762%) throughRead=78.226(1.658%) wins=4 runner=-2.411,2.37 alloc=0
+trace churn base upper wb folios 0,0 backing calls incl checks unless tar/ci 0,0
+trace churn candidate upper wb folios 0,0 backing calls incl checks unless tar/ci 0,0
+trace churn fresh upper wb folios 0,0 backing calls incl checks unless tar/ci 0,0
+edit base create=52.834(0%) cpu=52.823(0%) syncfs=18.628(0%) total=86.807(0%) verify=29.708(0%) throughRead=116.836(0%) wins=0 runner=0,0 alloc=5042176
+edit candidate create=55.479(4.849%) cpu=55.46(4.838%) syncfs=19.002(1.975%) total=87.575(2.973%) verify=29.657(-0.612%) throughRead=117.228(1.527%) wins=3 runner=2.462,4.82 alloc=5042176
+edit bundled create=46.936(-11.416%) cpu=46.932(-11.396%) syncfs=0.004(-99.98%) total=59.535(-29.124%) verify=23.197(-21.207%) throughRead=82.958(-27.229%) wins=10 runner=-28.786,-31.701 alloc=5042176
+edit rc create=47.116(-11.236%) cpu=47.109(-11.23%) syncfs=0.004(-99.979%) total=58.981(-31.118%) verify=23.244(-22.322%) throughRead=81.846(-28.646%) wins=10 runner=-29.09,-33.981 alloc=5042176
+edit tmpfs create=49.47(-6.219%) cpu=49.463(-6.226%) syncfs=0.003(-99.985%) total=49.477(-42.017%) verify=24.161(-18.821%) throughRead=73.895(-35.876%) wins=10 runner=-42.247,-39.242 alloc=-
+edit ext4 create=108.84(105.801%) cpu=108.832(105.829%) syncfs=135.924(635.623%) total=246.077(185.134%) verify=880.633(2931.566%) throughRead=1290.399(1007.2%) wins=0 runner=181.387,200.991 alloc=-
+edit fresh create=53.125(0.977%) cpu=53.127(0.964%) syncfs=18.528(0.196%) total=85.131(0.859%) verify=29.523(-0.354%) throughRead=114.264(0.773%) wins=4 runner=1.09,0.628 alloc=5042176
+trace edit base upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+trace edit candidate upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+trace edit fresh upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+repeat base create=119.534(0%) cpu=119.52(0%) syncfs=19.177(0%) total=152.538(0%) verify=29.354(0%) throughRead=181.936(0%) wins=0 runner=0,0 alloc=5042176
+repeat candidate create=121.466(1.776%) cpu=121.445(1.788%) syncfs=19.288(-0.399%) total=154.59(0.573%) verify=29.496(0.741%) throughRead=185.265(0.327%) wins=4 runner=0.89,0.256 alloc=5042176
+repeat bundled create=143.34(19.731%) cpu=143.32(19.725%) syncfs=0.004(-99.979%) total=155.822(1.18%) verify=23.073(-21.813%) throughRead=179.327(-2.053%) wins=4 runner=3.796,0.685 alloc=5042176
+repeat rc create=142.738(19.372%) cpu=142.731(19.371%) syncfs=0.004(-99.98%) total=156.115(1.451%) verify=23.095(-20.631%) throughRead=179.377(-2.244%) wins=4 runner=1.319,1.583 alloc=5042176
+repeat tmpfs create=103.558(-13.815%) cpu=103.552(-13.836%) syncfs=0.003(-99.985%) total=103.565(-32.076%) verify=24.527(-16.559%) throughRead=128.092(-29.501%) wins=10 runner=-34.089,-31.614 alloc=-
+repeat ext4 create=177.308(48.914%) cpu=177.292(48.885%) syncfs=134.238(610.896%) total=311.692(105.527%) verify=904.794(3002.243%) throughRead=1390.181(568.856%) wins=0 runner=107.266,103.57 alloc=-
+repeat fresh create=118.355(-0.856%) cpu=118.34(-0.869%) syncfs=18.869(0.075%) total=150.167(-2.126%) verify=29.587(0.129%) throughRead=179.857(-1.621%) wins=7 runner=-1.568,-2.684 alloc=5042176
+read base create=52.84(0%) cpu=52.841(0%) syncfs=18.678(0%) total=87.12(0%) verify=29.484(0%) throughRead=116.663(0%) wins=0 runner=0,0 alloc=5042176
+read candidate create=54.525(3.142%) cpu=54.513(3.13%) syncfs=18.646(-2.247%) total=86.542(0.518%) verify=29.594(0.143%) throughRead=116.152(0.138%) wins=5 runner=-0.519,2.415 alloc=5042176
+read bundled create=46.006(-12.872%) cpu=46.002(-12.865%) syncfs=0.004(-99.98%) total=59.663(-30.835%) verify=22.924(-21.514%) throughRead=82.876(-26.939%) wins=9 runner=-31.064,-30.806 alloc=5042176
+read rc create=45.607(-13.076%) cpu=45.598(-13.068%) syncfs=0.004(-99.98%) total=59.756(-30.774%) verify=23.301(-21.611%) throughRead=82.772(-28.704%) wins=10 runner=-31.904,-29.082 alloc=5042176
+read tmpfs create=49.593(-6.512%) cpu=49.592(-6.511%) syncfs=0.003(-99.985%) total=49.6(-42.799%) verify=24.271(-19.116%) throughRead=73.792(-36.896%) wins=10 runner=-43.079,-39.39 alloc=-
+read ext4 create=107.625(105.272%) cpu=107.618(105.248%) syncfs=135.634(621.952%) total=243.353(189.579%) verify=865.654(2867.067%) throughRead=1131.809(957.852%) wins=0 runner=178.754,196.886 alloc=-
+read fresh create=52.185(-2.022%) cpu=52.182(-2.049%) syncfs=18.636(-1.541%) total=83.38(-1.342%) verify=29.424(-0.459%) throughRead=112.919(-0.979%) wins=6 runner=1.409,-2.573 alloc=5042176
+trace read base upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+trace read candidate upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+trace read fresh upper wb folios 10000,10000 backing calls incl checks unless tar/ci 20000,20000
+warm base create=48.05(0%) cpu=48.022(0%) syncfs=18.926(0%) total=80.315(0%) verify=22.493(0%) throughRead=103.17(0%) wins=0 runner=0,0 alloc=5042176
+warm candidate create=37.146(-22.368%) cpu=37.131(-22.336%) syncfs=10.755(-43.157%) total=60.453(-24.88%) verify=19.826(-11.993%) throughRead=80.46(-22.574%) wins=10 runner=-24.587,-26.245 alloc=5042176
+warm bundled create=39.571(-17.394%) cpu=39.561(-17.351%) syncfs=0.004(-99.978%) total=52.567(-35.8%) verify=20.009(-11.214%) throughRead=72.867(-30.397%) wins=10 runner=-34.636,-38.08 alloc=5042176
+warm rc create=39.691(-17.364%) cpu=39.679(-17.328%) syncfs=0.004(-99.979%) total=51.951(-35.028%) verify=20.251(-9.936%) throughRead=72.251(-29.85%) wins=10 runner=-34.106,-40.986 alloc=5042176
+warm tmpfs create=45.026(-6.398%) cpu=45.029(-6.31%) syncfs=0.003(-99.984%) total=45.033(-44.326%) verify=21.66(-3.818%) throughRead=66.794(-36.193%) wins=10 runner=-45.637,-40.039 alloc=-
+warm ext4 create=102.692(114.86%) cpu=102.687(115.015%) syncfs=137.119(614.584%) total=240.356(198.384%) verify=28.209(23.647%) throughRead=269.118(157.999%) wins=0 runner=189.892,204.024 alloc=-
+warm fresh create=47.888(-0.337%) cpu=47.884(-0.288%) syncfs=18.881(-0.16%) total=80.681(0.672%) verify=22.498(-0.924%) throughRead=103.079(0.158%) wins=5 runner=-0.195,1.54 alloc=5042176
+trace warm base upper wb folios 10000,10000 backing calls incl checks unless tar/ci 10000,10000
+trace warm candidate upper wb folios 0,0 backing calls incl checks unless tar/ci 20000,20000
+trace warm fresh upper wb folios 10000,10000 backing calls incl checks unless tar/ci 10000,10000
+tar base create=69.204(0%) syncfs=30.141(0%) total=194.36(0%) wins=0 runner=0,0 alloc=33263616
+tar candidate create=68.699(-1.62%) syncfs=29.751(-3.755%) total=194.408(-2.204%) wins=7 runner=-5.679,-1.758 alloc=33263616
+tar bundled create=73.752(6.712%) syncfs=3.912(-87.348%) total=189.995(-4.124%) wins=8 runner=-4.304,-1.331 alloc=38379520
+tar rc create=73.922(6.42%) syncfs=4.029(-87.164%) total=189.35(-6.499%) wins=8 runner=-10.315,-5.95 alloc=38379520
+tar tmpfs create=67.26(-3.371%) syncfs=2.349(-92.197%) total=72.2(-62.584%) wins=10 runner=-66.639,-62.17 alloc=-
+tar ext4 create=116.862(69.736%) syncfs=177.179(490.626%) total=295.088(49.522%) wins=1 runner=46.153,49.862 alloc=-
+tar fresh create=69.78(2.16%) syncfs=31.156(0.21%) total=196.746(-0.245%) wins=5 runner=-1.273,3.235 alloc=33263616
+ci base create=1452.075(0%) syncfs=29.493(0%) total=1578.93(0%) wins=0 runner=0,0 alloc=33396736
+ci candidate create=1463.409(0.59%) syncfs=28.368(-3.24%) total=1595.929(0.771%) wins=3 runner=0.901,-0.176 alloc=33400832
+ci bundled create=1476.927(2.056%) syncfs=2.543(-91.467%) total=1618.874(2.574%) wins=3 runner=2.589,0.276 alloc=38371328
+ci rc create=1460.783(0.465%) syncfs=2.455(-91.872%) total=1579.08(-0.474%) wins=6 runner=0.706,-1.099 alloc=38391808
+ci tmpfs create=1458.675(0.489%) syncfs=2.436(-91.864%) total=1465.163(-7.321%) wins=10 runner=-6.564,-8.078 alloc=-
+ci ext4 create=1471.249(-0.254%) syncfs=173.494(492.706%) total=1655.329(3.488%) wins=0 runner=4.418,2.557 alloc=-
+ci fresh create=1485.701(1.141%) syncfs=29.627(-0.644%) total=1610.371(0.936%) wins=3 runner=1.132,-1.018 alloc=33402880
+peak MiB 384 156.145 -227.855
+current MiB 381.709 104.547 -277.164
+slab MiB 89.477 104.387 14.91

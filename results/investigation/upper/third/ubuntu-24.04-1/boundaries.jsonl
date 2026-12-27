@@ -1,0 +1,12 @@
+{"mode": "base", "test": "range", "ok": true, "blocks": 8}
+{"mode": "base", "test": "mmap", "ok": true, "blocks": 0}
+{"mode": "base", "test": "splice", "ok": true, "count": 501, "zero": false, "blocks": 0}
+{"mode": "base", "test": "fsync", "ok": true, "blocks": 8}
+{"mode": "dirty", "test": "range", "ok": true, "blocks": 8}
+{"mode": "dirty", "test": "mmap", "ok": true, "blocks": 0}
+{"mode": "dirty", "test": "splice", "ok": true, "count": 501, "zero": false, "blocks": 0}
+{"mode": "dirty", "test": "fsync", "ok": true, "blocks": 8}
+{"mode": "candidate", "test": "range", "ok": false, "blocks": 0}
+{"mode": "candidate", "test": "mmap", "ok": true, "blocks": 0}
+{"mode": "candidate", "test": "splice", "ok": true, "count": 501, "zero": false, "blocks": 0}
+{"mode": "candidate", "test": "fsync", "ok": true, "blocks": 8}
