@@ -6,27 +6,27 @@ const tmp=process.argv[2],dir=fs.mkdtempSync(tmp+'/pairs-'),m=dir+'/m',img=dir+'
 fs.mkdirSync(m);
 const run=(cmd,...args)=>execFileSync(cmd,args,{encoding:'utf8',timeout:120000,maxBuffer:8e6}).trim();
 const param=k=>fs.readFileSync('/sys/module/tmpdskfs/parameters/'+k,'utf8').trim();
-const modes=['bundled','base','control','eager','ext4','tmpfs'];
+const modes=['bundled','base','candidate','rc','ext4','tmpfs'];
 const cases=['0','1','501','4096','16384','half','churn','tar','ci'];
 const blocks=()=>fs.statSync(img).blocks*512;
 const now=()=>performance.now();
 const env=['--offline','--cache',tmp+'/cache','--ignore-scripts','--no-audit','--no-fund'];
 for(let rep=1;rep<=5;rep++){
-  const order=cases.flatMap(test=>[...modes,...test==='tar'?['build']:[]].map(mode=>({test,mode})));
+  const order=cases.flatMap(test=>modes.map(mode=>({test,mode})));
   for(let i=order.length-1;i;i--){let j=randomInt(i+1);[order[i],order[j]]=[order[j],order[i]]}
-  if(rep===5)for(const test of ['501','churn','tar'])for(const mode of ['control','eager',...test==='tar'?['build']:[]])order.push({test,mode,trace:true});
+  if(rep===5)for(const test of ['0','501','churn','tar','ci'])for(const mode of ['base','candidate'])order.push({test,mode,trace:true});
   for(const {test,mode,trace=false} of order){
-    const mod=!['ext4','tmpfs'].includes(mode),probe=['control','eager'].includes(mode)||trace;
+    const mod=!['ext4','tmpfs'].includes(mode),type=mode==='rc'?'rustfs':'tmpdskfs';
     const row={test,mode,rep,trace};
     if(mod){
       run('truncate','-s','4G',img);
-      run('insmod',`./${probe?'probe':mode==='build'?'base':mode}.ko`,...probe?[`eager=${+(mode==='eager')}`,`tmpdskfs_stats_enable=${+trace}`]:[]);
+      run('insmod',`./${mode}${trace?'Trace':''}.ko`,...trace?['tmpdskfs_stats_enable=1']:[]);
     }
     const start=now();
-    if(mod)run('mount','-t','tmpdskfs',...mode==='build'?['-o','build='+tar]:[],img,m);
+    if(mod)run('mount','-t',type,img,m);
     if(mode==='tmpfs')run('mount','-t','tmpfs','tmpfs',m);
     row.mount=now()-start;
-    assert.equal(run('findmnt','-no','FSTYPE','-T',m),mod?'tmpdskfs':mode);
+    assert.equal(run('findmnt','-no','FSTYPE','-T',m),mod?type:mode);
     if(['ci','tar'].includes(test)){
       if(test==='ci')for(const f of ['package.json','package-lock.json'])fs.copyFileSync(tmp+'/project/'+f,m+'/'+f);
       const a=now();
@@ -45,15 +45,14 @@ for(let rep=1;rep<=5;rep++){
     }
     if(mod)row.alloc=blocks();
     if(trace){
-      row.spans=param('spans').split(',').map(Number);
       row.stats=param('tmpdskfs_data_stats');
       row.folios=param('tmpdskfs_mmap_stats');
     }
     if(mod||mode==='tmpfs')run('umount',m);
     else for(const f of fs.readdirSync(m))fs.rmSync(m+'/'+f,{recursive:true});
     if(mod){
-      if(mode!=='bundled')assert.equal(+param('tmpdskfs_live_chunks'),0);
-      run('rmmod','tmpdskfs');fs.unlinkSync(img);
+      if(mode!=='bundled'&&mode!=='rc')assert.equal(+param('tmpdskfs_live_chunks'),0);
+      run('rmmod',mode==='rc'?'rustfs_probe':'tmpdskfs');fs.unlinkSync(img);
     }
     fs.appendFileSync('measures/data.jsonl',JSON.stringify(row)+'\n');
   }

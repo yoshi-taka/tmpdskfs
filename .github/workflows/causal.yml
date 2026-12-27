@@ -42,8 +42,18 @@ jobs:
           src=experiments/rust-freestanding/vfs_probe
           lscpu >> measures/host
           (sudo perf stat -e cycles,instructions,cache-misses true || true) &> measures/pmu
-          for v in base probe; do
-            if [[ $v == probe ]]; then git apply experiments/io-round/probe.patch; fi
+          git fetch --depth=1 origin 47c9f005239011074516d2159d59f6b585c4e71f 10fa4256558b26f9528bc6965a2c5fcfa18aca11
+          mkdir rc
+          git archive 10fa4256558b26f9528bc6965a2c5fcfa18aca11 experiments | tar xf - -C rc
+          make -C "rc/$src" RUST_TARGET="$target" >/dev/null
+          cp "rc/$src/rustfs_probe.ko" rc.ko
+          for v in base baseTrace candidate candidateTrace; do
+            git restore -- "$src"
+            if [[ $v == candidate* ]]; then git restore --source=47c9f005239011074516d2159d59f6b585c4e71f -- "$src"; fi
+            if [[ $v == *Trace ]]; then
+              sed -i -E '/blob = kvmalloc\(TMPDSKFS_XATTR_MAX, GFP_KERNEL\);/i\	kfs_stat_temp_alloc(TMPDSKFS_XATTR_MAX);' "$src/vfs_probe_main.c"
+              sed -i -E '/buf = kvmalloc\(total, GFP_KERNEL\);/i\	kfs_stat_temp_alloc(total);' "$src/vfs_probe_main.c"
+            fi
             make -C "$src" clean >/dev/null
             make -C "$src" RUST_TARGET="$target" >/dev/null
             cp "$src/tmpdskfs.ko" "$v.ko"
@@ -62,6 +72,9 @@ jobs:
             npm ci --cache "$RUNNER_TEMP/cache" --offline --ignore-scripts --no-audit --no-fund
           )
           sudo env PATH="$PATH" node experiments/io-round/causal.mjs "$RUNNER_TEMP"
+          git restore --source=47c9f005239011074516d2159d59f6b585c4e71f -- "$src"
+          make -C "$src" clean >/dev/null
+          sudo env RUST_TARGET="$target" PATH="$PATH" HOME="$HOME" bash "$src/run.sh" "$PWD/regression"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
