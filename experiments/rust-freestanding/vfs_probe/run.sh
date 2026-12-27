@@ -326,6 +326,21 @@ run_mode() {
 		p = os.path.join(root, "xa")
 		with open(p, "wb") as f:
 		    f.write(b"data")
+		assert not os.listxattr(p)
+		for op in (lambda: os.getxattr(p, "user.alpha"),
+		           lambda: os.removexattr(p, "user.alpha"),
+		           lambda: os.setxattr(p, "user.alpha", b"x", os.XATTR_REPLACE)):
+		    try:
+		        op()
+		        raise AssertionError("missing attribute unexpectedly found")
+		    except OSError as e:
+		        assert e.errno == errno.ENODATA, e
+		for payload in (b"", b"v" * 60000):
+		    os.setxattr(p, "user.alpha", payload, os.XATTR_CREATE)
+		    assert os.listxattr(p) == ["user.alpha"]
+		    assert os.getxattr(p, "user.alpha") == payload
+		    os.removexattr(p, "user.alpha")
+		    assert not os.listxattr(p)
 		os.setxattr(p, "user.alpha", b"one")
 		os.setxattr(p, "user.beta", b"two" * 100)
 		assert os.getxattr(p, "user.alpha") == b"one"

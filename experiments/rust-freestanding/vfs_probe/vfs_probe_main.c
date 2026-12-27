@@ -2294,26 +2294,36 @@ static void tmpdskfs_save_meta(struct inode *inode, u32 ctx)
  */
 #define TMPDSKFS_XATTR_MAX (64 * 1024)
 
-static ssize_t tmpdskfs_xattr_load(struct inode *inode, void *buf, size_t cap)
+/* Writes can query security.capability even on a fresh inode. Resolve the
+ * immutable blob once and allocate only when the attribute list exists. */
+static ssize_t tmpdskfs_xattr_load(struct inode *inode, void **out)
 {
 	struct tmpdskfs_mount *m = inode->i_sb->s_fs_info;
 	u32 ctx = tmpdskfs_ctx(inode->i_sb);
 	u32 total, h1;
+	void *buf;
 	ssize_t n;
 
+	*out = NULL;
 	if (tmpdskfs_ns_xattr_get(ctx, inode->i_ino, &h1) < 0)
 		return -EIO;
 	if (!h1)
 		return 0;
-	if (cap < 4)
-		return -ERANGE;
 	n = tmpdskfs_read_kbuf_direct(m, ctx, h1 - 1, 0, &total, 4);
 	if (n != 4 || total < 4)
 		return -EIO;
-	if (total > cap)
+	if (total > TMPDSKFS_XATTR_MAX)
 		return -ERANGE;
+	buf = kvmalloc(total, GFP_KERNEL);
+	if (!buf)
+		return -ENOMEM;
 	n = tmpdskfs_read_kbuf_direct(m, ctx, h1 - 1, 0, buf, total);
-	return n == (ssize_t)total ? (ssize_t)total : -EIO;
+	if (n != total) {
+		kvfree(buf);
+		return -EIO;
+	}
+	*out = buf;
+	return total;
 }
 
 static int tmpdskfs_xattr_store(struct inode *inode, const void *blob,
@@ -2372,17 +2382,12 @@ static int tmpdskfs_xattr_get_one(struct inode *inode, const char *name,
 	void *blob;
 	int ret = -ENODATA;
 
-	blob = kvmalloc(TMPDSKFS_XATTR_MAX, GFP_KERNEL);
-	if (!blob)
-		return -ENOMEM;
-	total = tmpdskfs_xattr_load(inode, blob, TMPDSKFS_XATTR_MAX);
-	if (total < 0) {
-		ret = (int)total;
-		goto out;
-	}
+	total = tmpdskfs_xattr_load(inode, &blob);
+	if (total <= 0)
+		return total ? (int)total : -ENODATA;
 	pos = (const u8 *)blob + 4;
 	end = (const u8 *)blob + total;
-	while (total && tmpdskfs_xattr_next(&pos, end, &nl, &vl, &n, &v)) {
+	while (tmpdskfs_xattr_next(&pos, end, &nl, &vl, &n, &v)) {
 		if (nl != nlen || memcmp(name, n, nl))
 			continue;
 		if (!value) {
@@ -2395,7 +2400,6 @@ static int tmpdskfs_xattr_get_one(struct inode *inode, const char *name,
 		}
 		break;
 	}
-out:
 	kvfree(blob);
 	return ret;
 }
@@ -2413,19 +2417,18 @@ static int tmpdskfs_xattr_set_one(struct inode *inode, const char *name,
 
 	if (!nlen || nlen > 255 || size > XATTR_SIZE_MAX)
 		return -EINVAL;
-	old = kvmalloc(TMPDSKFS_XATTR_MAX, GFP_KERNEL);
+	olen = tmpdskfs_xattr_load(inode, &old);
+	if (olen < 0)
+		return (int)olen;
+	if (!olen && (!value || (flags & XATTR_REPLACE)))
+		return -ENODATA;
 	new = kvmalloc(TMPDSKFS_XATTR_MAX, GFP_KERNEL);
-	if (!old || !new) {
+	if (!new) {
 		ret = -ENOMEM;
 		goto out;
 	}
-	olen = tmpdskfs_xattr_load(inode, old, TMPDSKFS_XATTR_MAX);
-	if (olen < 0) {
-		ret = (int)olen;
-		goto out;
-	}
-	pos = (const u8 *)old + 4;
-	end = (const u8 *)old + olen;
+	pos = olen ? (const u8 *)old + 4 : NULL;
+	end = olen ? (const u8 *)old + olen : NULL;
 	while (olen && tmpdskfs_xattr_next(&pos, end, &nl, &vl, &n, &v)) {
 		if (nl == nlen && !memcmp(n, name, nlen)) {
 			found = true;
@@ -2532,17 +2535,12 @@ static ssize_t tmpdskfs_listxattr(struct dentry *dentry, char *list,
 	void *blob;
 	int ret;
 
-	blob = kvmalloc(TMPDSKFS_XATTR_MAX, GFP_KERNEL);
-	if (!blob)
-		return -ENOMEM;
-	total = tmpdskfs_xattr_load(inode, blob, TMPDSKFS_XATTR_MAX);
-	if (total < 0) {
-		ret = (int)total;
-		goto out;
-	}
+	total = tmpdskfs_xattr_load(inode, &blob);
+	if (total <= 0)
+		return total;
 	pos = (const u8 *)blob + 4;
 	end = (const u8 *)blob + total;
-	while (total && tmpdskfs_xattr_next(&pos, end, &nl, &vl, &n, &v)) {
+	while (tmpdskfs_xattr_next(&pos, end, &nl, &vl, &n, &v)) {
 		if (nl > 8 && !memcmp(n, XATTR_TRUSTED_PREFIX, 8) &&
 		    !capable(CAP_SYS_ADMIN))
 			continue;
@@ -2554,7 +2552,7 @@ static ssize_t tmpdskfs_listxattr(struct dentry *dentry, char *list,
 		ret = -ERANGE;
 	} else {
 		pos = (const u8 *)blob + 4;
-		while (total && tmpdskfs_xattr_next(&pos, end, &nl, &vl, &n, &v)) {
+		while (tmpdskfs_xattr_next(&pos, end, &nl, &vl, &n, &v)) {
 			if (nl > 8 && !memcmp(n, XATTR_TRUSTED_PREFIX, 8) &&
 			    !capable(CAP_SYS_ADMIN))
 				continue;
@@ -2564,7 +2562,6 @@ static ssize_t tmpdskfs_listxattr(struct dentry *dentry, char *list,
 		}
 		ret = need;
 	}
-out:
 	kvfree(blob);
 	return ret;
 }
