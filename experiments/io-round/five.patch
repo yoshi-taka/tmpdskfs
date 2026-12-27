@@ -1,0 +1,76 @@
+diff --git a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+index 3b0c6bb..1c3a88d 100644
+--- a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
++++ b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+@@ -669,6 +669,8 @@ static ssize_t tmpdskfs_be_write_iov(struct tmpdskfs_mount *m, bool priv, u64 of
+ 	return n;
+ }
+ 
++static unsigned int trial;
++module_param(trial, uint, 0444);
+ static int tmpdskfs_be_fsync_range(struct tmpdskfs_mount *m, bool priv, u64 off,
+ 				 size_t len, int datasync)
+ {
+@@ -678,6 +680,8 @@ static int tmpdskfs_be_fsync_range(struct tmpdskfs_mount *m, bool priv, u64 off,
+ 		return -EIO;
+ 	if (!len)
+ 		return 0;
++	if (trial == 2)
++		return file_write_and_wait_range(f, off, off + len - 1);
+ 	return vfs_fsync_range(f, (loff_t)off, (loff_t)(off + len - 1),
+ 			       datasync);
+ }
+@@ -730,7 +734,7 @@ static int tmpdskfs_be_open(struct tmpdskfs_mount *m, struct fs_context *fc,
+ 		be->base = filp_open(fc->source, O_RDONLY | O_LARGEFILE, 0);
+ 	else
+ 		be->base = filp_open(fc->source,
+-				     O_RDWR | O_CREAT | O_LARGEFILE, 0600);
++				     O_RDWR | O_CREAT | O_LARGEFILE | (trial == 3 ? O_NOATIME : 0), 0600);
+ 	if (IS_ERR(be->base)) {
+ 		err = PTR_ERR(be->base);
+ 		be->base = NULL;
+@@ -786,6 +790,10 @@ static int tmpdskfs_be_open(struct tmpdskfs_mount *m, struct fs_context *fc,
+ 			goto fail;
+ 		}
+ 	}
++	if (trial == 3)
++		be->base->f_mode |= FMODE_NOCMTIME;
++	if (clone && trial == 5)
++		vfs_fadvise(be->base, 0, 16 << 20, POSIX_FADV_WILLNEED);
+ 	m->be = be;
+ 	return 0;
+ fail:
+@@ -1280,7 +1288,8 @@ static ssize_t tmpdskfs_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 			if (err)
+ 				return err;
+ 		}
+-	} else if (tmpdskfs_range_needs_writeback(inode, pos, pos + left - 1)) {
++	} else if (trial == 6 || (trial == 1 && !mapping_empty(inode->i_mapping)) ||
++		   tmpdskfs_range_needs_writeback(inode, pos, pos + left - 1)) {
+ 		/* Read through the same mapping as buffered writers and splice. */
+ 		return filemap_read(iocb, to, 0);
+ 	}
+@@ -1380,6 +1389,13 @@ static ssize_t tmpdskfs_write_iter_locked(struct kiocb *iocb, struct iov_iter *f
+ 	/* Buffered writes stay in the page cache: extents are allocated and
+ 	 * written by writepages, so a file deleted before writeback never
+ 	 * reaches the backing file. */
++	if (!(iocb->ki_flags & IOCB_DIRECT) && trial == 4) {
++		old_size = i_size_read(inode);
++		ret = generic_perform_write(iocb, from);
++		if (i_size_read(inode) > old_size)
++			tmpdskfs_ns_set_size(tmpdskfs_ctx(inode->i_sb), inode->i_ino, i_size_read(inode));
++		return ret;
++	}
+ 	if (!(iocb->ki_flags & IOCB_DIRECT))
+ 		return generic_perform_write(iocb, from);
+ 
+@@ -1982,7 +1998,8 @@ static int tmpdskfs_write_end(const struct kiocb *iocb, struct address_space *ma
+ 	if (copied) {
+ 		if (end > i_size_read(inode)) {
+ 			i_size_write(inode, end);
+-			tmpdskfs_ns_set_size(tmpdskfs_ctx(inode->i_sb),
++			if (trial != 4)
++				tmpdskfs_ns_set_size(tmpdskfs_ctx(inode->i_sb),
+ 					     inode->i_ino, (u64)end);
+ 		}
+ 		folio_mark_dirty(folio);
