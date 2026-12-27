@@ -1039,7 +1039,38 @@ assert os.pread(fd, p, 0) == b"F"*37 + b"C"*(p-37)
 assert os.pwrite(fd, b"G" * 313, p) == 313
 os.ftruncate(fd, 2*p)
 assert os.pread(fd, p, p) == b"G" * 313 + bytes(p - 313)
+os.ftruncate(fd, 0)
+os.lseek(fd, 0, os.SEEK_SET)
+prefix = b"Z" * (17*p+53)
+buf = c.create_string_buffer(prefix)
+vec = (Iov * 2)(Iov(c.addressof(buf), len(prefix)), Iov(None, p))
+assert libc.writev(fd, vec, 2) == len(prefix)
+assert os.fstat(fd).st_size == len(prefix)
+evict(fd)
+assert os.pread(fd, len(prefix)+1, 0) == prefix
 os.close(fd)
+def calls():
+    with open("/sys/module/tmpdskfs/parameters/tmpdskfs_data_stats") as f:
+        return int(f.read().split("backing_calls=")[1].split()[0])
+with open(sys.argv[1], "wb", buffering=0) as f:
+    assert f.write(b"A"*501) == 501
+    os.fsync(f.fileno())
+before = calls()
+with open(sys.argv[1], "r+b", buffering=0) as f:
+    assert f.read() == b"A"*501
+    assert calls() == before
+    with mmap.mmap(f.fileno(), 0) as mm:
+        mm[17] = 66
+        mm.flush()
+    expected = b"A"*17+b"B"+b"A"*483
+    assert os.pread(f.fileno(), 501, 0) == expected
+    evict(f.fileno())
+    before = calls()
+    assert os.pread(f.fileno(), 501, 0) == expected
+    assert calls() > before
+    f.truncate(18)
+    f.truncate(501)
+    assert os.pread(f.fileno(), 501, 0) == expected[:18]+bytes(483)
 PY
 umount "$MNT" || fail "overwrite umount"
 rmmod tmpdskfs || fail "overwrite rmmod"

@@ -1280,8 +1280,10 @@ static ssize_t tmpdskfs_read_iter(struct kiocb *iocb, struct iov_iter *to)
 			if (err)
 				return err;
 		}
-	} else if (tmpdskfs_range_needs_writeback(inode, pos, pos + left - 1)) {
-		/* Read through the same mapping as buffered writers and splice. */
+	} else if (tmpdskfs_range_needs_writeback(inode, pos, pos + left - 1) ||
+		   (size <= PAGE_SIZE && !mapping_empty(inode->i_mapping))) {
+		/* For a one-page file the writer's clean folio can serve the
+		 * whole read after sync. Keep cold reads on the backing path. */
 		return filemap_read(iocb, to, 0);
 	}
 	done = tmpdskfs_read_iter_direct(inode, to, &pos, left);
@@ -1380,8 +1382,17 @@ static ssize_t tmpdskfs_write_iter_locked(struct kiocb *iocb, struct iov_iter *f
 	/* Buffered writes stay in the page cache: extents are allocated and
 	 * written by writepages, so a file deleted before writeback never
 	 * reaches the backing file. */
-	if (!(iocb->ki_flags & IOCB_DIRECT))
-		return generic_perform_write(iocb, from);
+	if (!(iocb->ki_flags & IOCB_DIRECT)) {
+		/* write_end publishes i_size before dirtying each folio. Mirror
+		 * the final size once under i_rwsem, including short writes. */
+		old_size = i_size_read(inode);
+		ret = generic_perform_write(iocb, from);
+		pos = i_size_read(inode);
+		if (pos > old_size)
+			tmpdskfs_ns_set_size(tmpdskfs_ctx(inode->i_sb),
+					     inode->i_ino, pos);
+		return ret;
+	}
 
 	start = iocb->ki_pos;
 	pos = iocb->ki_pos;
@@ -1980,11 +1991,8 @@ static int tmpdskfs_write_end(const struct kiocb *iocb, struct address_space *ma
 		folio_mark_uptodate(folio);
 	}
 	if (copied) {
-		if (end > i_size_read(inode)) {
+		if (end > i_size_read(inode))
 			i_size_write(inode, end);
-			tmpdskfs_ns_set_size(tmpdskfs_ctx(inode->i_sb),
-					     inode->i_ino, (u64)end);
-		}
 		folio_mark_dirty(folio);
 	}
 	folio_unlock(folio);
