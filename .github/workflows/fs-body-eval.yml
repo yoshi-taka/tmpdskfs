@@ -71,7 +71,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-unknown-none
@@ -91,7 +91,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-micro && dmesg > fs-body-micro/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-micro
@@ -105,7 +105,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-unknown-none
@@ -125,7 +125,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-read && dmesg > fs-body-read/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-read
@@ -139,7 +139,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-unknown-none
@@ -162,7 +162,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-perf && dmesg > fs-body-perf/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-perf
@@ -176,7 +176,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-unknown-none
@@ -196,7 +196,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-counters && dmesg > fs-body-counters/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-counters
@@ -210,7 +210,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-unknown-none
@@ -232,7 +232,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-scale && dmesg > fs-body-scale/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-scale
@@ -246,7 +246,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
@@ -276,7 +276,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-memory && dmesg > fs-body-memory/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-memory
@@ -290,7 +290,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
@@ -318,7 +318,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-disk && dmesg > fs-body-disk/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-disk
@@ -332,7 +332,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-unknown-none
@@ -353,7 +353,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-lifecycle && dmesg > fs-body-lifecycle/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-lifecycle
@@ -369,7 +369,7 @@ jobs:
     env:
       WORK: /tmp/fs-body-work-longrun
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-unknown-none
@@ -393,7 +393,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-longrun && dmesg > fs-body-longrun/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-longrun
@@ -422,7 +422,7 @@ jobs:
       WORK: /tmp/fs-body-work-actions
       WORKLOAD_MMAP_STATS: "${{ inputs.workload_mmap_stats || '0' }}"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
@@ -471,7 +471,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-workloads && dmesg > fs-body-workloads/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-workloads-${{ matrix.arch }}
@@ -487,7 +487,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
@@ -529,7 +529,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-isolation && dmesg > fs-body-isolation/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-isolation
@@ -543,7 +543,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-unknown-none
@@ -568,7 +568,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-backend && dmesg > fs-body-backend/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-backend
@@ -584,7 +584,7 @@ jobs:
     env:
       WORK: /tmp/fs-body-work-actions
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
@@ -616,7 +616,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-pnpm-ab && dmesg > fs-body-pnpm-ab/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-pnpm-ab
@@ -632,7 +632,7 @@ jobs:
     env:
       WORK: /tmp/fs-body-work-final
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
@@ -789,7 +789,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-final && dmesg > fs-body-final/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-final
@@ -804,7 +804,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: build real Core Engine layout bench
         run: |
@@ -826,7 +826,7 @@ jobs:
             done
           done
           cat fs-body-engine/engine/out-*.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-engine
@@ -845,7 +845,7 @@ jobs:
     env:
       WORK: /tmp/fs-body-work-cargodiag
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-unknown-none
@@ -877,14 +877,14 @@ jobs:
       - name: kernel log and upload
         if: always()
         run: sudo sh -c 'mkdir -p cargo-diag-arm64 && dmesg > cargo-diag-arm64/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-cargo-diag-arm64
           path: cargo-diag-arm64/
           retention-days: 30
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-mmap-arm64
@@ -903,7 +903,7 @@ jobs:
     env:
       WORK: /tmp/fs-body-work-arm64
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-unknown-none
@@ -969,7 +969,7 @@ jobs:
       - name: kernel log and upload
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-arm64 && dmesg > fs-body-arm64/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-arm64
@@ -988,7 +988,7 @@ jobs:
     env:
       WORK: /tmp/fs-body-work-x86-body
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-unknown-none
@@ -1054,7 +1054,7 @@ jobs:
       - name: kernel log and upload
         if: always()
         run: sudo sh -c 'mkdir -p fs-body-x86 && dmesg > fs-body-x86/dmesg-runner.txt' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-x86
@@ -1068,7 +1068,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
@@ -1199,7 +1199,7 @@ jobs:
             done
           done
           cat arm64-pmu/engine-layouts-old/out-*.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fs-body-arm64-pmu

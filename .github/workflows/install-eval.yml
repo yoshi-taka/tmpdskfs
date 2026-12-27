@@ -71,7 +71,7 @@ jobs:
 
       - name: upload acquire result
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: install-acquire-${{ matrix.arch }}-r${{ matrix.rep }}
           path: ${{ runner.temp }}/acquire/
@@ -89,7 +89,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 240
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
@@ -126,7 +126,7 @@ jobs:
 
       - name: upload comparison results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: install-compare-${{ matrix.arch }}
           path: install-eval-${{ matrix.arch }}/

@@ -42,7 +42,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 240
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.rust_target }}
@@ -89,7 +89,7 @@ jobs:
         run: sudo sh -c 'mkdir -p "fs-body-${{ matrix.arch }}-${{ matrix.suite }}" && dmesg > "fs-body-${{ matrix.arch }}-${{ matrix.suite }}/dmesg-runner.txt"' || true
       - name: upload raw fs body artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fs-body-five-${{ matrix.arch }}-${{ matrix.suite }}
           path: fs-body-${{ matrix.arch }}-${{ matrix.suite }}/

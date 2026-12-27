@@ -78,7 +78,7 @@ jobs:
     steps:
       - name: checkout-warm
         if: matrix.variant == 'remote-warm' || matrix.variant == 'local-warm'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
 
@@ -97,7 +97,7 @@ jobs:
 
       - name: checkout-after-cold
         if: matrix.variant == 'remote-cold' || matrix.variant == 'remote-empty-first'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
 

@@ -32,7 +32,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: install perf on arm64
         if: matrix.arch == 'arm64'
@@ -172,7 +172,7 @@ jobs:
               raise SystemExit("empty extent variants output")
           print(open("extent-eval/extent-variants.csv").read())
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: extent-eval-${{ matrix.arch }}

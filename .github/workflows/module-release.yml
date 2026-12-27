@@ -37,7 +37,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.rust_target }}
@@ -55,7 +55,7 @@ jobs:
           mkdir -p /tmp/stage
           cp experiments/rust-freestanding/vfs_probe/tmpdskfs.ko "/tmp/stage/$name"
           echo "built $name on $(uname -m)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: module-${{ matrix.arch }}-${{ matrix.shard }}
           path: /tmp/stage/*.ko
@@ -67,8 +67,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: module-*
           merge-multiple: true

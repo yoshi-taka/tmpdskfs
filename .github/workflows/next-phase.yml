@@ -25,13 +25,13 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: run scaling matrix
         run: |
           bash experiments/scaling/run_matrix.sh "scaling-${{ matrix.arch }}" || true
       - name: upload
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: scaling-${{ matrix.arch }}
           path: scaling-${{ matrix.arch }}/
@@ -51,7 +51,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: build
         run: cc -O2 -Wall -Wextra -o bench_layout experiments/meta_layout/bench_layout.c
       - name: measure layouts
@@ -66,7 +66,7 @@ jobs:
           done
       - name: upload
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: layout-${{ matrix.arch }}
           path: layout-${{ matrix.arch }}/

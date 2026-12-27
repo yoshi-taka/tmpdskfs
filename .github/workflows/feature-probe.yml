@@ -15,7 +15,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.rust_target }}
@@ -32,7 +32,7 @@ jobs:
         run: |
           sudo env "PATH=$PATH" "HOME=$HOME" bash experiments/bench/feature_probe.sh "feature-probe-${{ matrix.arch }}"
           sudo chown -R "$(id -u):$(id -g)" "feature-probe-${{ matrix.arch }}" || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: feature-probe-${{ matrix.arch }}

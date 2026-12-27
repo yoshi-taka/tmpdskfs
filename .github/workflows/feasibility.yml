@@ -23,7 +23,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: install probe dependencies
         run: |
@@ -46,7 +46,7 @@ jobs:
 
       - name: upload probe log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: feasibility-probe-${{ matrix.arch }}
           path: probe-*.log

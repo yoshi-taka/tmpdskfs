@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
@@ -51,7 +51,7 @@ jobs:
             sudo bash experiments/io-round/create.sh
           fi
           sudo env PATH="$PATH" HOME="$HOME" bash experiments/rust-freestanding/vfs_probe/run.sh "$PWD/regression"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ${{ matrix.variant }}-coherence-${{ matrix.sample }}
@@ -64,7 +64,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -91,10 +91,10 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: v0.1.0-rc3
           path: rc3
@@ -107,7 +107,7 @@ jobs:
           sudo apt-get install -y -qq fio blktrace linux-headers-$(uname -r)
           bash experiments/io-round/build.sh
       - run: sudo env RUST_BIN="$(rustup which rustc)" bash experiments/io-round/run.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: io-${{ matrix.runner }}-${{ matrix.sample }}

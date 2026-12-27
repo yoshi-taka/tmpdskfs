@@ -38,7 +38,7 @@ jobs:
     env:
       WORK: /tmp/extent-direct-work-actions
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
@@ -92,7 +92,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p "extent-direct-${{ matrix.arch }}" && dmesg > "extent-direct-${{ matrix.arch }}/dmesg-runner.txt"' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: extent-direct-${{ matrix.arch }}

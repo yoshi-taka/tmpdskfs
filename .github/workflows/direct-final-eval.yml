@@ -36,7 +36,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.rust_target }}
@@ -74,7 +74,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p "direct-final-${{ matrix.arch }}" && dmesg > "direct-final-${{ matrix.arch }}/dmesg-trace.txt"' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: direct-trace-${{ matrix.arch }}
@@ -99,7 +99,7 @@ jobs:
     env:
       WORK: /tmp/direct-final-work-actions
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
@@ -139,7 +139,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p "direct-final-${{ matrix.arch }}" && dmesg > "direct-final-${{ matrix.arch }}/dmesg-piece.txt"' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: direct-piece-${{ matrix.arch }}
@@ -164,7 +164,7 @@ jobs:
     env:
       WORK: /tmp/direct-memory-work-actions
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
@@ -194,7 +194,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p "direct-final-${{ matrix.arch }}" && dmesg > "direct-final-${{ matrix.arch }}/dmesg-memory.txt"' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: direct-memory-${{ matrix.arch }}
@@ -219,7 +219,7 @@ jobs:
     env:
       WORK: /tmp/direct-workload-work-actions
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
@@ -267,7 +267,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p "direct-final-${{ matrix.arch }}" && dmesg > "direct-final-${{ matrix.arch }}/dmesg-workloads.txt"' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: direct-workloads-${{ matrix.arch }}

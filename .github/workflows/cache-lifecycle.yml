@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -37,7 +37,7 @@ jobs:
         run: make -j"$(nproc)" -C experiments/rust-freestanding/vfs_probe
 
       - name: upload module
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tmpdskfs-ko
           path: experiments/rust-freestanding/vfs_probe/tmpdskfs.ko
@@ -128,7 +128,7 @@ jobs:
           key: fc-${{ github.run_id }}-tmpdskfs-fc
 
       - name: upload metrics
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cache-metrics-save
           path: /tmp/cache-art/metrics.csv
@@ -140,7 +140,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: install tools
         run: |
@@ -148,7 +148,7 @@ jobs:
           sudo timeout 300 apt-get install -y -qq time python3 erofs-utils zstd || true
 
       - name: download module
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: tmpdskfs-ko
           path: /tmp/ko
@@ -238,7 +238,7 @@ jobs:
 
       - name: upload metrics
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cache-metrics-restore
           path: /tmp/cache-art/metrics-restore.csv

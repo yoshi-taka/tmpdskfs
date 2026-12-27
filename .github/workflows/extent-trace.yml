@@ -25,7 +25,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.rust_target }}
@@ -44,7 +44,7 @@ jobs:
       - name: kernel log
         if: always()
         run: sudo sh -c 'mkdir -p "extent-trace-${{ matrix.arch }}" && dmesg > "extent-trace-${{ matrix.arch }}/dmesg-runner.txt"' || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: extent-trace-${{ matrix.arch }}

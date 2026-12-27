@@ -25,7 +25,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
@@ -58,7 +58,7 @@ jobs:
             "$ARCH" "results/fs-body/workloads-names.csv" \
             > "ns-fp-${{ matrix.arch }}/results.csv"
           cat "ns-fp-${{ matrix.arch }}/results.csv"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ns-fp-${{ matrix.arch }}
