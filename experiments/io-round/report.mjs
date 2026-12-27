@@ -4,10 +4,18 @@ const med=a=>{a.sort((x,y)=>x-y);return (a[Math.floor((a.length-1)/2)]+a[Math.fl
 const fmt=a=>+med(a).toFixed(3);
 const root=process.argv[2];
 const groups={};
+const locks=new Set();
+assert.equal(fs.readdirSync(root).length,4);
 for(const d of fs.readdirSync(root)){
  const path=root+'/'+d+'/';
- const arch=fs.readFileSync(path+'host','utf8').includes('aarch64')?'arm64':'x86';
+ const host=fs.readFileSync(path+'host','utf8');
+ const arch=host.includes('aarch64')?'arm64':'x86';
+ const lock=host.match(/([a-f0-9]{64})  package-lock.json/);
+ if(lock)locks.add(lock[1]);
  const rows=fs.readFileSync(path+'five.jsonl','utf8').trim().split('\n').map(x=>JSON.parse(x));
+ const keys=new Set(rows.map(r=>[r.test,r.mode,r.rep].join(':')));
+ assert.equal(keys.size,rows.length);
+ for(const r of rows)assert(r.rep>=1&&r.rep<=5);
  const pairs=groups[arch]??={};
  for(const row of rows){
    const id=row.test+' '+row.mode;
@@ -16,6 +24,7 @@ for(const d of fs.readdirSync(root)){
    (pairs[id]??=[]).push([ref[0],row]);
  }
 }
+assert(locks.size<=1);
 for(const [arch,pairs] of Object.entries(groups)){
  for(const [id,rows] of Object.entries(pairs).sort()){
    assert.equal(rows.length,10);
