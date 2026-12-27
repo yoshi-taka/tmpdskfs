@@ -19,7 +19,8 @@ for(const arch of ['ubuntu-24.04','ubuntu-24.04-arm']){
   });
   console.log(arch);
   for(const test of ['0','1','501','4096','16384','half','churn','tar','ci']){
-    const modes=['base','bundled','control','eager','ext4','tmpfs',...test==='tar'?['build']:[]];
+    const first=process.argv[3]==='first';
+    const modes=['base','bundled',...first?['control','eager']:['rc','candidate'],'ext4','tmpfs',...first&&test==='tar'?['build']:[]];
     const rows=mode=>hosts.flatMap(get=>[1,2,3,4,5].map(i=>get(test,mode,i)));
     const values=(mode,k)=>rows(mode).map(r=>r[k]);
     const keys=['create','unlink','syncfs','backing','total','alloc'].filter(k=>rows('base')[0][k]!==undefined);
@@ -27,10 +28,19 @@ for(const arch of ['ubuntu-24.04','ubuntu-24.04-arm']){
       const ref=mode==='eager'?'control':mode==='base'?'bundled':'base';
       const delta=values(mode,'total').map((v,i)=>100*(v/values(ref,'total')[i]-1));
       const runner=hosts.map((_,i)=>med(delta.slice(5*i,5*i+5)));
-      const medians=keys.filter(k=>rows(mode)[0][k]!==undefined).map(k=>`${k}=${f(med(values(mode,k)))}`).join(' ');
+      const medians=keys.filter(k=>rows(mode)[0][k]!==undefined).map(k=>{
+        assert(values(mode,k).every(v=>Number.isFinite(v)&&v>=0));
+        return `${k}=${f(med(values(mode,k)))}`;
+      }).join(' ');
       console.log(`${test} ${mode} ${medians} vs ${ref}: ${f(med(delta))}% wins=${delta.filter(v=>v<0).length} runner=${runner.map(f)}`);
     }
-    if(['501','churn','tar'].includes(test)){
+    if(!first&&['0','501','churn','tar','ci'].includes(test)){
+      for(const mode of ['base','candidate']){
+        const traces=hosts.map(get=>get(test,mode,5,1));
+        console.log(test,mode,'allocRequests',traces.map(r=>Number((r.beforeRead??r.stats).match(/temp_alloc_bytes=(\d+)/)[1])).join());
+      }
+    }
+    if(first&&['501','churn','tar'].includes(test)){
       for(const mode of ['control','eager',...test==='tar'?['build']:[]]){
         const traces=hosts.map(get=>get(test,mode,5,1));
         console.log(test,mode,'ms',traces[0].spans.map((_,i)=>f(med(traces.map(r=>r.spans[i]))/1e6)).join(),traces[0].beforeRead??traces[0].stats,traces[0].folios);

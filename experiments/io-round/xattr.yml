@@ -1,4 +1,5 @@
 name: causal-small
+# Archived xattr trial.
 on:
   push:
     branches: [research/causal-small]
