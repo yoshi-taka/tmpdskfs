@@ -1,0 +1,52 @@
+name: five-io
+on:
+  push:
+    branches: [research/io-five]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        rep: [1]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Measure sparse mmap and one-byte edits after streaming writes
+        run: |
+          mkdir measures
+          uname -a | tee measures/host
+          target=x86_64-unknown-none
+          if [[ $(uname -m) = aarch64 ]]; then target=aarch64-unknown-none-softfloat; fi
+          rustup target add "$target"
+          if [[ ! -d /lib/modules/$(uname -r)/build ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq "linux-headers-$(uname -r)"
+          fi
+          src=experiments/rust-freestanding/vfs_probe
+          git fetch --depth=1 origin b51a3989b37c16187884e0cff12597b09c3e758f
+          mkdir "$RUNNER_TEMP/mnt"
+          for v in base candidate folio; do
+            if [[ $v == candidate ]]; then git restore --source=FETCH_HEAD -- "$src"; fi
+            if [[ $v == folio ]]; then git apply experiments/io-round/folio.patch; fi
+            make -C "$src" clean >/dev/null
+            make -C "$src" RUST_TARGET="$target" >/dev/null
+            echo "$v" | tee -a measures/check
+            truncate -s 4G "$RUNNER_TEMP/$v.img"
+            sudo insmod "$src/tmpdskfs.ko" tmpdskfs_stats_enable=1
+            sudo mount -t tmpdskfs "$RUNNER_TEMP/$v.img" "$RUNNER_TEMP/mnt"
+            sudo python3 experiments/io-round/boundaries.py "$RUNNER_TEMP/mnt" "$RUNNER_TEMP/$v.img" | tee -a measures/check
+            sudo umount "$RUNNER_TEMP/mnt"
+            sudo rmmod tmpdskfs
+          done
+          if sudo dmesg | grep -E 'BUG:|WARNING: CPU|Oops:|general protection fault'; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.runner }}-${{ matrix.rep }}
+          path: measures/

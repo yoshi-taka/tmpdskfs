@@ -1,0 +1,210 @@
+diff --git a/experiments/rust-freestanding/vfs_probe/run.sh b/experiments/rust-freestanding/vfs_probe/run.sh
+index 374aa21..40629c7 100755
+--- a/experiments/rust-freestanding/vfs_probe/run.sh
++++ b/experiments/rust-freestanding/vfs_probe/run.sh
+@@ -1001,7 +1001,8 @@ run_mode direct
+ stamp "== buffered overwrite: full coverage, EOF and faulted prefix =="
+ insmod "$HERE/tmpdskfs.ko" tmpdskfs_stats_enable=1 || fail "overwrite insmod"
+ truncate -s 64M "$RIMG" || fail "overwrite backing"
+-mount -t tmpdskfs "$RIMG" "$MNT" || fail "overwrite mount"
++for option in defaults large_folios; do
++mount -t tmpdskfs -o "$option" "$RIMG" "$MNT" || fail "overwrite mount $option"
+ python3 - "$MNT/replace" <<'PY' || fail "overwrite integrity"
+ import ctypes as c, mmap, os, sys
+ def fills():
+@@ -1019,7 +1020,7 @@ n = fills()
+ data = b"C" * p + b"D" * 313
+ assert os.pwrite(fd, data, 0) == len(data)
+ # First page is aligned; the packed final 313 bytes keep their read.
+-assert fills() == n + 1
++assert fills() == n + 1, (n, fills())
+ assert os.pread(fd, len(data), 0) == data
+ evict(fd)
+ assert os.pwrite(fd, b"E" * 13, p) == 13
+@@ -1039,9 +1040,41 @@ assert os.pread(fd, p, 0) == b"F"*37 + b"C"*(p-37)
+ assert os.pwrite(fd, b"G" * 313, p) == 313
+ os.ftruncate(fd, 2*p)
+ assert os.pread(fd, p, p) == b"G" * 313 + bytes(p - 313)
++os.ftruncate(fd, 0)
++os.lseek(fd, 0, os.SEEK_SET)
++prefix = b"Z" * (17*p+53)
++buf = c.create_string_buffer(prefix)
++vec = (Iov * 2)(Iov(c.addressof(buf), len(prefix)), Iov(None, p))
++assert libc.writev(fd, vec, 2) == len(prefix)
++assert os.fstat(fd).st_size == len(prefix)
++evict(fd)
++assert os.pread(fd, len(prefix)+1, 0) == prefix
+ os.close(fd)
++def calls():
++    with open("/sys/module/tmpdskfs/parameters/tmpdskfs_data_stats") as f:
++        return int(f.read().split("backing_calls=")[1].split()[0])
++with open(sys.argv[1], "wb", buffering=0) as f:
++    assert f.write(b"A"*501) == 501
++    os.fsync(f.fileno())
++before = calls()
++with open(sys.argv[1], "r+b", buffering=0) as f:
++    assert f.read() == b"A"*501
++    assert calls() == before
++    with mmap.mmap(f.fileno(), 0) as mm:
++        mm[17] = 66
++        mm.flush()
++    expected = b"A"*17+b"B"+b"A"*483
++    assert os.pread(f.fileno(), 501, 0) == expected
++    evict(f.fileno())
++    before = calls()
++    assert os.pread(f.fileno(), 501, 0) == expected
++    assert calls() > before
++    f.truncate(18)
++    f.truncate(501)
++    assert os.pread(f.fileno(), 501, 0) == expected[:18]+bytes(483)
+ PY
+ umount "$MNT" || fail "overwrite umount"
++done
+ rmmod tmpdskfs || fail "overwrite rmmod"
+ rm -f "$RIMG"
+ stamp "== partial-page packing: disk allocation and neighbor isolation =="
+diff --git a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+index 3b0c6bb..d9341f5 100644
+--- a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
++++ b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+@@ -151,6 +151,7 @@ struct tmpdskfs_mount {
+ 	bool fsync_noop;
+ 	bool disposable;
+ 	bool disposing;
++	bool large_folios;
+ 	struct list_head node;
+ };
+ 
+@@ -159,6 +160,7 @@ struct tmpdskfs_fs_context {
+ 	bool overwrite;
+ 	bool fsync_noop;
+ 	bool disposable;
++	bool large_folios;
+ };
+ 
+ static struct tmpdskfs_mount *tmpdskfs_mounts[TMPDSKFS_MAX_CTX];
+@@ -1280,8 +1282,10 @@ static ssize_t tmpdskfs_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 			if (err)
+ 				return err;
+ 		}
+-	} else if (tmpdskfs_range_needs_writeback(inode, pos, pos + left - 1)) {
+-		/* Read through the same mapping as buffered writers and splice. */
++	} else if (tmpdskfs_range_needs_writeback(inode, pos, pos + left - 1) ||
++		   (size <= PAGE_SIZE && !mapping_empty(inode->i_mapping))) {
++		/* For a one-page file the writer's clean folio can serve the
++		 * whole read after sync. Keep cold reads on the backing path. */
+ 		return filemap_read(iocb, to, 0);
+ 	}
+ 	done = tmpdskfs_read_iter_direct(inode, to, &pos, left);
+@@ -1380,8 +1384,17 @@ static ssize_t tmpdskfs_write_iter_locked(struct kiocb *iocb, struct iov_iter *f
+ 	/* Buffered writes stay in the page cache: extents are allocated and
+ 	 * written by writepages, so a file deleted before writeback never
+ 	 * reaches the backing file. */
+-	if (!(iocb->ki_flags & IOCB_DIRECT))
+-		return generic_perform_write(iocb, from);
++	if (!(iocb->ki_flags & IOCB_DIRECT)) {
++		/* write_end publishes i_size before dirtying each folio. Mirror
++		 * the final size once under i_rwsem, including short writes. */
++		old_size = i_size_read(inode);
++		ret = generic_perform_write(iocb, from);
++		pos = i_size_read(inode);
++		if (pos > old_size)
++			tmpdskfs_ns_set_size(tmpdskfs_ctx(inode->i_sb),
++					     inode->i_ino, pos);
++		return ret;
++	}
+ 
+ 	start = iocb->ki_pos;
+ 	pos = iocb->ki_pos;
+@@ -1923,11 +1936,13 @@ static bool tmpdskfs_skip_fill(struct folio *folio, loff_t pos, unsigned len)
+ 	/* For packed partial pages the backing filesystem must read the
+ 	 * neighbours anyway. Keep sequential readahead in that case rather
+ 	 * than forcing synchronous read/modify/write during writeback. */
+-	if (len != folio_size(folio))
++	/* generic_perform_write clips the request to the actual folio
++	 * after write_begin. Allocation may have fallen back to order 0. */
++	if (len < folio_size(folio))
+ 		return false;
+ 	return !tmpdskfs_extent_run(tmpdskfs_ctx(inode->i_sb),
+ 				    tmpdskfs_handle(inode), pos, &off, &avail) &&
+-	       IS_ALIGNED(off, PAGE_SIZE) && avail >= len;
++	       IS_ALIGNED(off, PAGE_SIZE) && avail >= folio_size(folio);
+ }
+ 
+ static int tmpdskfs_write_begin(const struct kiocb *iocb, struct address_space *mapping,
+@@ -1938,7 +1953,8 @@ static int tmpdskfs_write_begin(const struct kiocb *iocb, struct address_space *
+ 	int err;
+ 
+ 	(void)iocb;
+-	folio = __filemap_get_folio(mapping, pos >> PAGE_SHIFT, FGP_WRITEBEGIN,
++	folio = __filemap_get_folio(mapping, pos >> PAGE_SHIFT,
++				    FGP_WRITEBEGIN | fgf_set_order(len),
+ 				    mapping_gfp_mask(mapping));
+ 	if (IS_ERR(folio))
+ 		return PTR_ERR(folio);
+@@ -1980,11 +1996,8 @@ static int tmpdskfs_write_end(const struct kiocb *iocb, struct address_space *ma
+ 		folio_mark_uptodate(folio);
+ 	}
+ 	if (copied) {
+-		if (end > i_size_read(inode)) {
++		if (end > i_size_read(inode))
+ 			i_size_write(inode, end);
+-			tmpdskfs_ns_set_size(tmpdskfs_ctx(inode->i_sb),
+-					     inode->i_ino, (u64)end);
+-		}
+ 		folio_mark_dirty(folio);
+ 	}
+ 	folio_unlock(folio);
+@@ -2195,6 +2208,17 @@ static const struct address_space_operations tmpdskfs_aops = {
+ 
+ /* ---------------- inode bridge ---------------- */
+ 
++static void tmpdskfs_init_mapping(struct inode *inode)
++{
++	struct tmpdskfs_mount *m = inode->i_sb->s_fs_info;
++
++	inode->i_mapping->a_ops = &tmpdskfs_aops;
++	/* One-byte edits can dirty an entire folio. Opt in only for
++	 * streaming workloads on the supported direct-mapped targets. */
++	if (m->large_folios && S_ISREG(inode->i_mode))
++		mapping_set_folio_order_range(inode->i_mapping, 0, 4);
++}
++
+ /* VFS times are timespec64; the cold side table stores exact nanoseconds. */
+ static u64 tmpdskfs_ts_pack(struct timespec64 ts)
+ {
+@@ -2594,7 +2618,7 @@ static struct inode *tmpdskfs_iget_fill(struct super_block *sb, struct inode *in
+ 			&tmpdskfs_symlink_inode_operations :
+ 			&tmpdskfs_file_inode_operations;
+ 		inode->i_fop = &tmpdskfs_file_operations;
+-		inode->i_mapping->a_ops = &tmpdskfs_aops;
++		tmpdskfs_init_mapping(inode);
+ 		if (kind == TMPDSKFS_KIND_REG || kind == TMPDSKFS_KIND_LNK) {
+ 			if (!aux) {
+ 				tmpdskfs_ns_close(ctx, ino);
+@@ -2847,7 +2871,7 @@ static struct inode *tmpdskfs_new_file_inode(struct super_block *sb, u64 ino,
+ 	}
+ 	inode->i_op = &tmpdskfs_file_inode_operations;
+ 	inode->i_fop = &tmpdskfs_file_operations;
+-	inode->i_mapping->a_ops = &tmpdskfs_aops;
++	tmpdskfs_init_mapping(inode);
+ 	inode->i_private = (void *)(unsigned long)aux;
+ 	unlock_new_inode(inode);
+ 	return inode;
+@@ -3890,6 +3914,7 @@ static int tmpdskfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	if (!m)
+ 		return -ENOMEM;
+ 	m->fsync_noop = fctx && fctx->fsync_noop;
++	m->large_folios = fctx && fctx->large_folios;
+ 	mutex_init(&m->direct_lock);
+ 	sb->s_fs_info = m;
+ 
+@@ -4011,6 +4036,8 @@ static int tmpdskfs_parse_monolithic(struct fs_context *fc, void *data)
+ 			fctx->overwrite = true;
+ 		} else if (!strcmp(p, "disposable")) {
+ 			fctx->disposable = true;
++		} else if (!strcmp(p, "large_folios")) {
++			fctx->large_folios = true;
+ 		} else if (!strcmp(p, "fsync_noop") || !strcmp(p, "no_sync")) {
+ 			fctx->fsync_noop = true;
+ 		} else if (strchr(p, '=')) {
