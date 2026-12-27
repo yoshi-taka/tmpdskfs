@@ -1,0 +1,23 @@
+diff --git a/experiments/rust-freestanding/vfs_probe/vfs_probe_rust.rs b/experiments/rust-freestanding/vfs_probe/vfs_probe_rust.rs
+index 3c36287..a613d8f 100644
+--- a/experiments/rust-freestanding/vfs_probe/vfs_probe_rust.rs
++++ b/experiments/rust-freestanding/vfs_probe/vfs_probe_rust.rs
+@@ -2158,6 +2158,18 @@ pub extern "C" fn tmpdskfs_write_prepare(
+         return -22;
+     }
+     let Some(end) = pos.checked_add(len) else { return -75 };
++    if len != 0 && files_of(ctx).and_then(|files| files.get(h as usize))
++        .is_some_and(|file| file.map.len() == 0)
++    {
++        let Some(d) = dense_alloc(ctx, len) else { return -12 };
++        unsafe {
++            doffs.write(d);
++            lens.write(len);
++            is_new.write(1);
++            count.write(1);
++        }
++        return len as i64;
++    }
+     let mut off = pos;
+     let mut i = 0u32;
+     let mut covered = 0u64;

@@ -67,6 +67,7 @@ for(let rep=1;rep<=5;rep++){
    if(mod||mode==='tmpfs')run('umount',m);
    if(mod)row.detach=performance.now()-detach;
    if(mod){
+     if(mode!=='bundled')assert.equal(Number(fs.readFileSync('/sys/module/tmpdskfs/parameters/tmpdskfs_live_chunks','utf8')),0);
      run('rmmod','tmpdskfs');fs.unlinkSync(img);
    }
    if(mode==='ext4')for(const name of fs.readdirSync(m))fs.rmSync(m+'/'+name,{recursive:true});
