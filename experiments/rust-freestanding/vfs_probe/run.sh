@@ -1670,11 +1670,14 @@ rm -rf "$NORM"
 mkdir -p "$NORM"
 mount -t tmpfs -o size=4m tmpfs "$NORM" || fail "enospc tmpfs mount"
 insmod "$HERE/tmpdskfs.ko" || fail "enospc insmod"
-if mount -t tmpdskfs -o fsync_noop,fsync_writeback "$NORM/backing.img" "$MNT"; then
+if mount -t tmpdskfs -o fsync_noop,fsync_full "$NORM/backing.img" "$MNT"; then
 	fail "conflicting sync options accepted"
 fi
-for sync_mode in defaults fsync_writeback fsync_writeback,large_folios; do
+for sync_mode in defaults fsync_full large_folios; do
 mount -t tmpdskfs -o "$sync_mode" "$NORM/backing.img" "$MNT" || fail "enospc mount $sync_mode"
+if [ "$sync_mode" = fsync_full ]; then
+	echo 1 > /sys/module/tmpdskfs/parameters/tmpdskfs_fsync_noop || fail "enable global noop"
+fi
 python3 - "$MNT" "$NORM" <<'PY' || fail "normal writer ENOSPC"
 import errno, hashlib, os, sys
 root, host = sys.argv[1], sys.argv[2]
@@ -1722,6 +1725,7 @@ backing = os.stat(os.path.join(host, "backing.img"))
 assert backing.st_blocks * 512 <= limit, (backing.st_blocks * 512, limit)
 PY
 umount "$MNT" || fail "enospc umount"
+echo 0 > /sys/module/tmpdskfs/parameters/tmpdskfs_fsync_noop || fail "reset global noop"
 rm -f "$NORM/backing.img"
 done
 mount -t tmpdskfs "$NORM/backing.img" "$MNT" || fail "enospc recreate mount"

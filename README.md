@@ -207,8 +207,9 @@ tmpdskfs は ext4 より create/rename/unlink/readdir/read/write が速く、tmp
 ### 耐久性・データ保全
 
 - **実験的な短命 workspace 向けで、crash recovery・journaling・世代管理はありません。** namespace / inode metadata は mount 中の kernel `Ctx` にあり、mount を失うと自動復旧しません。データは単一の backing（host filesystem 上のファイル、または raw block device）に書かれ、その耐障害性・永続性は backing に依存します。
-- `fsync` は対象 extent 範囲の backing writeback を行いますが、ファイルシステム全体の crash consistency を保証するものではありません。必要なデータは checkpoint export（tar ingest の明示的な checkpoint）などで外部に保存してください。明示的に `tmpdskfs_fsync_noop=1` または `-o fsync_noop` を指定した場合だけ writeback を待たずに成功を返します（耐久性は失われ、記録済みの writeback error は返します）。
-- 一時作業用の `-o fsync_writeback` は、`fsync` / `fdatasync` 時に tmpdskfs と保存先の対象範囲の書き戻しを待ちます。保存先のジャーナルのコミットやデバイスキャッシュの FLUSH は要求しないため、**電源断時に同期済みデータが失われる可能性があります**。永続データには既定の同期を使用してください。通常ファイルの backing 専用で、checkpoint、ブロックデバイス、`-o fsync_noop` とは併用できません。このマウントではモジュール全体の `tmpdskfs_fsync_noop` より `fsync_writeback` が優先されます。
+- **通常ファイルを backing に使う場合、既定の `fsync` / `fdatasync` は tmpdskfs と保存先の対象範囲の書き戻しを待ちます。** 保存先のジャーナルのコミットやデバイスキャッシュの FLUSH は要求しないため、電源断で同期済みデータが失われる可能性があります。
+- `mount -t tmpdskfs -o fsync_full <backing> <mountpoint>` で従来の保存先への同期を要求できます。checkpoint・clone・ブロックデバイスでは従来の同期が既定です。どの設定でもファイルシステム全体のクラッシュ整合性は保証しません。必要な出力は外部に保存してください。
+- `tmpdskfs_fsync_noop=1` または `-o fsync_noop` では書き戻しも待たず、記録済みのエラーのみ返します。`-o fsync_full` はモジュール全体の `tmpdskfs_fsync_noop` より優先し、マウントオプション `fsync_noop` / `no_sync` との同時指定はエラーです。旧同梱モジュールの既定は従来の同期のままです。
 - clone は共有 checkpoint/base image を読み取り専用で使い、書き込みを private backing に COW で置きます。direct mapping は clone では使わず、base image を変更しません。
 - Action は既存の backing file や checkpoint を削除・truncate しません。非空の mount point や、checkpoint / `reuse-backing` 指定のない非空 backing は拒否して fallback します。logical size は kernel の large-file 上限まで扱い、sparse hole は実 allocation を持ちません。data allocation は base/private の 1 TiB 境界が上限で、境界を超える write は EFBIG / ENOSPC として失敗します。
 - `-o disposable` は一時作業用です。対応モジュールでは最後のアンマウント時に未同期のデータを書き戻さず、メタデータの保存も省きます。利用中の `fsync` は通常どおりです。checkpoint・clone・ブロックデバイスでは無効です。Action がこの指定を使うのは、`source`・`checkpoint`・`reuse-backing: true` の指定がなく、既定の backing を新規作成する場合だけです。旧同梱モジュールはこの指定を無視します。

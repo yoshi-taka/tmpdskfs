@@ -149,6 +149,7 @@ struct tmpdskfs_mount {
 	u32 direct_maps;
 	bool direct_punch;
 	bool fsync_noop;
+	bool fsync_full;
 	bool fsync_writeback;
 	bool disposable;
 	bool disposing;
@@ -160,7 +161,7 @@ struct tmpdskfs_fs_context {
 	char *build_path;
 	bool overwrite;
 	bool fsync_noop;
-	bool fsync_writeback;
+	bool fsync_full;
 	bool disposable;
 	bool large_folios;
 };
@@ -682,7 +683,7 @@ static int tmpdskfs_be_fsync_range(struct tmpdskfs_mount *m, bool priv, u64 off,
 		return -EIO;
 	if (!len)
 		return 0;
-	/* Explicit weaker mode for scratch files. Wait for the host mapping
+	/* Default for scratch files. Wait for the host mapping
 	 * too, without requesting a journal commit or device cache flush. */
 	if (m->fsync_writeback)
 		return file_write_and_wait_range(f, off, off + len - 1);
@@ -696,6 +697,8 @@ static int tmpdskfs_be_fsync(struct tmpdskfs_mount *m)
 	int err = 0, r;
 
 	f = tmpdskfs_file_for(m, false);
+	if (f && m->fsync_writeback)
+		return file_write_and_wait_range(f, 0, LLONG_MAX);
 	if (f)
 		err = vfs_fsync(f, 0);
 	if (m && m->clone) {
@@ -910,7 +913,7 @@ bool kfs_punch_enabled(void)
 /*
  * Explicit opt-in to the disposable-workspace fsync semantics: return
  * immediately instead of waiting for writeback. Durability is lost, so the
- * default is the real fsync; a recorded writeback error is still reported.
+ * default waits for writeback; a recorded writeback error is still reported.
  */
 static unsigned int tmpdskfs_fsync_noop;
 module_param_named(tmpdskfs_fsync_noop, tmpdskfs_fsync_noop, uint, 0644);
@@ -1535,7 +1538,7 @@ out_unlock:
 
 static bool tmpdskfs_skip_sync(const struct tmpdskfs_mount *m)
 {
-	if (m && m->fsync_writeback)
+	if (m && m->fsync_full)
 		return false;
 	return READ_ONCE(tmpdskfs_fsync_noop) || (m && m->fsync_noop);
 }
@@ -3922,14 +3925,12 @@ static int tmpdskfs_fill_super(struct super_block *sb, struct fs_context *fc)
 		return err;
 	sb->s_op = &tmpdskfs_super_operations;
 
-	if (fctx && fctx->fsync_writeback && tmpdskfs_ckpt)
-		return -EINVAL;
 	m = kzalloc(sizeof(*m), GFP_KERNEL);
 	if (!m)
 		return -ENOMEM;
 	m->fsync_noop = fctx && fctx->fsync_noop;
 	m->large_folios = fctx && fctx->large_folios;
-	m->fsync_writeback = fctx && fctx->fsync_writeback;
+	m->fsync_full = fctx && fctx->fsync_full;
 	mutex_init(&m->direct_lock);
 	sb->s_fs_info = m;
 
@@ -3950,12 +3951,10 @@ static int tmpdskfs_fill_super(struct super_block *sb, struct fs_context *fc)
 		goto fail_image;
 	}
 
-	if (m->fsync_writeback && !S_ISREG(file_inode(m->be->base)->i_mode)) {
-		err = -EINVAL;
-		goto fail_backend;
+	if (!tmpdskfs_ckpt && !clone && S_ISREG(file_inode(m->be->base)->i_mode)) {
+		m->fsync_writeback = !m->fsync_full;
+		m->disposable = fctx && fctx->disposable;
 	}
-	m->disposable = fctx && fctx->disposable && !tmpdskfs_ckpt && !clone &&
-			S_ISREG(file_inode(m->be->base)->i_mode);
 
 	mutex_lock(&tmpdskfs_global_lock);
 	for (ctx = 0; ctx < TMPDSKFS_MAX_CTX; ctx++)
@@ -4059,14 +4058,14 @@ static int tmpdskfs_parse_monolithic(struct fs_context *fc, void *data)
 			fctx->large_folios = true;
 		} else if (!strcmp(p, "fsync_noop") || !strcmp(p, "no_sync")) {
 			fctx->fsync_noop = true;
-		} else if (!strcmp(p, "fsync_writeback")) {
-			fctx->fsync_writeback = true;
+		} else if (!strcmp(p, "fsync_full")) {
+			fctx->fsync_full = true;
 		} else if (strchr(p, '=')) {
 			pr_info("tmpdskfs: ignoring unsupported option '%s'\n", p);
 		}
 	}
 	kfree(opts);
-	return fctx->fsync_noop && fctx->fsync_writeback ? -EINVAL : 0;
+	return fctx->fsync_noop && fctx->fsync_full ? -EINVAL : 0;
 }
 
 static void tmpdskfs_free_fs_context(struct fs_context *fc)
