@@ -49,6 +49,10 @@ Core mutex 分割は製品経路に含めていません。
   のままで、読み出しは zero、disk block は消費しない。clone、base limit 超過、
   割り当て失敗は従来の dense extent 経路へ fallback する。新しい persistent
   field や lock は増やさない。
+- **連続書き込み** — `mount -o large_folios` で、通常ファイルに最大16ページ
+  （4 KiB ページなら64 KiB）の folio を許可します。大きなファイルをまとめて
+  書く作業向けです。書き込み後の部分更新では、1 byte の変更でも最大16ページを
+  書き戻します。細かい上書きが多い用途では既定のまま使用してください。
 - **cold metadata table** — uid/gid/atime/mtime/ctime は 40 B の `Node` に置かず、
   ino 単位の固定長 record に保存します。record は inode を掴んだ時点で確保し
   （失敗は `ENOMEM` として返す）、eviction では既存 record を更新するだけなので
