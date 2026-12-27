@@ -1,0 +1,33 @@
+diff --git a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+index b2202e4..9b6edf4 100644
+--- a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
++++ b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+@@ -3263,10 +3263,19 @@ static int tmpdskfs_setattr(struct mnt_idmap *idmap, struct dentry *dentry,
+ 	setattr_copy(idmap, inode, iattr);
+ 	if (iattr->ia_valid & ATTR_MODE)
+ 		tmpdskfs_ns_set_mode(ctx, inode->i_ino, inode->i_mode & 07777);
+-	mark_inode_dirty(inode);
+ 	return 0;
+ }
+ 
++/* The engine gets size/mode directly and timestamps on eviction. There
++ * is no ->write_inode to process a VFS metadata writeback request. */
++static int tmpdskfs_update_time(struct inode *inode, enum fs_update_time type,
++				unsigned int flags)
++{
++	int dirty = inode_update_time(inode, type, flags);
++
++	return dirty < 0 ? dirty : 0;
++}
++
+ static const struct inode_operations tmpdskfs_dir_inode_operations = {
+ 	.lookup = tmpdskfs_lookup,
+ 	.create = tmpdskfs_create,
+@@ -3283,6 +3292,7 @@ static const struct inode_operations tmpdskfs_dir_inode_operations = {
+ };
+ 
+ static const struct inode_operations tmpdskfs_file_inode_operations = {
++	.update_time = tmpdskfs_update_time,
+ 	.setattr = tmpdskfs_setattr,
+ 	.listxattr = tmpdskfs_listxattr,
+ };

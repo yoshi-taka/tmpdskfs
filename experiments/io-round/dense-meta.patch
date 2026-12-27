@@ -1,0 +1,132 @@
+diff --git a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+index b2202e4..8f487a0 100644
+--- a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
++++ b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+@@ -54,7 +54,7 @@
+ #define TMPDSKFS_MAGIC 0x54444653u /* "TDFS" */
+ #define TMPDSKFS_IO_SEGS 64
+ 
+-extern bool tmpdskfs_ctx_create(u32 id, bool clone);
++extern bool tmpdskfs_ctx_create(u32 id, bool clone, bool dense_meta);
+ extern void tmpdskfs_ctx_destroy(u32 id);
+ extern u32 tmpdskfs_restore(u32 id, const u8 *src, size_t len);
+ extern ssize_t tmpdskfs_checkpoint(u32 id, u8 *dst, size_t cap);
+@@ -3978,7 +3978,7 @@ static int tmpdskfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 		goto fail_backend;
+ 	}
+ 
+-	if (!tmpdskfs_ctx_create(m->ctx, clone)) {
++	if (!tmpdskfs_ctx_create(m->ctx, clone, !tmpdskfs_ckpt && !clone && !build)) {
+ 		err = -ENOMEM;
+ 		goto fail_ctx;
+ 	}
+diff --git a/experiments/rust-freestanding/vfs_probe/vfs_probe_rust.rs b/experiments/rust-freestanding/vfs_probe/vfs_probe_rust.rs
+index 3c36287..cd77ab6 100644
+--- a/experiments/rust-freestanding/vfs_probe/vfs_probe_rust.rs
++++ b/experiments/rust-freestanding/vfs_probe/vfs_probe_rust.rs
+@@ -512,6 +512,7 @@ struct Ctx {
+     ns: Ns,
+     data_next: u64,
+     clone: bool,
++    dense_meta: bool,
+ }
+ 
+ static mut CTX: [MaybeUninit<Ctx>; MAX_CTX] = [const { MaybeUninit::uninit() }; MAX_CTX];
+@@ -1244,7 +1245,7 @@ pub extern "C" fn tmpdskfs_ns_readdir(
+ 
+ /// Create the engine state for context `id`.
+ #[no_mangle]
+-pub extern "C" fn tmpdskfs_ctx_create(id: u32, clone: bool) -> bool {
++pub extern "C" fn tmpdskfs_ctx_create(id: u32, clone: bool, dense_meta: bool) -> bool {
+     let _g = Guard::new(id);
+     if ctx_base(id).is_some() {
+         return false;
+@@ -1267,6 +1268,7 @@ pub extern "C" fn tmpdskfs_ctx_create(id: u32, clone: bool) -> bool {
+         core::ptr::addr_of_mut!((*c).ns).write(ns);
+         core::ptr::addr_of_mut!((*c).data_next).write(0);
+         core::ptr::addr_of_mut!((*c).clone).write(clone);
++        core::ptr::addr_of_mut!((*c).dense_meta).write(dense_meta);
+         CTX_USED[id as usize] = true;
+     }
+     true
+@@ -1803,6 +1805,19 @@ pub extern "C" fn tmpdskfs_punch_file(
+ 
+ // ---------------- cold metadata table ----------------
+ 
++fn dense_meta(ctx: u32) -> bool {
++    unsafe { ctx_field!(ctx, dense_meta).is_some_and(|p| *p) }
++}
++
++fn meta_slot(ctx: u32, t: &MetaVec, ino: u32) -> Option<usize> {
++    if dense_meta(ctx) {
++        let i = ino.checked_sub(1)? as usize;
++        (t.get(i)?.ino == ino).then_some(i)
++    } else {
++        meta_find(t, ino)
++    }
++}
++
+ fn meta_hash(ino: u32) -> usize {
+     ino.wrapping_mul(0x9E37_79B1) as usize
+ }
+@@ -1944,7 +1959,7 @@ pub extern "C" fn tmpdskfs_ns_meta_get(
+     }
+     let Ok(ino) = u32::try_from(ino) else { return -2 };
+     let Some(t) = meta_of(ctx) else { return -5 };
+-    match meta_find(t, ino).and_then(|i| t.get(i)) {
++    match meta_slot(ctx, t, ino).and_then(|i| t.get(i)) {
+         Some(m) => {
+             unsafe {
+                 *uid = m.uid;
+@@ -1976,6 +1991,18 @@ pub extern "C" fn tmpdskfs_ns_meta_set(
+     let Some(live) = meta_live_of(ctx) else { return -5 };
+     // The xattr handle belongs to the inode, not to this snapshot of VFS
+     // attributes: eviction must not drop it.
++    if dense_meta(ctx) {
++        let Some(i) = ino.checked_sub(1) else { return -2 };
++        let i = i as usize;
++        while t.len() <= i {
++            if let Err(e) = t.push(META_EMPTY) {
++                return errno(e);
++            }
++        }
++        let Some(s) = t.get_mut(i) else { return -12 };
++        *s = Meta { ino, uid, gid, xattr_h: s.xattr_h, atime, mtime, ctime };
++        return 0;
++    }
+     let xattr_h = meta_find(t, ino)
+         .and_then(|i| t.get(i))
+         .map(|m| m.xattr_h)
+@@ -2004,7 +2031,7 @@ pub extern "C" fn tmpdskfs_ns_xattr_get(ctx: u32, ino: u64, out_h: *mut u32) ->
+     }
+     let Ok(ino) = u32::try_from(ino) else { return -2 };
+     let Some(t) = meta_of(ctx) else { return -5 };
+-    let h = meta_find(t, ino)
++    let h = meta_slot(ctx, t, ino)
+         .and_then(|i| t.get(i))
+         .map(|m| m.xattr_h)
+         .unwrap_or(0);
+@@ -2019,7 +2046,7 @@ pub extern "C" fn tmpdskfs_ns_xattr_set(ctx: u32, ino: u64, h: u32) -> i64 {
+     let _g = Guard::new(ctx);
+     let Ok(ino) = u32::try_from(ino) else { return -2 };
+     let Some(t) = meta_of(ctx) else { return -5 };
+-    let Some(i) = meta_find(t, ino) else { return -2 };
++    let Some(i) = meta_slot(ctx, t, ino) else { return -2 };
+     match t.get_mut(i) {
+         Some(m) => {
+             m.xattr_h = h;
+@@ -2036,7 +2063,13 @@ pub extern "C" fn tmpdskfs_ns_meta_del(ctx: u32, ino: u64) -> i64 {
+     let Ok(ino) = u32::try_from(ino) else { return 0 };
+     let Some(t) = meta_of(ctx) else { return -5 };
+     let Some(live) = meta_live_of(ctx) else { return -5 };
+-    meta_remove(t, live, ino);
++    if dense_meta(ctx) {
++        if let Some(s) = t.get_mut(ino.wrapping_sub(1) as usize) {
++            *s = META_EMPTY;
++        }
++    } else {
++        meta_remove(t, live, ino);
++    }
+     0
+ }
+ 
