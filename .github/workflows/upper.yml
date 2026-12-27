@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         runner: [ubuntu-24.04, ubuntu-24.04-arm]
-        rep: [1,2,3,4]
+        rep: [1,2]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 15
     steps:
@@ -47,14 +47,10 @@ jobs:
           git archive 10fa4256558b26f9528bc6965a2c5fcfa18aca11 experiments | tar xf - -C rc
           make -C "rc/$src" RUST_TARGET="$target" >/dev/null
           cp "rc/$src/rustfs_probe.ko" rc.ko
-          for v in base dirty finish candidate; do
+          for v in base candidate fresh; do
             git restore -- "$src"
             if [[ $v == candidate ]]; then git apply experiments/io-round/inode.patch; fi
-            if [[ $v == dirty ]]; then head -15 experiments/io-round/light.patch | git apply; fi
-            if [[ $v == finish ]]; then
-              sed '5,15d' experiments/io-round/light.patch | git apply
-              sed -i '/^#include <linux\/pagemap.h>/a extern void folio_end_writeback_no_dropbehind(struct folio *folio);' "$src/vfs_probe_main.c"
-            fi
+            if [[ $v == fresh ]]; then git apply experiments/io-round/fresh.patch; fi
             make -C "$src" clean >/dev/null
             make -C "$src" RUST_TARGET="$target" >/dev/null
             cp "$src/tmpdskfs.ko" "$v.ko"
@@ -73,10 +69,10 @@ jobs:
             npm -v >> "$GITHUB_WORKSPACE/measures/host"
             npm ci --cache "$RUNNER_TEMP/cache" --offline --ignore-scripts --no-audit --no-fund
           )
+          sudo bash experiments/io-round/boundary.sh "$RUNNER_TEMP" | tee measures/boundaries.jsonl
           sudo env PATH="$PATH" node experiments/io-round/causal.mjs "$RUNNER_TEMP"
-          sudo bash experiments/io-round/memory.sh "$RUNNER_TEMP" | tee measures/memory
-          sudo bash experiments/io-round/pmu.sh "$RUNNER_TEMP"
-          sudo bash experiments/io-round/check.sh "$RUNNER_TEMP" | tee measures/check
+          sudo bash experiments/io-round/memory.sh "$RUNNER_TEMP" limited | tee measures/limited
+          sudo env RUST_TARGET="$target" PATH="$PATH" HOME="$HOME" bash "$src/run.sh" "$PWD/regression"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

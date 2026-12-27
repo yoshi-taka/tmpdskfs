@@ -15,6 +15,7 @@ static char data[16384],got[16385];
 int main(int argc,char **argv){
     assert(argc==7 && !chdir(argv[1]));
     int edits=!strcmp(argv[6],"repeat")?15:!strcmp(argv[6],"edit");
+    int early=!strcmp(argv[6],"read"),warm=!strcmp(argv[6],"warm");
     int n=atoi(argv[2]),len=atoi(argv[3]),del=atoi(argv[4]);
     assert(len>=0 && len<=sizeof(data));
     int dir=open(".",O_DIRECTORY|O_RDONLY),img=open(argv[5],O_RDWR);
@@ -27,6 +28,7 @@ int main(int argc,char **argv){
         assert(f>=0);
         memcpy(data,&i,4);
         if(len)assert(write(f,data,len)==len);
+        if(early)assert(pread(f,got,len,0)==len&&!memcmp(data,got,len));
         for(int j=0;j<edits;j++)assert(pwrite(f,"X",1,100+j)==1);
         assert(!close(f));
     }
@@ -41,14 +43,15 @@ int main(int argc,char **argv){
     if(img>=0)assert(!fsync(img));
     double end=ms(1);
     memset(data+100,'X',edits);
-    printf("{\"create\":%.6f,\"cpu\":%.6f,\"unlink\":%.6f,\"syncfs\":%.6f,\"backing\":%.6f,\"total\":%.6f}\n",b-a,cpu,u-b,s-u,end-s,end-a);
     for(int i=n*del/100;i<n;i++){
         char name[32];sprintf(name,"%d",i);
         int f=open(name,O_RDONLY);
         assert(f>=0);
         memcpy(data,&i,4);
-        assert(!posix_fadvise(f,0,0,POSIX_FADV_DONTNEED));
+        if(!warm)assert(!posix_fadvise(f,0,0,POSIX_FADV_DONTNEED));
         assert(read(f,got,len+1)==len&&!memcmp(data,got,len));
         assert(!close(f));
     }
+    double z=ms(1);
+    printf("{\"create\":%.6f,\"cpu\":%.6f,\"unlink\":%.6f,\"syncfs\":%.6f,\"backing\":%.6f,\"total\":%.6f,\"verify\":%.6f,\"throughRead\":%.6f}\n",b-a,cpu,u-b,s-u,end-s,end-a,z-end,z-a);
 }

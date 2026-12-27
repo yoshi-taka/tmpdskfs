@@ -6,16 +6,16 @@ const tmp=process.argv[2],dir=fs.mkdtempSync(tmp+'/pairs-'),m=dir+'/m',img=dir+'
 fs.mkdirSync(m);
 const run=(cmd,...args)=>execFileSync(cmd,args,{encoding:'utf8',timeout:120000,maxBuffer:8e6}).trim();
 const param=k=>fs.readFileSync('/sys/module/tmpdskfs/parameters/'+k,'utf8').trim();
-const modes=['bundled','base','candidate','rc','ext4','tmpfs','dirty','finish','wide','page','control'];
-const cases=['501','1025','4096','half','churn','tar','ci','edit','repeat'];
+const modes=['bundled','base','candidate','rc','ext4','tmpfs','fresh'];
+const cases=['501','half','churn','tar','ci','edit','read','warm','repeat'];
 const parameters={wide:['limit=4096'],page:['page_bytes=1'],control:['limit=0']};
 const blocks=()=>fs.statSync(img).blocks*512;
 const now=()=>performance.now();
 const env=['--offline','--cache',tmp+'/cache','--ignore-scripts','--no-audit','--no-fund'];
 for(let rep=1;rep<=5;rep++){
-  const order=cases.flatMap(test=>modes.filter(mode=>!['ci','1025','4096'].includes(test)||!['page','control','dirty','finish'].includes(mode)).map(mode=>({test,mode})));
+  const order=cases.flatMap(test=>modes.map(mode=>({test,mode})));
   for(let i=order.length-1;i;i--){let j=randomInt(i+1);[order[i],order[j]]=[order[j],order[i]]}
-  if(rep===5)for(const test of ['501','churn','tar','ci','edit'])for(const mode of ['base','candidate','wide'])order.push({test,mode,trace:true});
+  if(rep===5)for(const test of ['501','churn','read','warm','edit'])for(const mode of ['base','candidate','fresh'])order.push({test,mode,trace:true});
   for(const {test,mode,trace=false} of order){
     const mod=!['ext4','tmpfs'].includes(mode),type=mode==='rc'?'rustfs':'tmpdskfs';
     const row={test,mode,rep,trace};

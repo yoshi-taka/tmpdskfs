@@ -1,0 +1,30 @@
+diff --git a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+index 1836019..10f8514 100644
+--- a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
++++ b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+@@ -1936,6 +1936,25 @@ static int tmpdskfs_write_begin(const struct kiocb *iocb, struct address_space *
+ 	int err;
+ 
+ 	(void)iocb;
++	/* First order-0 write: avoid looking up the known-empty mapping.
++	 * filemap_add_folio still owns accounting, LRU and collision checks. */
++	if (pos == 0 && len <= PAGE_SIZE && !i_size_read(mapping->host) &&
++	    mapping_empty(mapping) && !mapping_min_folio_order(mapping)) {
++		gfp_t gfp = mapping_gfp_mask(mapping) | __GFP_WRITE;
++
++		folio = filemap_alloc_folio(gfp, 0, NULL);
++		if (!folio)
++			return -ENOMEM;
++		err = filemap_add_folio(mapping, folio, 0, gfp);
++		if (!err) {
++			*foliop = folio;
++			*fsdata = NULL;
++			return 0;
++		}
++		folio_put(folio);
++		if (err != -EEXIST)
++			return err;
++	}
+ 	folio = __filemap_get_folio(mapping, pos >> PAGE_SHIFT,
+ 				    FGP_WRITEBEGIN | fgf_set_order(len),
+ 				    mapping_gfp_mask(mapping));
