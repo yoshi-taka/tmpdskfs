@@ -1,0 +1,8 @@
+Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+18ee0679623fa5362fdb05cc85be262cbf2d5dd27dea357d1e5b91bf6ad5e505  base.ko
+eb6d4cc080b5d85890c503398de71cee17e9c470c7d20731a94723561a7ec05e  candidate.ko
+18ee0679623fa5362fdb05cc85be262cbf2d5dd27dea357d1e5b91bf6ad5e505  sham.ko
+   text	   data	    bss	    dec	    hex	filename
+ 148093	   6312	 433536	 587941	  8f8a5	base.ko
+ 148189	   6312	 433536	 588037	  8f905	candidate.ko
+ 148093	   6312	 433536	 587941	  8f8a5	sham.ko

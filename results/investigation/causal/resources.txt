@@ -1,0 +1,13 @@
+ubuntu-24.04 confirm memory candidate peak KiB Δ median/min/max/median(abs) 4 -188 272 96 slab Δ 0
+ubuntu-24.04 repeat memory sham peak KiB Δ median/min/max/median(abs) 0 -268 252 24 slab Δ 0
+ubuntu-24.04 repeat memory candidate peak KiB Δ median/min/max/median(abs) 0 -268 272 20 slab Δ 0
+ubuntu-24.04 repeat limited candidate peak KiB Δ median/min/max/median(abs) 0 0 0 0 slab Δ -2976
+ubuntu-24.04-arm cycles 19299.696 16539.428 -14.097 10
+ubuntu-24.04-arm instructions 36711.797 28311.587 -22.859 10
+ubuntu-24.04-arm cache-misses 122.764 102.074 -18.65 10
+ubuntu-24.04-arm branches 6546.896 4786.623 -26.867 10
+ubuntu-24.04-arm branch-misses 16.492 13.851 -16.144 10
+ubuntu-24.04-arm confirm memory candidate peak KiB Δ median/min/max/median(abs) 4 -20 28 4 slab Δ 0
+ubuntu-24.04-arm repeat memory sham peak KiB Δ median/min/max/median(abs) 2 -248 224 12 slab Δ 0
+ubuntu-24.04-arm repeat memory candidate peak KiB Δ median/min/max/median(abs) -4 -244 236 8 slab Δ 0
+ubuntu-24.04-arm repeat limited candidate peak KiB Δ median/min/max/median(abs) 0 0 0 0 slab Δ -100

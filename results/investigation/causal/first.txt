@@ -1,0 +1,126 @@
+ubuntu-24.04
+0 base create=49.52 unlink=0 syncfs=0 backing=0.34 total=49.77 alloc=0 vs bundled: 4.32% wins=3 runner=4.2,6.34,2.97,4.44
+0 bundled create=47.36 unlink=0 syncfs=0 backing=0.34 total=47.69 alloc=0 vs base: -4.14% wins=17 runner=-4.03,-5.97,-2.89,-4.25
+0 control create=50.19 unlink=0 syncfs=0 backing=0.35 total=50.85 alloc=0 vs base: -0.37% wins=11 runner=-0.66,-2.47,1.09,3.71
+0 eager create=48.3 unlink=0 syncfs=0 backing=0.38 total=49.23 alloc=0 vs control: 0.11% wins=9 runner=1.32,1.11,0.16,-0.95
+0 ext4 create=156.49 unlink=0 syncfs=23.66 backing=0 total=181.95 vs base: 275.12% wins=0 runner=261.47,234.23,276.42,365.54
+0 tmpfs create=51.56 unlink=0 syncfs=0 backing=0 total=51.56 vs base: 2.52% wins=4 runner=-0.56,2.18,5.87,4.42
+1 base create=90.45 unlink=0 syncfs=25.21 backing=0.52 total=117.21 alloc=81920 vs bundled: 87.42% wins=1 runner=74.5,89.25,82.94,135.89
+1 bundled create=63.88 unlink=0 syncfs=0 backing=0.57 total=64.65 alloc=81920 vs base: -46.64% wins=19 runner=-42.69,-47.16,-45.34,-57.61
+1 control create=89.41 unlink=0 syncfs=25.62 backing=0.56 total=115.25 alloc=81920 vs base: 0.22% wins=10 runner=0.68,0.61,-0.9,-0.74
+1 eager create=81.91 unlink=0 syncfs=0.07 backing=0.54 total=83.23 alloc=81920 vs control: -29.36% wins=19 runner=-26.97,-27.81,-29.63,-32.3
+1 ext4 create=198.66 unlink=0 syncfs=169.41 backing=0 total=374.1 vs base: 229.32% wins=0 runner=313.36,171.76,223.72,286.03
+1 tmpfs create=75.38 unlink=0 syncfs=0 backing=0 total=75.39 vs base: -36.94% wins=20 runner=-34.8,-36.62,-36.09,-43.92
+501 base create=88.93 unlink=0 syncfs=28.56 backing=17.23 total=136.06 alloc=5042176 vs bundled: 79.87% wins=3 runner=-6.44,82.95,94.93,79.5
+501 bundled create=67.23 unlink=0 syncfs=0 backing=14.92 total=76.34 alloc=5042176 vs base: -44.4% wins=17 runner=6.88,-45.34,-48.7,-44.29
+501 control create=90.28 unlink=0 syncfs=29.41 backing=15.35 total=136.86 alloc=5042176 vs base: -0.94% wins=11 runner=-1.14,-0.74,-2.2,0.9
+501 eager create=84.71 unlink=0 syncfs=0.07 backing=13.34 total=96.37 alloc=5042176 vs control: -26.36% wins=18 runner=-20.39,-27.08,-27.96,-23.94
+501 ext4 create=199.21 unlink=0 syncfs=173.1 backing=0 total=376.22 vs base: 192.2% wins=0 runner=307,155.24,182.21,210.27
+501 tmpfs create=76.37 unlink=0 syncfs=0 backing=0 total=76.38 vs base: -44.02% wins=20 runner=-44.74,-40.46,-43.87,-55.25
+501 control ms 18.83,10.74,0.8,4.91,10.39,15.6,4.48,25.28 locks=70004 extents=30000 backing_calls=20000 copy_events=20000 copy_bytes=10020000 bounce_bytes=0 temp_alloc_bytes=0 0,0,10000,5010000
+501 eager ms 0,0,0,0,0,0,0,0.01 locks=60004 extents=30000 backing_calls=20000 copy_events=20000 copy_bytes=10020000 bounce_bytes=0 temp_alloc_bytes=0 0,0,0,0
+4096 base create=91.52 unlink=0 syncfs=49.58 backing=141.16 total=249.02 alloc=40960000 vs bundled: 23.64% wins=2 runner=23.49,60.07,23.63,21.01
+4096 bundled create=83.13 unlink=0 syncfs=0 backing=145.15 total=218.7 alloc=40960000 vs base: -19.12% wins=18 runner=-19.02,-37.53,-19.12,-17.36
+4096 control create=89.91 unlink=0 syncfs=48.95 backing=145.26 total=247.76 alloc=40960000 vs base: 0.45% wins=9 runner=4.11,0.26,-0.74,4.9
+4096 eager create=102.4 unlink=0 syncfs=0.08 backing=149.37 total=230.58 alloc=40960000 vs control: -12.78% wins=17 runner=4.11,-21.13,-10.99,-7.02
+4096 ext4 create=198.25 unlink=0 syncfs=171.43 backing=0 total=376.67 vs base: 36.36% wins=0 runner=57.72,111.95,33.04,19.1
+4096 tmpfs create=76 unlink=0 syncfs=0 backing=0 total=76.01 vs base: -73.22% wins=20 runner=-72.69,-50.7,-73.35,-82.86
+16384 base create=134.16 unlink=0 syncfs=95.69 backing=602.92 total=822.18 alloc=163840000 vs bundled: 14.2% wins=5 runner=16.73,60.63,9.77,11.39
+16384 bundled create=111.42 unlink=0 syncfs=0 backing=712.26 total=807.72 alloc=163840000 vs base: -12.43% wins=15 runner=-14.33,-37.75,-8.9,-10.23
+16384 control create=133.77 unlink=0 syncfs=95.63 backing=587.58 total=790.24 alloc=163840000 vs base: 0.05% wins=10 runner=-0.21,-0.91,1.74,-2.05
+16384 eager create=134.45 unlink=0 syncfs=95.56 backing=590.79 total=797.99 alloc=163840000 vs control: -0.22% wins=11 runner=0.53,-0.13,-0.53,0.1
+16384 ext4 create=226.94 unlink=0 syncfs=621.87 backing=0 total=825.81 vs base: 5.26% wins=5 runner=83.39,23.68,4.01,-15.05
+16384 tmpfs create=122.54 unlink=0 syncfs=0 backing=0 total=122.54 vs base: -85.5% wins=20 runner=-85.62,-60.6,-85.3,-90.99
+half base create=89.7 unlink=23.3 syncfs=14.55 backing=8.93 total=142.83 alloc=2523136 vs bundled: 54.49% wins=0 runner=66.69,59.73,46.3,48.61
+half bundled create=66.86 unlink=15 syncfs=0 backing=17.1 total=97.09 alloc=5042176 vs base: -35.26% wins=20 runner=-40.01,-37.39,-31.65,-32.71
+half control create=90.05 unlink=23.16 syncfs=14.46 backing=6.3 total=133.08 alloc=2523136 vs base: -2.43% wins=15 runner=-19.73,1.04,-3.32,-3.52
+half eager create=85.77 unlink=16.28 syncfs=0.05 backing=16.96 total=117.27 alloc=5042176 vs control: -14.77% wins=17 runner=-7.35,-18.61,-14.64,-6.8
+half ext4 create=198.63 unlink=59.9 syncfs=98.21 backing=0 total=360.13 vs base: 159.03% wins=0 runner=142.23,147.72,178.68,161.1
+half tmpfs create=76.5 unlink=25.09 syncfs=0 backing=0 total=101.79 vs base: -28.68% wins=20 runner=-44.58,-24.99,-24.04,-41.81
+churn base create=93.01 unlink=47.47 syncfs=0 backing=0.34 total=139.89 alloc=0 vs bundled: 32.42% wins=2 runner=19.12,43.29,31.35,23.4
+churn bundled create=67.61 unlink=30.77 syncfs=0 backing=15.16 total=111.43 alloc=5042176 vs base: -24.48% wins=18 runner=-16.05,-30.21,-23.86,-18.96
+churn control create=90.14 unlink=47.43 syncfs=0 backing=0.28 total=138.21 alloc=0 vs base: -0.26% wins=12 runner=-0.08,0.75,-1.05,-0.03
+churn eager create=85.02 unlink=32.35 syncfs=0 backing=17.54 total=135.43 alloc=5042176 vs control: -3.78% wins=12 runner=0.5,-12.3,-6.79,5.04
+churn ext4 create=199.16 unlink=119.39 syncfs=20.29 backing=0 total=341.74 vs base: 138.98% wins=0 runner=127.75,138.56,154.26,133.3
+churn tmpfs create=76.41 unlink=51.38 syncfs=0 backing=0 total=127.6 vs base: -11.31% wins=20 runner=-13.82,-9.45,-8.54,-19.08
+churn control ms 18.87,10.42,0.79,5.07,0,0,0,0 locks=80004 extents=0 backing_calls=0 copy_events=0 copy_bytes=0 bounce_bytes=0 temp_alloc_bytes=0 0,0,0,0
+churn eager ms 0,0,0,0,0,0,0,0 locks=90004 extents=20000 backing_calls=10000 copy_events=10000 copy_bytes=5010000 bounce_bytes=0 temp_alloc_bytes=0 0,0,0,0
+tar base create=118.34 syncfs=38.87 total=245.03 alloc=33251328 vs bundled: 8.43% wins=7 runner=-9.54,37.22,6.28,-1.02
+tar bundled create=104.69 syncfs=5.57 total=245.63 alloc=38359040 vs base: -7.74% wins=13 runner=10.54,-27.12,-5.91,1.03
+tar control create=120.84 syncfs=38.94 total=248.61 alloc=33251328 vs base: 0.72% wins=9 runner=-0.21,1.15,1.68,0.29
+tar eager create=121.29 syncfs=28.84 total=248.78 alloc=33771520 vs control: -1.78% wins=16 runner=-1.24,-3.71,-0.68,-1.75
+tar ext4 create=186.84 syncfs=228.1 total=363.95 vs base: 51.25% wins=0 runner=118.3,60.06,50.92,45.52
+tar tmpfs create=96.1 syncfs=2.17 total=101.05 vs base: -63.7% wins=20 runner=-62.95,-41.54,-64.33,-73.59
+tar build create=0 syncfs=1.88 total=147.97 alloc=33247232 vs base: -46.02% wins=20 runner=-48.46,-77.6,-44.26,-32.77
+tar control ms 22.57,13.23,0.85,5.14,20.17,24.52,4.36,33.82 locks=55900 extents=11592 backing_calls=5866 copy_events=5866 copy_bytes=32908502 bounce_bytes=0 temp_alloc_bytes=0 0,0,12069,32908225
+tar eager ms 15.26,8.92,0.47,3,14.94,17.31,2.44,23.19 locks=53504 extents=14105 backing_calls=8379 copy_events=8379 copy_bytes=35786966 bounce_bytes=0 temp_alloc_bytes=0 810,3317760,7970,28832803
+tar build ms 0,0,0,0,0,0,0,0 locks=55319 extents=11592 backing_calls=681 copy_events=681 copy_bytes=32926435 bounce_bytes=0 temp_alloc_bytes=0 0,0,0,0
+ci base create=1270.1 syncfs=38.67 total=1469.97 alloc=33390592 vs bundled: 1.07% wins=7 runner=0.91,1.61,1.24,0.38
+ci bundled create=1265.31 syncfs=2.35 total=1476.52 alloc=38467584 vs base: -1.06% wins=13 runner=-0.9,-1.58,-1.22,-0.38
+ci control create=1265.43 syncfs=38.8 total=1434.43 alloc=33386496 vs base: -0.03% wins=10 runner=-1.15,0.68,-0.16,0.6
+ci eager create=1266.98 syncfs=26.55 total=1419.12 alloc=33615872 vs control: -0.59% wins=13 runner=-1.13,-0.51,-0.2,-1.02
+ci ext4 create=1271.56 syncfs=223.98 total=1523.5 vs base: 4.41% wins=3 runner=5.96,4.22,8.6,0.51
+ci tmpfs create=1304.66 syncfs=2.24 total=1308.78 vs base: -9.61% wins=18 runner=-12.69,-3.73,-15,-7.75
+ubuntu-24.04-arm
+0 base create=29.28 unlink=0 syncfs=0 backing=0.42 total=29.77 alloc=0 vs bundled: 6.13% wins=4 runner=8.18,6.86,1.76,6.27
+0 bundled create=27.53 unlink=0 syncfs=0 backing=0.44 total=27.88 alloc=0 vs base: -5.78% wins=16 runner=-7.56,-6.42,-1.73,-5.9
+0 control create=29.09 unlink=0 syncfs=0 backing=0.32 total=29.39 alloc=0 vs base: -1.29% wins=14 runner=-4.83,2.08,-1.64,-1.4
+0 eager create=28.85 unlink=0 syncfs=0 backing=0.37 total=29.35 alloc=0 vs control: -0.96% wins=14 runner=-1.7,-1.17,-0.09,-0.97
+0 ext4 create=74.3 unlink=0 syncfs=21.84 backing=0 total=97.05 vs base: 220.89% wins=1 runner=209.31,243.62,221.83,225.56
+0 tmpfs create=27.35 unlink=0 syncfs=0 backing=0 total=27.36 vs base: -8.11% wins=20 runner=-7.41,-8.14,-9.31,-8.08
+1 base create=55.27 unlink=0 syncfs=15.27 backing=0.63 total=71.06 alloc=81920 vs bundled: 92.6% wins=0 runner=90.65,94.34,95.19,90.55
+1 bundled create=36.57 unlink=0 syncfs=0 backing=0.66 total=37.3 alloc=81920 vs base: -48.08% wins=20 runner=-47.55,-48.54,-48.77,-47.52
+1 control create=55.47 unlink=0 syncfs=15.03 backing=0.7 total=71.8 alloc=81920 vs base: 0.19% wins=8 runner=1.27,-0.23,0.56,-2.89
+1 eager create=47.06 unlink=0 syncfs=0.05 backing=0.62 total=47.71 alloc=81920 vs control: -34.25% wins=20 runner=-33.98,-34.52,-34.57,-32.37
+1 ext4 create=101.67 unlink=0 syncfs=137.09 backing=0 total=239.85 vs base: 239.82% wins=0 runner=236.59,242.95,271.33,239.67
+1 tmpfs create=44.59 unlink=0 syncfs=0 backing=0 total=44.59 vs base: -37.83% wins=20 runner=-38.08,-39.46,-37.59,-37.44
+501 base create=55.22 unlink=0 syncfs=17.96 backing=14.5 total=88.43 alloc=5042176 vs bundled: 63.21% wins=2 runner=61.95,56.37,71.07,60.2
+501 bundled create=39.22 unlink=0 syncfs=0 backing=14.52 total=54.17 alloc=5042176 vs base: -38.73% wins=18 runner=-38.25,-36.05,-41.55,-37.58
+501 control create=55.46 unlink=0 syncfs=17.9 backing=14.45 total=88.75 alloc=5042176 vs base: 1.03% wins=8 runner=1.6,9.42,-0.28,-0.97
+501 eager create=50.11 unlink=0 syncfs=0.06 backing=14.33 total=64.47 alloc=5042176 vs control: -27.89% wins=18 runner=-27.45,-31,-31.31,-26.02
+501 ext4 create=102.88 unlink=0 syncfs=138.19 backing=0 total=241.93 vs base: 177.94% wins=0 runner=170.19,192.64,220.65,173.72
+501 tmpfs create=44.58 unlink=0 syncfs=0 backing=0 total=44.59 vs base: -49.69% wins=20 runner=-48.89,-49.82,-49.85,-49.57
+501 control ms 13.74,8.94,0.79,2.3,7.31,10.63,3,17.78 locks=70004 extents=30000 backing_calls=20000 copy_events=20000 copy_bytes=10020000 bounce_bytes=0 temp_alloc_bytes=0 0,0,10000,5010000
+501 eager ms 0,0,0,0,0,0,0,0 locks=60004 extents=30000 backing_calls=20000 copy_events=20000 copy_bytes=10020000 bounce_bytes=0 temp_alloc_bytes=0 0,0,0,0
+4096 base create=55.95 unlink=0 syncfs=32.19 backing=115.04 total=205.01 alloc=40960000 vs bundled: 18.76% wins=3 runner=-0.17,18.15,18.8,22.48
+4096 bundled create=53.25 unlink=0 syncfs=0 backing=119.07 total=170.58 alloc=40960000 vs base: -15.8% wins=17 runner=0.17,-15.36,-15.83,-18.35
+4096 control create=55.44 unlink=0 syncfs=31.93 backing=114.75 total=204.56 alloc=40960000 vs base: -0.29% wins=11 runner=0.23,0.66,-1.22,-5.49
+4096 eager create=63.69 unlink=0 syncfs=0.06 backing=116.82 total=182.27 alloc=40960000 vs control: -9.13% wins=15 runner=-13.12,-12.45,-9.1,89.45
+4096 ext4 create=102.8 unlink=0 syncfs=135.09 backing=0 total=238.05 vs base: 17.82% wins=0 runner=16.37,17.27,17.87,18.92
+4096 tmpfs create=44.97 unlink=0 syncfs=0 backing=0 total=44.97 vs base: -78.42% wins=20 runner=-77.75,-77.8,-80.87,-79.41
+16384 base create=90.41 unlink=0 syncfs=75.62 backing=480.37 total=645.74 alloc=163840000 vs bundled: 11.95% wins=5 runner=3.09,16.05,11.33,14.86
+16384 bundled create=72.79 unlink=0 syncfs=0 backing=523.29 total=587.27 alloc=163840000 vs base: -10.67% wins=15 runner=-3,-13.83,-10.18,-12.94
+16384 control create=91.23 unlink=0 syncfs=77.04 backing=498.75 total=668.79 alloc=163840000 vs base: 3.56% wins=7 runner=13.22,6.61,2.45,1.36
+16384 eager create=90.72 unlink=0 syncfs=74.75 backing=504.58 total=674.87 alloc=163840000 vs control: -2.06% wins=11 runner=-2.93,3.55,-2.6,-1.52
+16384 ext4 create=126.34 unlink=0 syncfs=481.21 backing=0 total=609.76 vs base: -3.81% wins=14 runner=-4.06,-4.28,-0.03,-1.72
+16384 tmpfs create=79.65 unlink=0 syncfs=0 backing=0 total=79.66 vs base: -87.94% wins=20 runner=-87.23,-87.9,-89.5,-87.85
+half base create=55.3 unlink=12.83 syncfs=9.04 backing=7.32 total=85.39 alloc=2523136 vs bundled: 37.85% wins=5 runner=-12.27,40,49.41,38.3
+half bundled create=39.23 unlink=7.68 syncfs=0 backing=14.59 total=62.24 alloc=5042176 vs base: -27.46% wins=15 runner=13.98,-28.57,-33.07,-27.69
+half control create=55.3 unlink=12.96 syncfs=8.94 backing=7.51 total=85.56 alloc=2523136 vs base: 1.49% wins=7 runner=6.89,0.48,-2.66,1.47
+half eager create=50.12 unlink=8.24 syncfs=0.05 backing=14.58 total=73.27 alloc=5042176 vs control: -13.44% wins=16 runner=-14.92,-16.28,-8.91,-6.4
+half ext4 create=103.12 unlink=31.93 syncfs=78.34 backing=0 total=214.79 vs base: 154.55% wins=0 runner=151.42,151.99,177.32,159.17
+half tmpfs create=44.42 unlink=12.57 syncfs=0 backing=0 total=57.21 vs base: -32.72% wins=20 runner=-32.76,-33.63,-28.68,-32.68
+churn base create=55.47 unlink=26.44 syncfs=0 backing=0.41 total=82.6 alloc=0 vs bundled: 19.4% wins=2 runner=20.42,15.35,28.26,19.13
+churn bundled create=39 unlink=14.84 syncfs=0 backing=14.69 total=69.3 alloc=5042176 vs base: -16.25% wins=18 runner=-16.95,-13.31,-22.03,-16.06
+churn control create=55.22 unlink=25.66 syncfs=0 backing=0.38 total=81.41 alloc=0 vs base: -1.26% wins=15 runner=-1.35,-0.85,-0.85,-3.38
+churn eager create=50.19 unlink=16.46 syncfs=0 backing=14.45 total=82.51 alloc=5042176 vs control: 1.01% wins=10 runner=3.12,-0.24,-3.31,7.78
+churn ext4 create=102.75 unlink=63.85 syncfs=21.53 backing=0 total=189.3 vs base: 127.49% wins=0 runner=136.55,127.67,111.81,130.99
+churn tmpfs create=44.4 unlink=26.17 syncfs=0 backing=0 total=70.91 vs base: -14.57% wins=20 runner=-11.57,-13.39,-16.19,-16.74
+churn control ms 13.85,9.1,0.78,2.29,0,0,0,0 locks=80004 extents=0 backing_calls=0 copy_events=0 copy_bytes=0 bounce_bytes=0 temp_alloc_bytes=0 0,0,0,0
+churn eager ms 0,0,0,0,0,0,0,0 locks=90004 extents=20000 backing_calls=10000 copy_events=10000 copy_bytes=5010000 bounce_bytes=0 temp_alloc_bytes=0 0,0,0,0
+tar base create=79.96 syncfs=28.78 total=207.81 alloc=33263616 vs bundled: 7.37% wins=8 runner=9.33,-8.78,7.1,17.08
+tar bundled create=72.24 syncfs=3.61 total=200.55 alloc=38379520 vs base: -6.87% wins=12 runner=-8.54,9.63,-6.63,-14.59
+tar control create=80.03 syncfs=28.94 total=205.36 alloc=33263616 vs base: -0.53% wins=11 runner=0.05,-3.83,-1.06,-0.71
+tar eager create=82.25 syncfs=22.08 total=202.01 alloc=33660928 vs control: -0.93% wins=13 runner=-1.94,-0.17,1.37,-1.55
+tar ext4 create=114.74 syncfs=177.51 total=292.19 vs base: 42.12% wins=2 runner=42.45,38.52,42.66,20.11
+tar tmpfs create=65.3 syncfs=2.12 total=69.99 vs base: -67.43% wins=20 runner=-65.47,-66.58,-69.93,-71.37
+tar build create=0 syncfs=1.85 total=120.15 alloc=33263616 vs base: -41.17% wins=19 runner=-42.21,-38.81,-39.75,-50.75
+tar control ms 18.6,12.07,0.83,2.75,16.18,19.15,3.3,27.11 locks=55904 extents=11592 backing_calls=5866 copy_events=5866 copy_bytes=32908502 bounce_bytes=0 temp_alloc_bytes=0 0,0,12069,32908225
+tar eager ms 13.34,8.76,0.46,1.69,13.2,15.01,2.08,20.51 locks=53543 extents=14110 backing_calls=8384 copy_events=8384 copy_bytes=35718358 bounce_bytes=0 temp_alloc_bytes=0 818,3350528,8008,28964213
+tar build ms 0,0,0,0,0,0,0,0 locks=55319 extents=11592 backing_calls=670 copy_events=670 copy_bytes=32926519 bounce_bytes=0 temp_alloc_bytes=0 0,0,0,0
+ci base create=1446.75 syncfs=27.78 total=1580.51 alloc=33394688 vs bundled: -0.47% wins=12 runner=-2.33,-1.23,1.2,0.54
+ci bundled create=1474.1 syncfs=2.23 total=1604.77 alloc=38420480 vs base: 0.47% wins=8 runner=2.39,1.24,-1.19,-0.53
+ci control create=1452.73 syncfs=28.24 total=1585.77 alloc=33396736 vs base: 0.8% wins=8 runner=0.81,4.59,1.24,-1.35
+ci eager create=1464.95 syncfs=20.71 total=1587.51 alloc=33615872 vs control: -1.44% wins=14 runner=-2.55,-3.76,-1.27,0.98
+ci ext4 create=1491.5 syncfs=176.6 total=1674.88 vs base: 5.72% wins=3 runner=4.67,3.53,7.66,3.27
+ci tmpfs create=1471.94 syncfs=2.19 total=1477.13 vs base: -8.34% wins=20 runner=-5.78,-8.74,-11.98,-7.83

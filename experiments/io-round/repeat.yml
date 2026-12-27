@@ -1,4 +1,5 @@
 name: xattr-memory
+# Archived memory-control run.
 on:
   push:
     branches: [research/causal-small]

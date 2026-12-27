@@ -1,0 +1,8 @@
+Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+3045c92983f29bfc3c0c5219602c476905c51a0af013ac11c42b1f3a82611699  base.ko
+6106758abdc77f37bdf8f8be2573b72db8e52d79fdb1a6e34c3670e6ee620f40  candidate.ko
+3045c92983f29bfc3c0c5219602c476905c51a0af013ac11c42b1f3a82611699  sham.ko
+   text	   data	    bss	    dec	    hex	filename
+ 157287	   5676	 433528	 596491	  91a0b	base.ko
+ 157319	   5676	 433528	 596523	  91a2b	candidate.ko
+ 157287	   5676	 433528	 596491	  91a0b	sham.ko
