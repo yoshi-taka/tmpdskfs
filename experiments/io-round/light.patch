@@ -1,0 +1,28 @@
+diff --git a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+index 1836019..69b03b1 100644
+--- a/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
++++ b/experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
+@@ -1981,7 +1981,9 @@ static int tmpdskfs_write_end(const struct kiocb *iocb, struct address_space *ma
+ 	if (copied) {
+ 		if (end > i_size_read(inode))
+ 			i_size_write(inode, end);
+-		folio_mark_dirty(folio);
++		/* We still hold the folio lock. Keep the reclaim side effect. */
++		if (!folio_test_dirty(folio) || folio_test_reclaim(folio))
++			folio_mark_dirty(folio);
+ 	}
+ 	folio_unlock(folio);
+ 	folio_put(folio);
+@@ -2081,7 +2083,11 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
+ 	if (err && !*errp)
+ 		*errp = err;
+ 	for (i = 0; i < b->nr; i++) {
+-		folio_end_writeback(b->folios[i]);
++		/* Locked until the last loop; truncation cannot release it. */
++		if (unlikely(folio_test_dropbehind(b->folios[i])))
++			folio_end_writeback(b->folios[i]);
++		else
++			folio_end_writeback_no_dropbehind(b->folios[i]);
+ 		if (written < done + b->lens[i])
+ 			folio_redirty_for_writepage(wbc, b->folios[i]);
+ 		done += b->lens[i];

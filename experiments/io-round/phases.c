@@ -1,0 +1,54 @@
+#define _GNU_SOURCE
+#include <assert.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <time.h>
+static double ms(int id){
+    struct timespec t;
+    assert(!clock_gettime(id,&t));
+    return t.tv_sec*1000.+t.tv_nsec/1e6;
+}
+static char data[16384],got[16385];
+int main(int argc,char **argv){
+    assert(argc==7 && !chdir(argv[1]));
+    int edits=!strcmp(argv[6],"repeat")?15:!strcmp(argv[6],"edit");
+    int n=atoi(argv[2]),len=atoi(argv[3]),del=atoi(argv[4]);
+    assert(len>=0 && len<=sizeof(data));
+    int dir=open(".",O_DIRECTORY|O_RDONLY),img=open(argv[5],O_RDWR);
+    assert(dir>=0 && (img>=0 || !strcmp(argv[5],"-")));
+    memset(data,89,sizeof(data));
+    double a=ms(1),c=ms(2);
+    for(int i=0;i<n;i++){
+        char name[32];sprintf(name,"%d",i);
+        int f=open(name,O_CREAT|O_EXCL|O_RDWR,0600);
+        assert(f>=0);
+        memcpy(data,&i,4);
+        if(len)assert(write(f,data,len)==len);
+        for(int j=0;j<edits;j++)assert(pwrite(f,"X",1,100+j)==1);
+        assert(!close(f));
+    }
+    double b=ms(1),cpu=ms(2)-c;
+    for(int i=0;i<n*del/100;i++){
+        char name[32];sprintf(name,"%d",i);
+        assert(!unlink(name));
+    }
+    double u=ms(1);
+    assert(!syncfs(dir));
+    double s=ms(1);
+    if(img>=0)assert(!fsync(img));
+    double end=ms(1);
+    memset(data+100,'X',edits);
+    printf("{\"create\":%.6f,\"cpu\":%.6f,\"unlink\":%.6f,\"syncfs\":%.6f,\"backing\":%.6f,\"total\":%.6f}\n",b-a,cpu,u-b,s-u,end-s,end-a);
+    for(int i=n*del/100;i<n;i++){
+        char name[32];sprintf(name,"%d",i);
+        int f=open(name,O_RDONLY);
+        assert(f>=0);
+        memcpy(data,&i,4);
+        assert(!posix_fadvise(f,0,0,POSIX_FADV_DONTNEED));
+        assert(read(f,got,len+1)==len&&!memcmp(data,got,len));
+        assert(!close(f));
+    }
+}
