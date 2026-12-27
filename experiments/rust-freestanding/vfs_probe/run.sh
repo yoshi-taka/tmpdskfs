@@ -1188,6 +1188,7 @@ if mount -t tmpdskfs -o build="$TROOT/short.tar" "$TROOT/bad" "$MNT"; then
 	fail "tar short payload accepted"
 fi
 [ "$(cat /sys/module/tmpdskfs/parameters/tmpdskfs_live_ctx)" = 0 ] || fail "tar failed mount leaked"
+[ "$(cat /sys/module/tmpdskfs/parameters/tmpdskfs_live_chunks)" = 0 ] || fail "tar failed mount leaked chunks"
 mount -t tmpdskfs -o build="$TROOT/data.tar" "$TROOT/good" "$MNT" || fail "tar retry"
 python3 - "$TROOT/data.tar" "$MNT" <<'PY' || fail "tar batch contents"
 import os, sys, tarfile
@@ -1503,6 +1504,7 @@ for _ in $(seq 1 600); do
 	sleep 0.05
 done
 [ "$(cat "$LP/tmpdskfs_release_pending")" = 0 ] || fail "lifecycle backlog stuck"
+[ "$(cat "$LP/tmpdskfs_live_chunks")" = 0 ] || fail "deferred clone release leaked chunks"
 echo 0 > "$LP/tmpdskfs_defer_release"
 rmmod tmpdskfs || fail "checkpoint rmmod"
 
@@ -1727,6 +1729,7 @@ backing = os.stat(os.path.join(host, "backing.img"))
 assert backing.st_blocks * 512 <= limit, (backing.st_blocks * 512, limit)
 PY
 umount "$MNT" || fail "enospc umount"
+[ "$(cat /sys/module/tmpdskfs/parameters/tmpdskfs_live_chunks)" = 0 ] || fail "enospc leaked chunks: $sync_mode"
 echo 0 > /sys/module/tmpdskfs/parameters/tmpdskfs_fsync_noop || fail "reset global noop"
 rm -f "$NORM/backing.img"
 done

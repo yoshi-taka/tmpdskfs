@@ -198,12 +198,11 @@ void kfs_unlock(u32 ctx);
 
 /*
  * One lock per mount context: independent Ctx values share nothing mutable
- * except the chunk registry and the base image, which have their own locks.
+ * except the atomic chunk budget and the separately locked base image.
  * Time spent waiting is recorded only on the contended path so the
  * uncontended fast path stays a single trylock.
  */
 static struct mutex tmpdskfs_ctx_locks[TMPDSKFS_MAX_CTX];
-static DEFINE_MUTEX(tmpdskfs_chunk_lock);
 static atomic64_t tmpdskfs_lock_wait_ns = ATOMIC64_INIT(0);
 static atomic_t tmpdskfs_lock_contended = ATOMIC_INIT(0);
 /* Protects the shared image refcount and the ctx -> mount table. */
@@ -808,80 +807,48 @@ fail:
 }
 
 /*
- * Chunk registry. Chunks are allocated from the kernel and registered so a
- * module unload can release anything still live. Each allocation carries a
- * small header with its registry index, so a free is O(1): clear the slot and
- * push the index on a reuse list. Context destruction relies on this to
- * release its private COW chunks while other mounts keep running.
+ * ChunkedVec owns the private allocations, including index and COW chunks.
+ * Keep the aggregate limit without a header that pushes a 4096-byte
+ * request into the next kmalloc size class.
  */
-struct tmpdskfs_chunk_hdr {
-	u32 magic;
-	u32 index;
+static atomic_t tmpdskfs_live_chunks = ATOMIC_INIT(0);
+
+static int tmpdskfs_live_chunks_get(char *buf, const struct kernel_param *kp)
+{
+	return scnprintf(buf, PAGE_SIZE, "%d\n", atomic_read(&tmpdskfs_live_chunks));
+}
+
+static const struct kernel_param_ops tmpdskfs_live_chunks_ops = {
+	.get = tmpdskfs_live_chunks_get,
 };
-
-#define TMPDSKFS_CHUNK_MAGIC 0x4b465343u /* "KFS C" */
-
-static void *tmpdskfs_chunks[TMPDSKFS_CHUNKS_MAX];
-static u32 tmpdskfs_chunk_reuse[TMPDSKFS_CHUNKS_MAX];
-static u32 tmpdskfs_nchunks;
-static u32 tmpdskfs_nreuse;
-static unsigned int tmpdskfs_live_chunks;
-module_param(tmpdskfs_live_chunks, uint, 0444);
+module_param_cb(tmpdskfs_live_chunks, &tmpdskfs_live_chunks_ops, NULL, 0444);
 MODULE_PARM_DESC(tmpdskfs_live_chunks, "live kernel chunks owned by the module");
 
 void *kfs_chunk_alloc(size_t bytes)
 {
-	struct tmpdskfs_chunk_hdr *h;
-	u32 i;
+	void *p;
 
-	h = kmalloc(bytes + sizeof(*h), GFP_NOFS | __GFP_ACCOUNT);
-	if (!h)
+	if (!atomic_add_unless(&tmpdskfs_live_chunks, 1, TMPDSKFS_CHUNKS_MAX))
 		return NULL;
-	mutex_lock(&tmpdskfs_chunk_lock);
-	if (tmpdskfs_nreuse) {
-		i = tmpdskfs_chunk_reuse[--tmpdskfs_nreuse];
-	} else {
-		if (tmpdskfs_nchunks >= TMPDSKFS_CHUNKS_MAX) {
-			mutex_unlock(&tmpdskfs_chunk_lock);
-			kfree(h);
-			return NULL;
-		}
-		i = tmpdskfs_nchunks++;
+	p = kmalloc(bytes, GFP_NOFS | __GFP_ACCOUNT);
+	if (!p) {
+		atomic_dec(&tmpdskfs_live_chunks);
+		return NULL;
 	}
-	h->magic = TMPDSKFS_CHUNK_MAGIC;
-	h->index = i;
-	tmpdskfs_chunks[i] = h;
-	tmpdskfs_live_chunks++;
 	if (unlikely(tmpdskfs_stats_enabled))
 		atomic64_inc(&tmpdskfs_stat_chunk_allocs);
-	mutex_unlock(&tmpdskfs_chunk_lock);
-	return h + 1;
+	return p;
 }
 
 void kfs_chunk_free(void *p, size_t bytes)
 {
-	struct tmpdskfs_chunk_hdr *h, *dead = NULL;
-	u32 i;
-
 	(void)bytes;
 	if (!p)
 		return;
-	mutex_lock(&tmpdskfs_chunk_lock);
-	h = (struct tmpdskfs_chunk_hdr *)p - 1;
-	if (h->magic == TMPDSKFS_CHUNK_MAGIC) {
-		i = h->index;
-		h->magic = 0;
-		tmpdskfs_chunks[i] = NULL;
-		if (tmpdskfs_nreuse < TMPDSKFS_CHUNKS_MAX)
-			tmpdskfs_chunk_reuse[tmpdskfs_nreuse++] = i;
-		if (tmpdskfs_live_chunks)
-			tmpdskfs_live_chunks--;
-		if (unlikely(tmpdskfs_stats_enabled))
-			atomic64_inc(&tmpdskfs_stat_chunk_frees);
-		dead = h;
-	}
-	mutex_unlock(&tmpdskfs_chunk_lock);
-	kfree(dead);
+	kfree(p);
+	atomic_dec(&tmpdskfs_live_chunks);
+	if (unlikely(tmpdskfs_stats_enabled))
+		atomic64_inc(&tmpdskfs_stat_chunk_frees);
 }
 
 static inline bool tmpdskfs_has_handle(struct inode *inode)
@@ -4160,8 +4127,6 @@ static int __init tmpdskfs_module_init(void)
 
 static void __exit tmpdskfs_module_exit(void)
 {
-	int i;
-
 	unregister_filesystem(&tmpdskfs_fs_type);
 	if (tmpdskfs_release_task) {
 		kthread_stop(tmpdskfs_release_task);
@@ -4194,16 +4159,7 @@ static void __exit tmpdskfs_module_exit(void)
 		tmpdskfs_image_len = 0;
 	}
 	mutex_unlock(&tmpdskfs_global_lock);
-	mutex_lock(&tmpdskfs_chunk_lock);
-	for (i = 0; i < tmpdskfs_nchunks; i++) {
-		if (tmpdskfs_chunks[i])
-			kfree(tmpdskfs_chunks[i]);
-		tmpdskfs_chunks[i] = NULL;
-	}
-	tmpdskfs_nchunks = 0;
-	tmpdskfs_nreuse = 0;
-	tmpdskfs_live_chunks = 0;
-	mutex_unlock(&tmpdskfs_chunk_lock);
+	WARN_ON_ONCE(atomic_read(&tmpdskfs_live_chunks));
 	pr_info("tmpdskfs: unregistered\n");
 }
 

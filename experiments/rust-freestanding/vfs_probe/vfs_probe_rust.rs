@@ -544,8 +544,7 @@ macro_rules! ctx_field {
 
 /// Serializes engine/store calls for one mount context. The kernel can enter
 /// the VFS concurrently; each mount has its own lock, and the only shared
-/// state left is the chunk registry and the base image lifetime, which have
-/// their own locks in the C shim.
+/// state left is the atomic chunk budget and the locked base image lifetime.
 struct Guard(u32);
 
 impl Guard {
@@ -734,7 +733,7 @@ fn clone_of(id: u32) -> bool {
 // ---------------- namespace ----------------
 
 // Chunk budgets are compile-time caps: exceeding one is an explicit
-// allocation error, never a silent stop. The C shim's chunk registry is the
+// allocation error, never a silent stop. The C shim's atomic counter is the
 // hard ceiling shared by every store (TMPDSKFS_CHUNKS_MAX).
 //
 // They are small on purpose: the chunk tables are inline arrays, and this
@@ -1297,8 +1296,8 @@ pub extern "C" fn tmpdskfs_ctx_live() -> u32 {
 }
 
 /// Drop one context and everything it owns: namespace stores, file extents
-/// and the extent arena. Private chunks are returned to the kernel chunk
-/// registry; chunks still shared with the base image are skipped by
+/// and the extent arena. Private chunks are returned to the kernel;
+/// chunks still shared with the base image are skipped by
 /// `ChunkedVec`'s drop.
 #[no_mangle]
 pub extern "C" fn tmpdskfs_ctx_destroy(id: u32) {
