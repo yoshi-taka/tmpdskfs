@@ -1697,8 +1697,34 @@ if [ "$sync_mode" = fsync_full ]; then
 	echo 1 > /sys/module/tmpdskfs/parameters/tmpdskfs_fsync_noop || fail "enable global noop"
 fi
 python3 - "$MNT" "$NORM" <<'PY' || fail "normal writer ENOSPC"
-import errno, hashlib, os, sys
+import ctypes, errno, hashlib, os, sys
 root, host = sys.argv[1], sys.argv[2]
+libc = ctypes.CDLL(None, use_errno=True)
+directory = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+pressure = os.path.join(host, "pressure")
+with open(pressure, "wb") as f:
+    f.write(bytes(4 * 1024 * 1024 - 8192))
+probe = os.path.join(root, "syncfs-error")
+payload = bytes(range(251)) * 200
+with open(probe, "w+b", buffering=0) as writer, open(probe, "rb") as observer:
+    assert writer.write(payload) == len(payload)
+    assert libc.syncfs(directory) == -1 and ctypes.get_errno() == errno.ENOSPC
+    assert os.pread(writer.fileno(), len(payload), 0) == payload
+    os.unlink(pressure)
+    assert libc.syncfs(directory) == 0
+    # Successful retry must not erase a past failure for either open file.
+    for f in (writer, observer):
+        try:
+            os.fsync(f.fileno())
+        except OSError as e:
+            assert e.errno == errno.ENOSPC, e
+        else:
+            raise AssertionError("missed earlier writeback error")
+        os.fsync(f.fileno())
+    os.posix_fadvise(writer.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
+    assert observer.read() == payload
+os.close(directory)
+os.unlink(probe)
 keep = os.path.join(root, "keep")
 # Leave less than a full writeback batch even with order-0 folios.
 data = bytes((i * 29 + 7) & 255 for i in range(512 * 1024 + 4096))

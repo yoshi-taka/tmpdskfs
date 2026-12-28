@@ -1518,7 +1518,7 @@ static int tmpdskfs_fsync(struct file *file, loff_t start, loff_t end, int datas
 
 	if (tmpdskfs_skip_sync(m))
 		return file_check_and_advance_wb_err(file);
-	err = filemap_write_and_wait_range(file->f_mapping, start, end);
+	err = file_write_and_wait_range(file, start, end);
 	if (err)
 		return err;
 	if (!m)
@@ -2078,8 +2078,15 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
 	/* Keep ENOSPC and other errors even after committing a prefix. */
 	err = tmpdskfs_write_range_direct(m, ctx, h, ino, b->start, &iter,
 					 &written);
-	if (err && !*errp)
-		*errp = err;
+	if (err) {
+		/* Flusher callbacks have no caller to consume their return value.
+		 * Publish before ending writeback so syncfs and open file
+		 * descriptions can observe the failure even after a retry. */
+		if (err != -ENOMEM || wbc->sync_mode != WB_SYNC_ALL)
+			mapping_set_error(b->folios[0]->mapping, err);
+		if (!*errp)
+			*errp = err;
+	}
 	for (i = 0; i < b->nr; i++) {
 		folio_end_writeback(b->folios[i]);
 		if (written < done + b->lens[i])
