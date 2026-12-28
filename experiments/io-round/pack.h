@@ -7,15 +7,21 @@
 #ifndef TINY_PACK
 #define lean false
 #endif
+#ifndef RANGE_ONLY
 static unsigned long scan_ns, collect_ns, put_ns, alloc_ns;
 module_param(scan_ns, ulong, 0444);
 module_param(collect_ns, ulong, 0444);
 module_param(put_ns, ulong, 0444);
 module_param(alloc_ns, ulong, 0444);
+#endif
 struct piece { u32 h, len, at; int rc; };
 extern s64 pack_reserve(u32, const struct piece *, size_t);
 extern void pack_commit(u32, struct piece *, size_t, u64, size_t);
+#ifdef RANGE_ONLY
+static bool many = true;
+#else
 static bool many;
+#endif
 module_param(many, bool, 0444);
 static unsigned int width = GROUP;
 module_param(width, uint, 0444);
@@ -29,6 +35,7 @@ struct pack_entry {
 	size_t at, len;
 };
 struct pack {
+	unsigned int started;
 	struct piece pieces[GROUP];
 	struct pack_entry e[GROUP];
 	u64 start;
@@ -159,6 +166,7 @@ static int collect_one(struct tmpdskfs_mount *m, struct pack *p, struct inode *i
 		if (!folio_clear_dirty_for_io(f))
 			goto release;
 		folio_start_writeback(f);
+		p->started++;
 	}
 	if (!p->nr)
 		p->start = off;
@@ -181,6 +189,7 @@ skip:
 	return err;
 }
 
+#ifndef RANGE_ONLY
 static int do_pass(struct super_block *sb, bool queue)
 {
 	struct tmpdskfs_mount *m = sb->s_fs_info;
@@ -286,3 +295,4 @@ static long pack_pass(struct file *file, unsigned int cmd, unsigned long arg)
 #endif
 	return do_pass(sb, false);
 }
+#endif
