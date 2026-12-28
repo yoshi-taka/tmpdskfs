@@ -1188,6 +1188,42 @@ PY
 timeout 30 bash -c 'until [ "$(cat /sys/module/tmpdskfs/parameters/tmpdskfs_live_ctx)" = 0 ]; do sleep .05; done' || fail "lazy disposable context leak"
 [ "$(stat -c %b "$RIMG")" = 8 ] || fail "lazy detach wrote other dirty files"
 rm -f "$RIMG"
+for opt in disposable,pipeline disposable,pipeline,large_folios; do
+	truncate -s 128M "$RIMG" || fail "pipeline backing"
+	mount -t tmpdskfs -o "$opt" "$RIMG" "$MNT" || fail "mount $opt"
+	python3 - "$MNT" "$RIMG" <<'PY' || fail "$opt concurrent sync"
+import concurrent.futures, ctypes, os, sys
+root, img = sys.argv[1:]
+os.chdir(root)
+fd = os.open(".",os.O_DIRECTORY)
+syncfs = ctypes.CDLL(None).syncfs
+with open("remove","wb") as f:
+    f.write(bytes(5<<20))
+os.unlink("remove")
+assert syncfs(fd)==0 and os.stat(img).st_blocks==0
+def write(i):
+    with open(str(i),"wb",buffering=0) as f:
+        for j in range(16):
+            assert f.write(bytes([i*16+j])*262144)==262144
+            if j%5==4: assert syncfs(fd)==0
+with concurrent.futures.ThreadPoolExecutor(4) as pool:
+    list(pool.map(write,range(4)))
+assert syncfs(fd)==0
+with open(img,"rb") as f:
+    os.fsync(f.fileno())
+    os.posix_fadvise(f.fileno(),0,0,os.POSIX_FADV_DONTNEED)
+for i in range(4):
+    with open(str(i),"rb") as f:
+        os.posix_fadvise(f.fileno(),0,0,os.POSIX_FADV_DONTNEED)
+        for j in range(16):
+            assert f.read(262144)==bytes([i*16+j])*262144
+os.close(fd)
+PY
+	dd if=/dev/zero of="$MNT/final" bs=1M count=9 status=none || fail "pipeline tail"
+	sync -f "$MNT" || fail "pipeline sync"
+	timeout 30 umount "$MNT" || fail "pipeline teardown"
+	rm -f "$RIMG"
+done
 rmmod tmpdskfs || fail "disposable rmmod"
 # Capture now: later lifecycle churn can rotate the dmesg ring.
 
@@ -1712,7 +1748,7 @@ insmod "$HERE/tmpdskfs.ko" || fail "enospc insmod"
 if mount -t tmpdskfs -o fsync_noop,fsync_full "$NORM/backing.img" "$MNT"; then
 	fail "conflicting sync options accepted"
 fi
-for sync_mode in defaults fsync_full large_folios; do
+for sync_mode in defaults fsync_full large_folios disposable,pipeline; do
 stamp "== ENOSPC: $sync_mode =="
 mount -t tmpdskfs -o "$sync_mode" "$NORM/backing.img" "$MNT" || fail "enospc mount $sync_mode"
 if [ "$sync_mode" = fsync_full ]; then

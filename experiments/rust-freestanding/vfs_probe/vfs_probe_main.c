@@ -39,6 +39,7 @@
 #include <linux/uio.h>
 #include <linux/vmalloc.h>
 #include <linux/writeback.h>
+#include <linux/workqueue.h>
 #include <linux/xarray.h>
 #include <linux/xattr.h>
 #include <linux/highmem.h>
@@ -154,6 +155,10 @@ struct tmpdskfs_mount {
 	bool disposable;
 	bool disposing;
 	bool large_folios;
+	bool pipeline;
+	struct work_struct submit_work;
+	atomic64_t submit_end;
+	u64 submitted_end;
 	struct list_head node;
 };
 
@@ -164,6 +169,7 @@ struct tmpdskfs_fs_context {
 	bool fsync_full;
 	bool disposable;
 	bool large_folios;
+	bool pipeline;
 };
 
 static struct tmpdskfs_mount *tmpdskfs_mounts[TMPDSKFS_MAX_CTX];
@@ -1988,6 +1994,27 @@ static int tmpdskfs_write_end(const struct kiocb *iocb, struct address_space *ma
 	return copied;
 }
 
+/* Overlap upper sync with lower writeback on private disposable images.
+ * Hints may coalesce or arrive out of order. Limit the scan across sparse
+ * reservations and leave all waiting and error checks to normal sync. */
+#define TMPDSKFS_WINDOW (4ULL << 20)
+static void tmpdskfs_submit_work(struct work_struct *work)
+{
+	struct tmpdskfs_mount *m = container_of(work, struct tmpdskfs_mount,
+					       submit_work);
+	struct address_space *mapping = m->be->base->f_mapping;
+	u64 end = atomic64_read(&m->submit_end);
+	u64 start = max(m->submitted_end, end - min(end, 8 * TMPDSKFS_WINDOW));
+	int err;
+
+	if (start >= end)
+		return;
+	err = filemap_flush_range(mapping, start, end - 1);
+	if (err)
+		mapping_set_error(mapping, err);
+	m->submitted_end = end;
+}
+
 /*
  * Write multiple folios through one bvec iov_iter without bouncing through a
  * kernel buffer. The engine lock is only taken inside write_prepare/commit;
@@ -1995,7 +2022,8 @@ static int tmpdskfs_write_end(const struct kiocb *iocb, struct address_space *ma
  */
 static int tmpdskfs_write_range_direct(struct tmpdskfs_mount *m, u32 ctx,
 				      u32 h, u64 ino, u64 pos,
-				      struct iov_iter *from, size_t *written)
+				      struct iov_iter *from, size_t *written,
+				      u64 *submit)
 {
 	size_t len = iov_iter_count(from);
 	size_t done = 0;
@@ -2033,6 +2061,12 @@ retry_segment:
 							 doffs[i], (u64)n);
 				if (cr < 0)
 					return (int)cr;
+				/* Trigger on the first write into each new window.
+				 * Exclude the page that is still being packed. */
+				if (m->pipeline && ((doffs[i] - 1) ^
+				    (doffs[i] + n - 1)) >= TMPDSKFS_WINDOW)
+					*submit = round_down(doffs[i] + n - 1,
+							     TMPDSKFS_WINDOW);
 			}
 			done += (size_t)n;
 			*written = done;
@@ -2064,6 +2098,7 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
 	struct bio_vec bvec[TMPDSKFS_WP_BATCH];
 	struct iov_iter iter;
 	size_t total = 0, done = 0, written = 0;
+	u64 submit = 0;
 	int err;
 	unsigned int i;
 
@@ -2077,7 +2112,7 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
 	iov_iter_bvec(&iter, ITER_SOURCE, bvec, b->nr, total);
 	/* Keep ENOSPC and other errors even after committing a prefix. */
 	err = tmpdskfs_write_range_direct(m, ctx, h, ino, b->start, &iter,
-					 &written);
+					 &written, &submit);
 	if (err) {
 		/* Flusher callbacks have no caller to consume their return value.
 		 * Publish before ending writeback so syncfs and open file
@@ -2096,6 +2131,11 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
 	for (i = 0; i < b->nr; i++)
 		folio_unlock(b->folios[i]);
 	b->nr = 0;
+	if (submit && wbc->tagged_writepages && !wbc->for_background &&
+	    !wbc->for_kupdate) {
+		atomic64_set(&m->submit_end, submit);
+		queue_work(system_unbound_wq, &m->submit_work);
+	}
 }
 
 static int tmpdskfs_writepages_common(struct address_space *mapping,
@@ -3771,6 +3811,9 @@ static void tmpdskfs_put_super(struct super_block *sb)
 
 	if (!m)
 		return;
+	/* All upper inodes have been evicted; no new hints can be queued. */
+	if (m->pipeline)
+		cancel_work_sync(&m->submit_work);
 	if (!m->clone)
 		tmpdskfs_save_checkpoint(m->ctx);
 	if (tmpdskfs_defer_release) {
@@ -3943,6 +3986,9 @@ static int tmpdskfs_fill_super(struct super_block *sb, struct fs_context *fc)
 	if (!tmpdskfs_ckpt && !clone && S_ISREG(file_inode(m->be->base)->i_mode)) {
 		m->fsync_writeback = !m->fsync_full;
 		m->disposable = fctx && fctx->disposable;
+		m->pipeline = m->disposable && fctx->pipeline;
+		if (m->pipeline)
+			INIT_WORK(&m->submit_work, tmpdskfs_submit_work);
 	}
 
 	mutex_lock(&tmpdskfs_global_lock);
@@ -4043,6 +4089,8 @@ static int tmpdskfs_parse_monolithic(struct fs_context *fc, void *data)
 			fctx->overwrite = true;
 		} else if (!strcmp(p, "disposable")) {
 			fctx->disposable = true;
+		} else if (!strcmp(p, "pipeline")) {
+			fctx->pipeline = true;
 		} else if (!strcmp(p, "large_folios")) {
 			fctx->large_folios = true;
 		} else if (!strcmp(p, "fsync_noop") || !strcmp(p, "no_sync")) {
