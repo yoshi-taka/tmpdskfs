@@ -1,0 +1,5 @@
+normal OK
+full OK
+discard OK
+churn OK
+{"pack":0.000771,"create":33.137573,"cpu":33.126691,"unlink":0.001757,"syncfs":12.993347,"backing":7.464784,"total":53.598232,"verify":18.054221,"throughRead":71.652453}

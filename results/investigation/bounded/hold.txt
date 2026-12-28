@@ -1,0 +1,252 @@
+ubuntu-24.04
+git base total=442.39 mount=2.896 work=265.67 sync=109.415 clear=22.122 alloc=33247232 calls=5866/5866/5866/5866
+git medium total=422.392 mount=3.21 work=260.737 sync=99.216 clear=18.317 alloc=33230848 calls=3337/3313/3348/3323 accepted=2581/2581/2581/2581 overflow=0/0/0/0 members=2544/2568/2533/2558 groups=15/15/15/15 drops=0/0/0/0 early=37/13/48/23 deferred=0/0/0/0
+delta git medium -2.517 17 -2.494/-2.54/-4.045/-1.393 total=-10.987 mount=0.274 work=-4.225 sync=-5.618 clear=-2.603 alloc=-16384
+git hold total=419.904 mount=2.999 work=261.953 sync=99.416 clear=18.143 alloc=33226752 calls=3300/3300/3300/3300 accepted=2581/2581/2581/2581 overflow=0/0/0/0 members=2581/2581/2581/2581 groups=15/15/15/15 drops=0/0/0/0 early=0/0/0/0 deferred=30/17/43/27
+delta git hold -2.894 18 -2.291/-2.977/-4.547/-1.253 total=-10.403 mount=-0.019 work=-3.711 sync=-4.311 clear=-1.901 alloc=-20480
+vsMedium git hold -0.124 10 -0.263/0.602/0.219/-0.398 total=-0.544 mount=0.035 work=0.5 sync=-0.287 clear=0.285 alloc=-4096
+vsBundled git hold 6.344 1 4.877/8.101/7.272/1.764 total=19.149 mount=-0.384 work=-2.842 sync=16.686 clear=5.196 alloc=-3026944
+git bundled total=390.917 mount=3.315 work=264.433 sync=74.332 clear=12.993 alloc=36253696
+delta git bundled -8.77 19 -6.476/-9.235/-11.383/-2.436 total=-27.58 mount=0.038 work=-0.065 sync=-20.85 clear=-8.703 alloc=3006464
+git rc total=400.673 mount=3.058 work=265.572 sync=77.313 clear=12.853 alloc=36257792
+delta git rc -7.545 19 -6.987/-11.919/-11.853/-4.565 total=-30.149 mount=0.129 work=0.286 sync=-24.101 clear=-8.238 alloc=3010560
+git ext4 total=1140.994 mount=0 work=316.636 sync=155.548 clear=593.138
+delta git ext4 161.525 0 185.513/30.68/139.639/217.677 total=707.207 mount=-2.896 work=51.091 sync=48.987 clear=568.515
+git tmpfs total=294.567 mount=3.038 work=265.526 sync=2.084 clear=20.881
+delta git tmpfs -25.788 20 -34.152/-13.014/-12.379/-35.359 total=-115.456 mount=0.144 work=-0.231 sync=-106.865 clear=-0.379
+edits base total=158.349 mount=3.202 work=38.663 sync=79.209 clear=20.619 alloc=36294656 calls=7011/7011/7011/7011
+edits medium total=144.315 mount=3.669 work=33.797 sync=76.977 clear=19.13 alloc=36294656 calls=7013/7011/7015/7011 accepted=4606/4641/4606/4606 overflow=0/0/0/0 members=724/727/722/726 groups=3/3/3/3 drops=0/0/0/0 early=2557/2550/2559/2555 deferred=0/0/0/0
+delta edits medium -5.51 16 -5.026/-4.725/-12.901/-1.083 total=-8.307 mount=0.234 work=-5.315 sync=-0.667 clear=-1.625 alloc=0
+edits hold total=144.241 mount=2.877 work=33.638 sync=77.107 clear=18.566 alloc=36294656 calls=4471/4476/4471/4471 accepted=4606/4641/4606/4606 overflow=0/0/0/0 members=3281/3277/3281/3281 groups=18/18/18/18 drops=0/0/0/0 early=0/0/0/0 deferred=2555/2552/2554/2555
+delta edits hold -6.011 16 -4.073/-6.454/-16.819/-0.166 total=-6.077 mount=-0.126 work=-3.712 sync=-0.063 clear=-2.313 alloc=0
+vsMedium edits hold -0.439 12 -0.159/-2.717/-2.53/0.927 total=-0.864 mount=-0.517 work=0.226 sync=-0.034 clear=-0.348 alloc=0
+vsBundled edits hold -1.277 13 -3.902/3.937/1.403/-7.966 total=-0.929 mount=-0.188 work=0.12 sync=-4.475 clear=5.066 alloc=-5384192
+edits bundled total=147.097 mount=3.332 work=34.052 sync=85.917 clear=13.792 alloc=41676800
+delta edits bundled -6.545 12 -0.179/-6.892/-17.969/14.883 total=-3.022 mount=-0.2 work=-4.14 sync=3.431 clear=-7.464 alloc=5382144
+edits rc total=155.461 mount=3.202 work=36.109 sync=93.021 clear=13.345 alloc=41676800
+delta edits rc -4.916 12 0.065/-11.505/-16.228/8.502 total=-2.352 mount=-0.038 work=-4.651 sync=7.764 clear=-7.46 alloc=5382144
+edits ext4 total=851.682 mount=0 work=234.731 sync=6.345 clear=599.071
+delta edits ext4 421.169 0 356.921/122.155/529.129/508.03 total=647.568 mount=-3.202 work=183.98 sync=-71.154 clear=573.443
+edits tmpfs total=63.12 mount=3.208 work=36.744 sync=2.087 clear=20.641
+delta edits tmpfs -48.038 20 -64.329/-29.525/-16.179/-74.414 total=-79.608 mount=0.005 work=-0.58 sync=-76.886 clear=0.31
+tar base total=224.285 mount=3.26 work=83.196 sync=107.976 clear=20.643 alloc=33251328 calls=5866/5866/5866/5866
+tar medium total=217.035 mount=3.344 work=80.739 sync=103.673 clear=19.503 alloc=33251328 calls=5866/5866/5866/5866 accepted=2879/2914/2879/2879 overflow=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 drops=0/0/0/0 early=2554/2550/2554/2554 deferred=0/0/0/0
+delta tar medium -4.37 16 -4.967/-3.953/-4.41/-2.741 total=-7.406 mount=-0.069 work=-1.904 sync=-2.4 clear=-2.08 alloc=0
+tar hold total=213.217 mount=3.299 work=80.374 sync=101.172 clear=18.532 alloc=33251328 calls=3327/3331/3327/3327 accepted=2879/2914/2879/2879 overflow=0/0/0/0 members=2554/2550/2554/2554 groups=15/15/15/15 drops=0/0/0/0 early=0/0/0/0 deferred=2554/2550/2554/2554
+delta tar hold -6.544 19 -7.07/-6.376/-6.637/-4.681 total=-11.905 mount=0.016 work=-2.016 sync=-6.039 clear=-2.595 alloc=0
+vsMedium tar hold -1.888 17 -1.509/0.561/-1.563/-4.082 total=-4.487 mount=0.247 work=-0.039 sync=-3.848 clear=-0.348 alloc=0
+vsBundled tar hold 7.681 6 0.398/20.977/14.661/-4.086 total=11.693 mount=-0.158 work=-7.147 sync=12.037 clear=5.574 alloc=-5111808
+tar bundled total=200.503 mount=3.242 work=88.098 sync=82.63 clear=12.592 alloc=38359040
+delta tar bundled -12.285 17 -7.032/-22.61/-17.936/-1.203 total=-20.742 mount=0.05 work=5.557 sync=-16.445 clear=-7.892 alloc=5107712
+tar rc total=210.878 mount=2.876 work=88.648 sync=89.67 clear=12.562 alloc=38359040
+delta tar rc -10.209 17 -5.801/-21.185/-17.38/2.397 total=-18.922 mount=-0.312 work=5.363 sync=-14.223 clear=-7.943 alloc=5107712
+tar ext4 total=973.318 mount=0 work=151.491 sync=167.982 clear=591.925
+delta tar ext4 287.101 0 284.46/83.045/287.784/387.048 total=720.539 mount=-3.259 work=68.842 sync=48.147 clear=566.772
+tar tmpfs total=107.646 mount=3.167 work=81.432 sync=2.083 clear=21.072
+delta tar tmpfs -45.892 20 -56.403/-37.606/-25.323/-66.656 total=-103.016 mount=-0.016 work=-1.452 sync=-105.672 clear=0.462
+discard base total=110.161 mount=3.207 work=83.121 sync=0.002 clear=23.846 alloc=4096 calls=11/11/11/11
+discard medium total=102.912 mount=3.061 work=77.87 sync=0.002 clear=21.404 alloc=4096 calls=11/11/11/11 accepted=2879/2914/2879/2879 overflow=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 drops=2554/2550/2554/2554 early=0/0/0/0 deferred=0/0/0/0
+delta discard medium -3.57 17 -6.596/-2.39/-6.211/-5.122 total=-3.552 mount=-0.032 work=-2.441 sync=0 clear=-1.908 alloc=0
+discard hold total=106 mount=2.972 work=81.214 sync=0.002 clear=22.119 alloc=4096 calls=11/11/11/11 accepted=2879/2914/2879/2879 overflow=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 drops=2554/2550/2554/2554 early=0/0/0/0 deferred=0/0/0/0
+delta discard hold -3.829 15 -4.281/-1.54/-4.578/0.162 total=-4.126 mount=-0.015 work=-2.064 sync=0 clear=-2.122 alloc=0
+vsMedium discard hold 0.998 8 0.583/-1.912/0.978/2.315 total=1.308 mount=0.025 work=0.127 sync=0 clear=0.643 alloc=0
+vsBundled discard hold -0.282 11 -0.569/3.383/-2.17/1.087 total=-0.265 mount=0.048 work=-7.393 sync=0 clear=7.267 alloc=-38346752
+discard bundled total=106.397 mount=3.065 work=88.621 sync=0.001 clear=14.882 alloc=38350848
+delta discard bundled -3.267 20 -3.733/-5.562/-0.786/-2.994 total=-3.131 mount=-0.16 work=5.446 sync=0 clear=-9.02 alloc=38346752
+discard rc total=106.539 mount=3.31 work=88.722 sync=0.001 clear=14.645 alloc=38350848
+delta discard rc -3.622 19 -3.653/-5.308/-3.456/-4.378 total=-3.566 mount=0.007 work=4.417 sync=0 clear=-8.868 alloc=38346752
+discard ext4 total=232.231 mount=0 work=150.779 sync=0.001 clear=81.056
+delta discard ext4 111.197 0 118.087/97.091/134.233/97.759 total=122.589 mount=-3.207 work=68.399 sync=0 clear=57.948
+discard tmpfs total=104.351 mount=3.052 work=80.888 sync=0.002 clear=19.98
+delta discard tmpfs -4.975 17 -5.014/-9.885/0.056/-6.475 total=-5.396 mount=0.083 work=-1.259 sync=0 clear=-3.794
+npm base total=1478.946 mount=3.192 work=1267.806 sync=110.213 clear=22.394 alloc=33390592 calls=5869/5869/5869/5869
+npm medium total=1456.421 mount=2.856 work=1264.721 sync=103.614 clear=19.549 alloc=33390592 calls=4347/4148/4518/4344 accepted=2750/2750/2750/2750 overflow=0/0/0/0 members=1530/1730/1358/1533 groups=8/9/7/8 drops=0/0/0/0 early=1030/830/1202/1027 deferred=0/0/0/0
+delta npm medium -1.081 12 -1.239/-1.519/-1.528/-0.816 total=-13.878 mount=-0.213 work=-2.839 sync=-3.522 clear=-2.472 alloc=4096
+npm hold total=1458.019 mount=3.241 work=1280.451 sync=99.761 clear=20.116 alloc=33382400 calls=3323/3323/3323/3323 accepted=2750/2750/2750/2750 overflow=0/0/0/0 members=2560/2560/2560/2560 groups=14/14/14/14 drops=0/0/0/0 early=0/0/0/0 deferred=1029/819/1183/1027
+delta npm hold -0.757 15 -1.339/0.412/-0.66/-0.273 total=-11.965 mount=-0.026 work=0.381 sync=-5.34 clear=-2.688 alloc=-8192
+vsMedium npm hold -0.209 11 -1.228/0.54/-0.318/0.656 total=-2.308 mount=0.524 work=-0.687 sync=-1.368 clear=-0.173 alloc=-8192
+vsBundled npm hold 1.327 6 1.37/2.659/1.835/-2.518 total=16.288 mount=0.159 work=-2.317 sync=14.2 clear=4.863 alloc=-5109760
+npm bundled total=1513.746 mount=3.147 work=1280.836 sync=85.283 clear=14.275 alloc=38494208
+delta npm bundled -1.996 16 -2.088/-1.905/-2.69/3.414 total=-27.574 mount=-0.164 work=0.127 sync=-18.619 clear=-8.12 alloc=5099520
+npm rc total=1481.737 mount=3.515 work=1287.788 sync=86.961 clear=14.202 alloc=38481920
+delta npm rc -1.41 14 -1.352/-1.932/-2.359/1.725 total=-18.137 mount=0.255 work=3.773 sync=-16.322 clear=-8.445 alloc=5089280
+npm ext4 total=2247.734 mount=0.001 work=1286.921 sync=157.838 clear=609.826
+delta npm ext4 38.652 0 55.303/6.65/27.25/61.133 total=615.042 mount=-3.191 work=19.751 sync=33.164 clear=583.754
+npm tmpfs total=1364.567 mount=2.979 work=1338.465 sync=2.084 clear=22.556
+delta npm tmpfs -5.567 20 -10.767/-3.197/-3.162/-8.74 total=-88.572 mount=-0.115 work=5.203 sync=-107.945 clear=0.153
+pnpm base total=850.376 mount=3.068 work=613.19 sync=138.335 clear=23.366 alloc=46964736 calls=6289/6289/6289/6289
+pnpm medium total=858.226 mount=2.876 work=613.073 sync=138.167 clear=21.369 alloc=46960640 calls=6289/6289/6289/6289 accepted=2233/2233/2233/2233 overflow=0/0/0/0 members=1/0/1/1 groups=1/0/1/1 drops=0/0/0/0 early=2232/2233/2232/2232 deferred=0/0/0/0
+delta pnpm medium -0.469 12 -0.497/-0.442/-0.969/1.609 total=-3.214 mount=-0.154 work=-2.496 sync=0.029 clear=-1.918 alloc=-4096
+pnpm hold total=846.271 mount=3.09 work=619.079 sync=137.033 clear=21.2 alloc=46938112 calls=4069/4069/4069/4069 accepted=2233/2233/2233/2233 overflow=0/0/0/0 members=2233/2233/2233/2233 groups=13/13/13/13 drops=0/0/0/0 early=0/0/0/0 deferred=2232/2232/2233/2232
+delta pnpm hold -0.722 16 -0.768/-0.676/-1.327/-0.222 total=-5.762 mount=-0.064 work=-0.281 sync=-0.228 clear=-2.038 alloc=-24576
+vsMedium pnpm hold -0.576 15 -0.272/-0.37/-0.702/-0.715 total=-4.685 mount=-0.055 work=1.244 sync=-1.574 clear=-0.107 alloc=-30720
+vsBundled pnpm hold 4.234 1 3.585/4.255/4.794/1.018 total=25.832 mount=-0.042 work=-5.75 sync=27.512 clear=7.031 alloc=-2957312
+pnpm bundled total=808.618 mount=3.049 work=631.354 sync=102.763 clear=14.62 alloc=49899520
+delta pnpm bundled -4.814 19 -4.202/-4.981/-6.427/-2.068 total=-32.027 mount=-0.109 work=5.143 sync=-31.89 clear=-8.317 alloc=2932736
+pnpm rc total=805.971 mount=2.938 work=625.036 sync=103.458 clear=14.456 alloc=49913856
+delta pnpm rc -5.09 20 -2.505/-5.35/-5.769/-2.871 total=-28.276 mount=-0.045 work=5.836 sync=-29.21 clear=-9.275 alloc=2947072
+pnpm ext4 total=1460.079 mount=0.001 work=833.629 sync=25.16 clear=591.346
+delta pnpm ext4 71.498 0 82.876/13.551/63.817/97.335 total=606.878 mount=-3.068 work=171.125 sync=-104.432 clear=563.058
+pnpm tmpfs total=641.227 mount=3.24 work=611.715 sync=2.048 clear=23.862
+delta pnpm tmpfs -16.163 20 -26.384/-8.243/-7.885/-26.482 total=-139.414 mount=0.21 work=-5.972 sync=-136.038 clear=0.029
+cargo base total=433.291 mount=3.206 work=410.214 sync=8.674 clear=4.294 alloc=3223552 calls=117/117/117/117
+cargo medium total=431.987 mount=2.824 work=408.484 sync=8.612 clear=4.405 alloc=3219456 calls=95/95/95/95 accepted=30/30/30/30 overflow=0/0/0/0 members=25/25/25/25 groups=1/1/1/1 drops=0/0/0/0 early=2/2/2/2 deferred=0/0/0/0
+delta cargo medium -0.884 15 -0.296/-1.252/-2.477/-0.692 total=-3.927 mount=-0.117 work=-4.403 sync=-0.035 clear=0.13 alloc=-4096
+cargo hold total=437.565 mount=3.35 work=411.763 sync=8.4 clear=4.351 alloc=3215360 calls=93/93/93/93 accepted=30/30/30/30 overflow=0/0/0/0 members=27/27/27/27 groups=1/1/1/1 drops=0/0/0/0 early=0/0/0/0 deferred=2/2/2/2
+delta cargo hold 0.055 8 1.705/-0.389/0.056/2.399 total=0.234 mount=0.192 work=0.991 sync=0.328 clear=0.236 alloc=-8192
+vsMedium cargo hold 0.769 8 -0.602/0.874/-0.293/1.102 total=3.162 mount=0.516 work=3.968 sync=0.273 clear=0.019 alloc=-4096
+vsBundled cargo hold 0.444 10 -0.594/-0.611/3.382/2.636 total=2.057 mount=-0.043 work=5.752 sync=-0.864 clear=0.592 alloc=-1966080
+cargo bundled total=437.89 mount=3.087 work=411.9 sync=13.196 clear=3.978 alloc=5181440
+delta cargo bundled -0.905 11 3.278/0.224/-2.769/0.454 total=-4.317 mount=0.195 work=-7.137 sync=0.753 clear=-0.392 alloc=1957888
+cargo rc total=438.367 mount=3.312 work=406.382 sync=10.816 clear=3.985 alloc=5181440
+delta cargo rc 0.289 7 1.45/0.224/-3.523/0.81 total=1.202 mount=0.176 work=-0.262 sync=1.224 clear=-0.095 alloc=1957888
+cargo ext4 total=465.151 mount=0.001 work=409.211 sync=27.842 clear=9.169
+delta cargo ext4 2.777 7 3.445/-2.207/-3.375/7.007 total=11.559 mount=-3.205 work=-1.871 sync=10.538 clear=4.387
+cargo tmpfs total=419.391 mount=3.467 work=410.714 sync=2.271 clear=3.79
+delta cargo tmpfs -3.054 17 -3.807/-0.743/-3.124/-1.434 total=-14.53 mount=0.082 work=-2.436 sync=-5.938 clear=-0.43
+parallel base total=913.045 mount=3.62 work=364.111 sync=417.592 clear=79.84 alloc=133054464 calls=23464/23464/23464/23464
+parallel medium total=873.775 mount=2.998 work=356.275 sync=395.572 clear=71.008 alloc=133013504 calls=13393/13319/13468/13364 accepted=10324/10324/10324/10324 overflow=0/0/0/0 members=10131/10205/10055/10160 groups=60/60/59/60 drops=0/0/0/0 early=193/119/269/164 deferred=0/0/0/0
+delta parallel medium -3.737 16 -3.992/-3.614/-4.306/1.045 total=-22.428 mount=-0.217 work=-2.07 sync=-10.254 clear=-8.427 alloc=-32768
+parallel hold total=870.658 mount=3.171 work=348.721 sync=391.797 clear=70.962 alloc=133013504 calls=13201/13201/13200/13201 accepted=10324/10324/10324/10324 overflow=0/0/0/0 members=10324/10324/10324/10324 groups=61/61/60/61 drops=0/0/0/0 early=0/0/0/0 deferred=171/100/242/147
+delta parallel hold -3.899 19 -3.18/-4.143/-6.211/-2.268 total=-29.926 mount=-0.269 work=-5.785 sync=-15.031 clear=-9.087 alloc=-28672
+vsMedium parallel hold -1.041 14 -1.001/-0.472/-0.964/-2.289 total=-9.534 mount=-0.063 work=-1.043 sync=-7.797 clear=0.015 alloc=4096
+vsBundled parallel hold 9.533 5 6.04/14.64/13.546/-12.394 total=56.225 mount=0.065 work=-19.123 sync=55.366 clear=23.007 alloc=-14608384
+parallel bundled total=794.018 mount=3.13 work=368.131 sync=310.797 clear=49.019 alloc=147697664
+delta parallel bundled -13.268 15 -10.18/-15.959/-17.16/11.818 total=-77.944 mount=-0.512 work=13.311 sync=-65.688 clear=-29.483 alloc=14628864
+parallel rc total=793.635 mount=3.454 work=369.579 sync=325.271 clear=50.386 alloc=147503104
+delta parallel rc -16.266 17 -8.783/-19.14/-17.777/-4.363 total=-85.104 mount=-0.123 work=11.893 sync=-71.386 clear=-29.34 alloc=14467072
+parallel ext4 total=3640.718 mount=0.001 work=438.588 sync=637.261 clear=2400.899
+delta parallel ext4 268.667 0 297.477/50.018/266.851/346.652 total=2646.369 mount=-3.62 work=85.935 sync=145.407 clear=2304.557
+parallel tmpfs total=436.612 mount=3.103 work=354.511 sync=2.073 clear=81.46
+delta parallel tmpfs -44.895 20 -62.067/-29.62/-26.725/-59.539 total=-418.609 mount=-0.827 work=-4.918 sync=-415.147 clear=2.853
+memory base 384 381.893 37.574 48.066
+memory 4096 384 381.859 37.012 48.066
+memory 16384 384 381.881 30.744 48.066
+memory 65536 273.762 271.563 0 48.066
+memory 131072 156.258 154.141 0 48.066
+ubuntu-24.04-arm
+git base total=356.5 mount=2.717 work=209.628 sync=123.322 clear=18.487 alloc=33247232 calls=5866/5866/5866/5866
+git medium total=349.144 mount=2.88 work=207.206 sync=120.447 clear=16.049 alloc=33230848 calls=3320/3314/3330/3319 accepted=2581/2581/2581/2581 overflow=0/0/0/0 members=2561/2567/2551/2562 groups=15/15/15/15 drops=0/0/0/0 early=20/14/30/19 deferred=0/0/0/0
+delta git medium -1.64 16 -2.569/-1.26/-1.476/-2.657 total=-5.857 mount=-0.009 work=-2.011 sync=-2.896 clear=-2.289 alloc=-16384
+git hold total=346.875 mount=2.864 work=206.628 sync=120.15 clear=16.699 alloc=33226752 calls=3300/3300/3300/3300 accepted=2581/2581/2581/2581 overflow=0/0/0/0 members=2581/2581/2581/2581 groups=15/15/15/15 drops=0/0/0/0 early=0/0/0/0 deferred=22/24/29/15
+delta git hold -2.095 18 -3.517/-0.713/-2.491/-0.505 total=-7.517 mount=-0.036 work=-1.91 sync=-2.945 clear=-1.635 alloc=-20480
+vsMedium git hold -0.164 11 -0.281/0.402/-0.432/-0.579 total=-0.579 mount=-0.023 work=-0.143 sync=-0.75 clear=0.492 alloc=-4096
+vsBundled git hold 5.297 3 5.395/3.033/5.198/7.106 total=17.277 mount=-0.134 work=-3.264 sync=15.409 clear=6.453 alloc=-3031040
+git bundled total=329.16 mount=3.013 work=210.957 sync=103.969 clear=10.088 alloc=36257792
+delta git bundled -7.556 17 -8.352/-4.881/-7.802/-8.511 total=-25.7 mount=0.213 work=1.467 sync=-20.406 clear=-8.467 alloc=3010560
+git rc total=329.457 mount=2.805 work=210.413 sync=103.146 clear=10.039 alloc=36253696
+delta git rc -6.368 18 -6.636/-6.414/-6.131/-5.953 total=-22.893 mount=0.105 work=0.676 sync=-16.529 clear=-8.391 alloc=3006464
+git ext4 total=895.391 mount=0.001 work=249.332 sync=172.248 clear=406.089
+delta git ext4 192.694 0 349.781/99.812/90.78/195.611 total=593.499 mount=-2.717 work=41.457 sync=52.682 clear=388.803
+git tmpfs total=229.238 mount=2.988 work=207.645 sync=2.095 clear=15.781
+delta git tmpfs -35.532 20 -33.967/-34.801/-35.635/-37.546 total=-122.545 mount=0.278 work=-1.626 sync=-121.179 clear=-3.255
+edits base total=182.661 mount=2.795 work=53.965 sync=106.734 clear=17.686 alloc=36306944 calls=7011/7011/7011/7011
+edits medium total=177.027 mount=3.155 work=49.273 sync=106.781 clear=16.462 alloc=36306944 calls=7013/7012/7011/7009 accepted=4630/4630/4630/4630 overflow=0/0/0/0 members=723/724/725/727 groups=3/3/3/3 drops=0/0/0/0 early=2556/2555/2554/2552 deferred=0/0/0/0
+delta edits medium -2.597 15 -4.468/-2.22/-2.951/6.447 total=-4.719 mount=0.373 work=-3.468 sync=-0.256 clear=-1.037 alloc=0
+edits hold total=176.428 mount=2.945 work=48.751 sync=106.418 clear=16.558 alloc=36298752 calls=4472/4472/4472/4472 accepted=4630/4630/4630/4630 overflow=0/0/0/0 members=3279/3279/3279/3279 groups=18/18/18/18 drops=0/0/0/0 early=0/0/0/0 deferred=2554/2556/2553/2553
+delta edits hold -3.226 15 -5.123/-2.077/-4.348/-2.05 total=-5.889 mount=0.114 work=-3.749 sync=-0.558 clear=-0.682 alloc=-8192
+vsMedium edits hold -0.547 12 -0.686/2.467/-0.407/-9.037 total=-0.957 mount=-0.269 work=-0.252 sync=-1.022 clear=0.124 alloc=-8192
+vsBundled edits hold -11.288 16 -3.494/-9.374/-13.726/-11.671 total=-18.504 mount=0.074 work=0.353 sync=-25.231 clear=5.478 alloc=-5398528
+edits bundled total=185.985 mount=2.976 work=48.747 sync=121.165 clear=10.613 alloc=41697280
+delta edits bundled 6.67 6 -0.93/11.057/1.851/11.948 total=9.586 mount=0.071 work=-4.32 sync=19.074 clear=-6.681 alloc=5390336
+edits rc total=181.132 mount=2.798 work=49.713 sync=118.129 clear=10.555 alloc=41697280
+delta edits rc 1.127 7 -3.276/2.26/0.004/9.74 total=2.068 mount=-0.037 work=-3.785 sync=13.349 clear=-6.852 alloc=5390336
+edits ext4 total=616.928 mount=0.001 work=208.7 sync=7.052 clear=401.014
+delta edits ext4 306.704 0 775.157/165.811/161.648/411.398 total=459.24 mount=-2.794 work=155.141 sync=-98.822 clear=384.611
+edits tmpfs total=69.601 mount=2.731 work=47.129 sync=2.055 clear=16.199
+delta edits tmpfs -63.731 20 -61.08/-64.373/-61.324/-71.376 total=-112.261 mount=-0.074 work=-5.809 sync=-104.667 clear=-1.191
+tar base total=216.346 mount=2.886 work=69.79 sync=121.831 clear=18.674 alloc=33263616 calls=5866/5866/5866/5866
+tar medium total=210.807 mount=2.786 work=67.709 sync=120.648 clear=16.681 alloc=33263616 calls=5866/5866/5866/5866 accepted=2903/2903/2903/2903 overflow=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 drops=0/0/0/0 early=2552/2552/2552/2552 deferred=0/0/0/0
+delta tar medium -2.087 14 -2.59/-3.429/-2.251/-1.129 total=-4.475 mount=-0.043 work=-2.121 sync=-0.575 clear=-1.671 alloc=0
+tar hold total=208.186 mount=2.814 work=67.829 sync=119.113 clear=15.961 alloc=33255424 calls=3329/3329/3329/3329 accepted=2903/2903/2903/2903 overflow=0/0/0/0 members=2552/2552/2552/2552 groups=15/15/15/15 drops=0/0/0/0 early=0/0/0/0 deferred=2552/2552/2552/2552
+delta tar hold -2.809 18 -3.281/-1.665/-3.426/-0.261 total=-6.419 mount=0.117 work=-1.878 sync=-1.916 clear=-2.367 alloc=-8192
+vsMedium tar hold -0.51 12 0.037/0.568/-2.73/-0.57 total=-0.967 mount=0.116 work=0.748 sync=-1.102 clear=-0.538 alloc=-8192
+vsBundled tar hold 5.103 6 7.041/-0.991/4.549/5.357 total=8.741 mount=0.049 work=-4.626 sync=9.551 clear=5.778 alloc=-5124096
+tar bundled total=196.05 mount=2.839 work=73.548 sync=110.234 clear=9.86 alloc=38379520
+delta tar bundled -7.461 15 -12.758/-6.207/-7.369/-7.553 total=-14.209 mount=-0.025 work=3.024 sync=-9.161 clear=-8.525 alloc=5115904
+tar rc total=199.41 mount=2.883 work=74.025 sync=111.178 clear=9.801 alloc=38379520
+delta tar rc -5.225 17 -9.923/-4.368/-4.09/-5.08 total=-9.895 mount=-0.009 work=3.485 sync=-5.795 clear=-8.25 alloc=5115904
+tar ext4 total=676.419 mount=0.001 work=116.939 sync=172.983 clear=412.064
+delta tar ext4 237.041 0 563.093/149.633/155.349/354.006 total=472.549 mount=-2.885 work=45.311 sync=49.657 clear=395.212
+tar tmpfs total=90.574 mount=2.74 work=67.282 sync=2.17 clear=17.127
+delta tar tmpfs -59.792 20 -57.445/-58.26/-58.154/-63.581 total=-124.428 mount=-0.056 work=-2.293 sync=-119.899 clear=-1.314
+discard base total=94.316 mount=2.929 work=70.322 sync=0.001 clear=20.595 alloc=4096 calls=11/11/11/11
+discard medium total=90.178 mount=2.833 work=68.112 sync=0.001 clear=19.045 alloc=4096 calls=11/11/11/11 accepted=2903/2903/2903/2903 overflow=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 drops=2552/2552/2552/2552 early=0/0/0/0 deferred=0/0/0/0
+delta discard medium -4.036 19 -3.987/-4.084/-4.291/-3.358 total=-3.524 mount=-0.305 work=-1.411 sync=0 clear=-1.639 alloc=0
+discard hold total=91.745 mount=2.831 work=68.64 sync=0.001 clear=19.275 alloc=4096 calls=11/11/11/11 accepted=2903/2903/2903/2903 overflow=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 drops=2552/2552/2552/2552 early=0/0/0/0 deferred=0/0/0/0
+delta discard hold -3.463 18 -2.683/-4.302/-1.03/-4.297 total=-2.775 mount=-0.11 work=-1.416 sync=0 clear=-1.151 alloc=0
+vsMedium discard hold -0.567 11 -0.81/-1.658/2.533/-4.052 total=-0.5 mount=0.124 work=-0.273 sync=0 clear=0.058 alloc=0
+vsBundled discard hold 2.024 4 0.786/2.381/5.512/0.875 total=1.652 mount=0.027 work=-5.158 sync=0 clear=6.759 alloc=-38367232
+discard bundled total=88.247 mount=2.772 work=73.603 sync=0.001 clear=11.431 alloc=38371328
+delta discard bundled -5.912 20 -5.611/-4.996/-6.658/-5.969 total=-5.133 mount=-0.031 work=3.576 sync=0 clear=-8.805 alloc=38367232
+discard rc total=86.929 mount=2.579 work=73.295 sync=0.001 clear=10.878 alloc=38371328
+delta discard rc -7.35 20 -8.59/-7.309/-7.391/-7.094 total=-6.998 mount=-0.33 work=2.804 sync=0 clear=-9.274 alloc=38367232
+discard ext4 total=180.288 mount=0.001 work=116.758 sync=0.001 clear=62.632
+delta discard ext4 90.634 0 89.48/85.984/92.844/89.214 total=84.749 mount=-2.929 work=45.854 sync=0 clear=41.986
+discard tmpfs total=85.901 mount=2.745 work=66.434 sync=0.001 clear=16.504
+delta discard tmpfs -8.168 20 -7.717/-7.245/-8.11/-9.9 total=-7.38 mount=-0.094 work=-2.254 sync=0 clear=-4.856
+npm base total=1611.19 mount=2.715 work=1466.794 sync=122.813 clear=19.465 alloc=33398784 calls=5869/5869/5869/5869
+npm medium total=1585.672 mount=2.922 work=1446.002 sync=120.988 clear=16.975 alloc=33384448 calls=4451/4477/4440/4145 accepted=2750/2750/2750/2750 overflow=0/0/0/0 members=1425/1399/1437/1733 groups=7/7/8/9 drops=0/0/0/0 early=1135/1161/1123/827 deferred=0/0/0/0
+delta npm medium 0.049 10 0.812/-3.116/0.119/0.535 total=0.762 mount=0.213 work=3.237 sync=-2.305 clear=-1.725 alloc=-14336
+npm hold total=1605.47 mount=2.831 work=1459.254 sync=119.976 clear=17.616 alloc=33386496 calls=3323/3323/3323/3323 accepted=2750/2750/2750/2750 overflow=0/0/0/0 members=2560/2560/2560/2560 groups=14/14/14/14 drops=0/0/0/0 early=0/0/0/0 deferred=1113/1131/1107/836
+delta npm hold -0.133 11 -0.077/-0.571/-0.978/0.09 total=-1.419 mount=0.023 work=3.498 sync=-4.397 clear=-1.507 alloc=-16384
+vsMedium npm hold -0.059 10 -0.714/-0.162/0.551/-1.166 total=-0.987 mount=-0.163 work=6.565 sync=-1.52 clear=0.261 alloc=0
+vsBundled npm hold 0.774 7 1.376/-0.738/1.347/0.544 total=9.317 mount=-0.441 work=-3.42 sync=9.525 clear=5.847 alloc=-5017600
+npm bundled total=1570.369 mount=3.035 work=1444.002 sync=109.288 clear=11.206 alloc=38395904
+delta npm bundled -1.995 16 -2.065/-1.271/-2.491/-0.741 total=-20.834 mount=0.67 work=-3.468 sync=-12.09 clear=-8.143 alloc=5007360
+npm rc total=1599.766 mount=2.923 work=1469.491 sync=109.311 clear=11.352 alloc=38406144
+delta npm rc -1.18 14 -1.658/0.615/-0.65/-1.232 total=-10.328 mount=0.63 work=4.595 sync=-12.242 clear=-8.073 alloc=5009408
+npm ext4 total=1945.084 mount=0.001 work=1472.199 sync=173.9 clear=419.381
+delta npm ext4 46.788 0 74.878/18.805/17.548/70.903 total=498.184 mount=-2.715 work=7.521 sync=52.439 clear=399.774
+npm tmpfs total=1477.396 mount=2.898 work=1455.171 sync=2.182 clear=18.106
+delta npm tmpfs -9.255 19 -8.256/-8.028/-9.718/-12.238 total=-123.298 mount=0.096 work=0.826 sync=-120.606 clear=-2.029
+pnpm base total=807.06 mount=2.962 work=612.769 sync=167.298 clear=21.036 alloc=46972928 calls=6289/6289/6289/6289
+pnpm medium total=803.126 mount=3.004 work=613.526 sync=165.557 clear=19.499 alloc=46968832 calls=6289/6289/6289/6289 accepted=2233/2233/2233/2233 overflow=0/0/0/0 members=1/1/1/1 groups=1/1/1/1 drops=0/0/0/0 early=2232/2232/2232/2232 deferred=0/0/0/0
+delta pnpm medium -0.357 12 -0.529/0.226/0.692/-2.701 total=-2.92 mount=-0.026 work=0.236 sync=-1.003 clear=-1.162 alloc=0
+pnpm hold total=801.446 mount=2.813 work=615.898 sync=163.955 clear=19.181 alloc=46938112 calls=4069/4070/4069/4069 accepted=2233/2233/2233/2233 overflow=0/0/0/0 members=2233/2233/2233/2233 groups=13/14/13/13 drops=0/0/0/0 early=0/0/0/0 deferred=2233/2233/2233/2232
+delta pnpm hold -1.028 14 -3.482/-0.452/0.97/-2.287 total=-8.492 mount=-0.196 work=-0.637 sync=-3.361 clear=-2.154 alloc=-34816
+vsMedium pnpm hold -0.46 14 -0.563/-1.273/-0.205/-0.358 total=-3.225 mount=-0.064 work=-1.875 sync=-1.191 clear=-0.601 alloc=-32768
+vsBundled pnpm hold 2.78 2 1.894/4.556/3.28/2.416 total=18.703 mount=-0.004 work=-5.805 sync=20.552 clear=7.263 alloc=-2994176
+pnpm bundled total=770.818 mount=2.835 work=617.109 sync=143.158 clear=11.05 alloc=49942528
+delta pnpm bundled -3.968 19 -5.043/-4.274/-2.392/-5.125 total=-29.225 mount=-0.272 work=6.342 sync=-26.227 clear=-9.461 alloc=2973696
+pnpm rc total=771.553 mount=2.833 work=610.284 sync=142.607 clear=10.926 alloc=49932288
+delta pnpm rc -4.014 19 -4.763/-3.516/-2.917/-5.904 total=-28.564 mount=-0.287 work=2.52 sync=-20.152 clear=-9.66 alloc=2963456
+pnpm ext4 total=1085.779 mount=0.001 work=775.123 sync=28.455 clear=400.97
+delta pnpm ext4 61.579 0 151.393/30.855/32.029/93.626 total=392.874 mount=-2.961 work=152.307 sync=-136.95 clear=382.132
+pnpm tmpfs total=622.646 mount=2.872 work=597.748 sync=2.1 clear=18.906
+delta pnpm tmpfs -22.441 20 -22.328/-21.621/-22.111/-29.036 total=-175.846 mount=-0.329 work=-3.112 sync=-165.269 clear=-2.027
+cargo base total=468.945 mount=3.038 work=452.565 sync=12.883 clear=4.02 alloc=3239936 calls=117/117/117/117
+cargo medium total=474.353 mount=2.796 work=455.963 sync=8.775 clear=4.009 alloc=3235840 calls=95/95/95/95 accepted=30/30/30/30 overflow=0/0/0/0 members=25/25/25/25 groups=1/1/1/1 drops=0/0/0/0 early=2/2/2/2 deferred=0/0/0/0
+delta cargo medium 0.823 5 -0.465/0.981/2.018/0.343 total=4.053 mount=-0.475 work=4.631 sync=-0.037 clear=0.096 alloc=-4096
+cargo hold total=475.274 mount=2.746 work=456.329 sync=12.238 clear=3.977 alloc=3231744 calls=93/93/93/93 accepted=30/30/30/30 overflow=0/0/0/0 members=27/27/27/27 groups=1/1/1/1 drops=0/0/0/0 early=0/0/0/0 deferred=3/2/2/2
+delta cargo hold 0.296 8 -1.025/0.872/0.25/0.038 total=1.413 mount=-0.543 work=1.959 sync=-0.051 clear=0.164 alloc=-8192
+vsMedium cargo hold 0.262 10 -0.196/0.717/-1.733/1.453 total=0.67 mount=0.008 work=-1.512 sync=0.012 clear=-0.068 alloc=-4096
+vsBundled cargo hold -0.861 14 -3.401/-1.697/-0.175/-0.607 total=-2.617 mount=-0.083 work=3.222 sync=-4.563 clear=0.195 alloc=-1982464
+cargo bundled total=478.488 mount=2.929 work=454.245 sync=16.276 clear=3.734 alloc=5214208
+delta cargo bundled 1.613 5 1.745/2.2/0.425/0.907 total=7.906 mount=-0.401 work=1.625 sync=4.235 clear=-0.059 alloc=1974272
+cargo rc total=483.965 mount=2.793 work=459.277 sync=15.972 clear=4.055 alloc=5214208
+delta cargo rc 2.556 5 0.789/2.651/2.398/3.178 total=9.499 mount=-0.246 work=3.301 sync=4.383 clear=-0.048 alloc=1974272
+cargo ext4 total=487.934 mount=0.001 work=456.59 sync=22.595 clear=6.804
+delta cargo ext4 4.229 0 4.937/1.243/3.959/9.324 total=19.119 mount=-3.037 work=2.528 sync=11.589 clear=2.777
+cargo tmpfs total=461.681 mount=2.895 work=452.176 sync=2.292 clear=3.348
+delta cargo tmpfs -2.079 18 -1.935/-2.303/-2.377/-1.544 total=-9.375 mount=0.003 work=-0.514 sync=-10.677 clear=-0.405
+parallel base total=813.012 mount=2.929 work=227.999 sync=524.714 clear=66.43 alloc=133062656 calls=23464/23464/23464/23464
+parallel medium total=782.758 mount=3.018 work=229.461 sync=503.814 clear=60.458 alloc=133054464 calls=13308/13291/13281/13278 accepted=10324/10324/10324/10324 overflow=0/0/0/0 members=10216/10233/10243/10246 groups=60/60/60/60 drops=0/0/0/0 early=108/91/81/78 deferred=0/0/0/0
+delta parallel medium -2.121 15 -6.356/0.115/-2.032/-0.897 total=-16.452 mount=-0.021 work=-1.948 sync=-10.617 clear=-6.051 alloc=-18432
+parallel hold total=777.4 mount=2.806 work=226.659 sync=489.138 clear=58.913 alloc=133050368 calls=13201/13200/13200/13201 accepted=10324/10324/10324/10324 overflow=0/0/0/0 members=10324/10324/10324/10324 groups=61/60/60/61 drops=0/0/0/0 early=0/0/0/0 deferred=97/101/103/72
+delta parallel hold -2.303 16 -3.752/-3.981/-2.892/-0.875 total=-16.825 mount=-0.063 work=-1.417 sync=-10.703 clear=-6.093 alloc=-24576
+vsMedium parallel hold 0.149 9 0.129/-0.05/0.169/0.893 total=1.138 mount=-0.156 work=0.264 sync=0.657 clear=-0.627 alloc=4096
+vsBundled parallel hold -5.35 14 -9.882/-0.817/-5.69/-11.898 total=-46.122 mount=-0.039 work=-19.083 sync=-49.524 clear=22.603 alloc=-15017984
+parallel bundled total=846.355 mount=2.872 work=248.547 sync=579.389 clear=36.279 alloc=148064256
+delta parallel bundled 2.828 8 13.268/-0.429/0.573/12.558 total=22.427 mount=-0.342 work=16.658 sync=28.925 clear=-29.919 alloc=14983168
+parallel rc total=853.797 mount=2.776 work=246.107 sync=561.402 clear=37.096 alloc=147976192
+delta parallel rc -0.529 10 -12.02/9.547/3.543/9.86 total=-0.888 mount=-0.085 work=14.54 sync=9.245 clear=-28.85 alloc=14921728
+parallel ext4 total=2746.475 mount=0.001 work=285.249 sync=692.503 clear=1660.709
+delta parallel ext4 245.766 0 568.549/156.408/152.565/362.746 total=1944.388 mount=-2.928 work=51.289 sync=192.691 clear=1600.478
+parallel tmpfs total=291.301 mount=2.814 work=219.341 sync=2.096 clear=65.989
+delta parallel tmpfs -65.168 20 -64.892/-64.461/-65/-65.825 total=-534.779 mount=0.109 work=-8.483 sync=-522.351 clear=-1.466
+memory base 384 381.883 37.576 48.066
+memory 4096 384 381.883 37.016 48.066
+memory 16384 384 381.875 31.693 48.066
+memory 65536 273.75 271.568 0 48.066
+memory 131072 156.25 153.93 0 48.066
