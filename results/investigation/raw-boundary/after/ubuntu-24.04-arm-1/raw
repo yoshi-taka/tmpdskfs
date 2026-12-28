@@ -1,0 +1,10 @@
+device 32 MiB
+Filesystem     1B-blocks  Used Available Use% Mounted on
+/dev/loop0      33554432     0  33554432   0% /home/runner/work/_temp/raw.S84qPK/m
+dd 1 1.065 33554432 b"dd: error writing '/home/runner/work/_temp/raw.S84qPK/m/f': No space left on device\n33+0 records in\n32+0 records out\n33554432 bytes (34 MB, 32 MiB) copied, 1.04509 s, 32.1 MB/s\n"
+fsync ok
+device 256 MiB
+Filesystem     1B-blocks  Used Available Use% Mounted on
+/dev/loop1     268435456     0 268435456   0% /home/runner/work/_temp/raw.S84qPK/m
+dd 1 1.366 268435456 b"dd: error writing '/home/runner/work/_temp/raw.S84qPK/m/f': No space left on device\n257+0 records in\n256+0 records out\n268435456 bytes (268 MB, 256 MiB) copied, 1.32276 s, 203 MB/s\n"
+fsync ok

@@ -1,0 +1,58 @@
+ubuntu-24.04
+write fresh ext4=70639 base=65140 fix=65189 rawbase=60818 rawfix=60512 skip=64268 pipe=64720 tmpfs=384698
+base ext4 -8.11 -8.35/-6.84
+fix base -0.71 -0.65/-1.16
+rawfix rawbase -0.48 -1.85/1.38
+skip fix -0.29 -0.30/1.15
+pipe fix -0.32 -0.65/0.00
+pipe ext4 -9.35 -8.69/-10.01
+write overwrite ext4=69931 base=65938 fix=65816 rawbase=62206 rawfix=61769 skip=66970 pipe=65330 tmpfs=878976
+base ext4 -5.60 -6.35/-4.85
+fix base -0.32 -0.48/-0.16
+rawfix rawbase -1.46 -2.69/0.59
+skip fix 2.20 2.65/0.04
+pipe fix 0.14 2.84/-1.48
+pipe ext4 -4.85 -3.89/-5.19
+randwrite fresh ext4=66348 base=63032 fix=58893 rawbase=59146 rawfix=59184 skip=65069 pipe=63107 tmpfs=387851
+base ext4 -6.07 -7.31/-1.36
+fix base 0.85 1.73/-0.03
+rawfix rawbase 0.26 0.37/0.15
+skip fix 2.64 2.84/2.43
+pipe fix -0.62 -0.67/-0.53
+pipe ext4 -6.43 -6.53/-1.23
+randwrite overwrite ext4=67742 base=65298 fix=65004 rawbase=61302 rawfix=60280 skip=65609 pipe=65276 tmpfs=818122
+base ext4 -4.83 -3.94/-5.72
+fix base -0.05 0.06/-0.16
+rawfix rawbase -0.41 -0.27/-0.54
+skip fix 1.61 2.57/0.91
+pipe fix 0.45 0.72/-0.36
+pipe ext4 -4.37 -3.71/-5.01
+ubuntu-24.04-arm
+write fresh ext4=69369 base=64679 fix=63106 rawbase=60880 rawfix=59647 skip=64191 pipe=63969 tmpfs=572378
+base ext4 -7.03 -6.05/-7.29
+fix base -1.95 -1.39/-2.50
+rawfix rawbase -0.89 -0.05/-1.74
+skip fix 1.42 1.51/1.33
+pipe fix 1.94 2.46/1.42
+pipe ext4 -8.05 -7.17/-8.29
+write overwrite ext4=71624 base=67685 fix=66553 rawbase=64840 rawfix=63584 skip=67827 pipe=67511 tmpfs=885622
+base ext4 -5.65 -4.50/-6.04
+fix base -1.65 -2.71/-1.07
+rawfix rawbase -1.78 -0.45/-3.91
+skip fix 1.57 2.10/0.35
+pipe fix 1.68 2.68/0.67
+pipe ext4 -5.95 -5.47/-6.42
+randwrite fresh ext4=65536 base=61366 fix=61435 rawbase=58475 rawfix=58371 skip=62061 pipe=61754 tmpfs=530734
+base ext4 -6.81 -6.89/-5.84
+fix base 0.14 0.61/-0.33
+rawfix rawbase 0.25 -0.40/1.52
+skip fix 0.78 0.56/1.00
+pipe fix 0.26 0.09/0.38
+pipe ext4 -5.79 -6.64/-5.78
+randwrite overwrite ext4=68570 base=64283 fix=64536 rawbase=61900 rawfix=61929 skip=64536 pipe=64251 tmpfs=794376
+base ext4 -6.25 -6.09/-6.42
+fix base 0.49 -0.54/1.09
+rawfix rawbase -0.02 -0.19/0.33
+skip fix 0.05 0.64/-0.39
+pipe fix -0.07 0.15/-1.17
+pipe ext4 -6.48 -6.51/-5.11
