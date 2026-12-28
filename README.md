@@ -207,6 +207,8 @@ tmpdskfs は ext4 より create/rename/unlink/readdir/read/write が速く、tmp
 ### 耐久性・データ保全
 
 - **実験的な短命 workspace 向けで、crash recovery・journaling・世代管理はありません。** namespace / inode metadata は mount 中の kernel `Ctx` にあり、mount を失うと自動復旧しません。データは単一の backing（host filesystem 上のファイル、または raw block device）に書かれ、その耐障害性・永続性は backing に依存します。
+- ソース版の raw block device はマウント時の容量（内部の 1 TiB 境界まで）を上限とし、`df` の空きには書き戻し前の予約も反映します。新しい領域を確保できない書き込みは部分成功または `ENOSPC` になります。共有 `mmap` の書き込み時は folio 全体の空きが必要で、不足時は `SIGBUS` になり得ます。書き戻し前に削除して最後の参照を閉じれば予約は戻ります。書き戻し済みの領域は一括解放方式のため、削除してもマウント中は再利用しません。利用中のデバイスの縮小には対応しません。
+- 通常ファイルの backing は初期ファイルサイズを超えて拡張します。たとえば `truncate -s 1G` は使用量の上限を設定しません。容量不足の試験には、空き容量や quota を制限したホストファイルシステムを使い、`fsync` または `syncfs` のエラーも確認してください。
 - **通常ファイルを backing に使う場合、既定の `fsync` / `fdatasync` は tmpdskfs と保存先の対象範囲の書き戻しを待ちます。** 保存先のジャーナルのコミットやデバイスキャッシュの FLUSH は要求しないため、電源断で同期済みデータが失われる可能性があります。
 - `mount -t tmpdskfs -o fsync_full <backing> <mountpoint>` で従来の保存先への同期を要求できます。checkpoint・clone・ブロックデバイスでは従来の同期が既定です。どの設定でもファイルシステム全体のクラッシュ整合性は保証しません。必要な出力は外部に保存してください。
 - `tmpdskfs_fsync_noop=1` または `-o fsync_noop` では書き戻しも待たず、記録済みのエラーのみ返します。`-o fsync_full` はモジュール全体の `tmpdskfs_fsync_noop` より優先し、マウントオプション `fsync_noop` / `no_sync` との同時指定はエラーです。旧同梱モジュールの既定は従来の同期のままです。
