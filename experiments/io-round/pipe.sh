@@ -1,6 +1,11 @@
 set -eu
 src=experiments/rust-freestanding/vfs_probe/vfs_probe_main.c
 sed -i '
+  /^struct tmpdskfs_mount {$/a\	struct work_struct io_work; atomic64_t submit_end; u64 submitted_end;
+  /m->disposable = fctx && fctx->disposable;/a\		INIT_WORK(\&m->io_work, lifetime_worker);
+  /^static void tmpdskfs_put_super(/,/^}/ {
+    /if (!m->clone)/i\	if (m->disposable) cancel_work_sync(\&m->io_work);
+  }
   /^static int tmpdskfs_write_range_direct(/i#include "../../io-round/lifetime.h"
   /^static int tmpdskfs_write_range_direct(/,/^}/ {
     s/size_t \*written)/size_t *written, u64 *kick)/

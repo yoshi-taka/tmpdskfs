@@ -8,9 +8,9 @@ fs.mkdirSync(m);
 const run=(cmd,...args)=>execFileSync(cmd,args,{encoding:'utf8',timeout:120000,maxBuffer:8e6}).trim();
 const now=()=>performance.now(),blocks=()=>fs.statSync(img).blocks*512;
 const param=k=>fs.readFileSync('/sys/module/tmpdskfs/parameters/'+k,'utf8').trim();
-const slots={p1:1,p4:4,p16:16,large:0,both:4};
+const slots={p4:4,async:4,async1:1,large:0,both:4,combo:4};
 const modes=['base',...Object.keys(slots),'bundled','rc','ext4','tmpfs'];
-const tests=['tar','git','discard','edits','parallel'];
+const tests=['tar','git','discard','edits','parallel','npm','pnpm','cargo'];
 const index=fs.readFileSync(t+'/index','utf8').split('\0').filter(x=>x.endsWith('.js')&&!fs.lstatSync(t+'/project/'+x).isSymbolicLink());
 assert(index.length>=1000);
 const edits=index.slice(0,1000);
@@ -34,10 +34,10 @@ for(let rep=1;rep<=5;rep++){
     const row={mode,test,rep,trace};
     if(mod){
       run('truncate','-s','4G',img);
-      run('insmod',`./${mode in slots?'pipe':mode}.ko`,...mode in slots?[`step=${slots[mode]*1048576}`]:[],...trace?['tmpdskfs_stats_enable=1']:[]);
+      run('insmod',`./${mode in slots?'pipe':mode}.ko`,...mode in slots?[`step=${slots[mode]*1048576}`,`offload=${+['async','async1','combo'].includes(mode)}`]:[],...trace?['tmpdskfs_stats_enable=1']:[]);
     }
     const start=now();
-    if(mod)run('mount','-t',type,...current?['-o',['large','both'].includes(mode)?'disposable,large_folios':'disposable']:[],img,m);
+    if(mod)run('mount','-t',type,...current?['-o',['large','both','combo'].includes(mode)?'disposable,large_folios':'disposable']:[],img,m);
     if(mode==='tmpfs')run('mount','-t','tmpfs','tmpfs',m);
     row.mount=now()-start;
     assert.equal(run('findmnt','-no','FSTYPE','-T',m),mod?type:mode);
@@ -93,7 +93,6 @@ for(let rep=1;rep<=5;rep++){
     row.total=row.mount+row.work+row.sync+row.clear;
     if(mod){
       row.alloc=blocks();
-      if(trace&&mode in slots)row.drops=+param('drops');
       if(current)assert.equal(+param('tmpdskfs_live_chunks'),0);
       run('rmmod',mode==='rc'?'rustfs_probe':'tmpdskfs');fs.unlinkSync(img);
     }
