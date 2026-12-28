@@ -1,0 +1,39 @@
+name: raw-boundary
+on:
+  push:
+    branches: [research/raw-boundary]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - shell: bash
+        run: |
+          target=x86_64-unknown-none
+          if [[ $(uname -m) = aarch64 ]]; then target=aarch64-unknown-none-softfloat; fi
+          rustup target add "$target"
+          if [[ ! -d /lib/modules/$(uname -r)/build ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq "linux-headers-$(uname -r)"
+          fi
+          src=experiments/rust-freestanding/vfs_probe
+          mkdir measures
+          uname -a > measures/host
+          git fetch --depth=1 origin 29bfe8f68abd987186b8365f14c7e054c877dbe8
+          git restore --source=FETCH_HEAD -- "$src"
+          make -C "$src" RUST_TARGET="$target" >/dev/null
+          sudo bash experiments/io-round/raw-check.sh "$RUNNER_TEMP" "$src" | tee measures/raw
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.runner }}
+          path: measures
