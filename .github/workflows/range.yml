@@ -26,6 +26,7 @@ jobs:
           mount-point: ${{ runner.temp }}/reference
           fallback: "false"
       - name: Keep verified module and build experiments
+        shell: bash
         run: |
           test '${{ steps.reference.outputs.module-origin }}' = bundled
           node .github/tmpdskfs-action/post.js
@@ -47,8 +48,11 @@ jobs:
           git archive 10fa4256558b26f9528bc6965a2c5fcfa18aca11 experiments | tar xf - -C rc
           make -C "rc/$src" RUST_TARGET="$target" >/dev/null
           cp "rc/$src/rustfs_probe.ko" rc.ko
-          for v in base tiny range; do
+          fix=a1fad82a8be37190015c664036495bae7c8bef20
+          git fetch --depth=1 origin "$fix"
+          for v in old tiny base range; do
             git restore -- "$src"
+            if [[ $v == base || $v == range ]]; then git restore --source="$fix" -- "$src"; fi
             if [[ $v == tiny ]]; then bash experiments/io-round/inject.sh tiny; fi
             if [[ $v == range ]]; then bash experiments/io-round/range-inject.sh; fi
             make -C "$src" clean >/dev/null

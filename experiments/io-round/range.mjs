@@ -6,7 +6,7 @@ const tmp=process.argv[2],dir=fs.mkdtempSync(tmp+'/pairs-'),m=dir+'/m',img=dir+'
 fs.mkdirSync(m);
 const run=(cmd,...args)=>execFileSync(cmd,args,{encoding:'utf8',timeout:120000,maxBuffer:8e6}).trim();
 const param=k=>fs.readFileSync('/sys/module/tmpdskfs/parameters/'+k,'utf8').trim();
-const modes=['bundled','base','rc','ext4','tmpfs','control','solo','pack','batch','locked'];
+const modes=['bundled','base','old','rc','ext4','tmpfs','control','solo','pack','batch','locked'];
 const cases=['501','half','churn','tar','ci','edit','read','4096'];
 const parameters={control:['range','active=0'],solo:['range','many=0','width=1'],pack:['range','many=0'],batch:['range'],locked:['tiny','many=1','arena=1','indexed=1','quiet=1','time_only=1','skip_gone=1']};
 const blocks=()=>fs.statSync(img).blocks*512;
