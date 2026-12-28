@@ -3,6 +3,35 @@ static bool indexed, quiet, lean;
 module_param(indexed, bool, 0444);
 module_param(quiet, bool, 0444);
 module_param(lean, bool, 0444);
+static bool skip_gone, time_only;
+static unsigned long gone, early_calls, time_dirty;
+module_param(skip_gone, bool, 0444);
+module_param(time_only, bool, 0444);
+module_param(gone, ulong, 0444);
+module_param(early_calls, ulong, 0444);
+module_param(time_dirty, ulong, 0444);
+static bool skip_pending_inode(struct inode *in)
+{
+	if (tmpdskfs_stats_enabled)
+		early_calls++;
+	if (in->i_nlink)
+		return false;
+	if (tmpdskfs_stats_enabled)
+		gone++;
+	return skip_gone;
+}
+static int research_update_time(struct inode *in, enum fs_update_time type,
+				unsigned int flags)
+{
+	int dirty = inode_update_time(in, type, flags);
+	if (dirty <= 0)
+		return dirty;
+	if (tmpdskfs_stats_enabled)
+		time_dirty++;
+	if (!time_only || i_size_read(in) || type != FS_UPD_CMTIME)
+		__mark_inode_dirty(in, dirty);
+	return 0;
+}
 #define SLOTS 16384
 /* Dedicated private test mount. A pin protects each queued inode until
  * sync, including an unlinked inode. Overflow retains normal writeback. */

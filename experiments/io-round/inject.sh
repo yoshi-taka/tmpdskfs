@@ -10,6 +10,8 @@ if [[ $1 == tiny ]]; then
     /mutex_init(&m->direct_lock);/a\	spin_lock_init(\&m->pending_lock); mutex_init(\&m->drain_lock); if (indexed) m->pending = kvcalloc(SLOTS, sizeof(struct inode *), GFP_KERNEL_ACCOUNT);
     /kfree(m);/i\	kvfree(m->pending);
     /^static const struct super_operations tmpdskfs_super_operations = {/a\	.sync_fs = drain_sync,
+    /^static const struct inode_operations tmpdskfs_file_inode_operations = {/a\	.update_time = research_update_time,
+    /if (READ_ONCE(mapping->i_private_data)) {/a\		if (skip_pending_inode(inode)) return 0;
     /kill_anon_super(sb);/i\	if (sb->s_root \&\& m \&\& m->pending) drain_pending(sb);
     /mutex_init(&m->direct_lock);/a\	spin_lock_init(\&m->pool_lock);
     /kfree(m);/i\	if (m->pool) put_page(m->pool);

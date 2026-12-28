@@ -6,10 +6,10 @@ const tmp=process.argv[2],dir=fs.mkdtempSync(tmp+'/pairs-'),m=dir+'/m',img=dir+'
 fs.mkdirSync(m);
 const run=(cmd,...args)=>execFileSync(cmd,args,{encoding:'utf8',timeout:120000,maxBuffer:8e6}).trim();
 const param=k=>fs.readFileSync('/sys/module/tmpdskfs/parameters/'+k,'utf8').trim();
-const modes=['bundled','base','rc','ext4','tmpfs','shared','index','lean','quiet','fast','auto'];
+const modes=['bundled','base','rc','ext4','tmpfs','shared','index','lean','quiet','fast','auto','stamp','safe','locked'];
 const cases=['501','half','churn','tar','ci','edit','read','4096'];
 const shared=['tiny','many=1','arena=1'],index=[...shared,'indexed=1'],quiet=[...index,'quiet=1'],fast=[...quiet,'lean=1'];
-const parameters={shared,index,lean:[...index,'lean=1'],quiet,fast,auto:fast};
+const parameters={shared,index,lean:[...index,'lean=1'],quiet,fast,auto:[...fast,'skip_gone=1'],stamp:[...fast,'time_only=1'],safe:[...fast,'time_only=1','skip_gone=1'],locked:[...quiet,'time_only=1','skip_gone=1']};
 const blocks=()=>fs.statSync(img).blocks*512;
 const now=()=>performance.now();
 const env=['--offline','--cache',tmp+'/cache','--ignore-scripts','--no-audit','--no-fund'];
@@ -20,7 +20,7 @@ for(let rep=1;rep<=5;rep++){
   for(const {test,mode,trace=false} of order){
     const mod=!['ext4','tmpfs'].includes(mode),type=mode==='rc'?'rustfs':'tmpdskfs';
     const row={test,mode,rep,trace};
-    const pack=mode in parameters&&mode!=='auto';
+    const pack=mode in parameters&&!['auto','stamp','safe','locked'].includes(mode);
     const [ko,...args]=parameters[mode]??[mode];
     if(mod){
       run('truncate','-s','4G',img);
@@ -49,7 +49,7 @@ for(let rep=1;rep<=5;rep++){
     }
     if(mod)row.alloc=blocks();
     if(trace){
-      if(mode in parameters)for(const name of ['groups','members','submitted','scan_ns','collect_ns','put_ns','alloc_ns'])row[name]=+param(name);
+      if(mode in parameters)for(const name of ['groups','members','submitted','scan_ns','collect_ns','put_ns','alloc_ns','gone','early_calls','time_dirty'])row[name]=+param(name);
       row.stats=param('tmpdskfs_data_stats');
       row.folios=param('tmpdskfs_mmap_stats');
     }
@@ -60,6 +60,7 @@ for(let rep=1;rep<=5;rep++){
       run('rmmod',mode==='rc'?'rustfs_probe':'tmpdskfs');fs.unlinkSync(img);
     }
     fs.appendFileSync('measures/data.jsonl',JSON.stringify(row)+'\n');
+    if(['safe','locked','auto'].includes(mode)&&test==='churn')assert.equal(row.alloc,0);
   }
   console.log('completed',rep);
 }

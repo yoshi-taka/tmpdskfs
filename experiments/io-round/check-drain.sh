@@ -3,7 +3,7 @@ d=$(mktemp -d "$1/check.XXXXXX")
 mkdir "$d/m" "$d/host"
 mount -t tmpfs -o size=4M tmpfs "$d/host"
 for lean in 0 1; do
-  insmod ./tiny.ko many=1 arena=1 indexed=1 quiet=1 lean="$lean" tmpdskfs_stats_enable=1
+  insmod ./tiny.ko many=1 arena=1 indexed=1 quiet=1 lean="$lean" tmpdskfs_stats_enable=1 time_only=1 skip_gone=1
   img=$d/host/img
   truncate -s 8M "$img"
   dd if=/dev/zero of="$d/host/fill" bs=4096 count=1022 status=none
@@ -45,6 +45,8 @@ PY
   rm "$img"
   truncate -s 1G "$d/img"
   mount -t tmpdskfs "$d/img" "$d/m"
+  ./phases "$d/m" 10000 501 100 "$d/img" churn
+  test "$(stat -c %b "$d/img")" = 0
   ./phases "$d/m" 20000 501 0 "$d/img" 501
   umount "$d/m"
   rm "$d/img"
