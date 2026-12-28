@@ -1,0 +1,542 @@
+ubuntu-24.04
+git plain total=445.399 work=264.847 upper=32.766 lower=117.866 clear=19.957 alloc=33251328 calls=5868/5868/5868/5868
+delta git plain base -0.518 14 0.484/1.152/-2.093/-1.041 total=-2.327 work=0.082 upper=0.05 lower=-2.697 clear=-0.508 alloc=0
+delta git plain bundled 6.558 4 11.209/8.855/-0.024/6.276 total=21.328 work=-1.087 upper=30.768 lower=-10.964 clear=6.715 alloc=-3006464
+git bundled total=423.84 work=265.959 upper=2.257 lower=130.205 clear=12.999 alloc=36257792
+delta git bundled base -7.385 18 -8.961/-3.397/-1.939/-8.481 total=-22.658 work=2.011 upper=-30.719 lower=6.119 clear=-7.977 alloc=3006464
+git ext4 total=1295.51 work=319.667 upper=218.855 lower=0.001 clear=740.681
+delta git ext4 base 189.115 0 32.697/191.809/234.175/188.015 total=843.464 work=54.828 upper=181.363 lower=-118.335 clear=717.63
+delta git ext4 bundled 208.335 0 45.758/203.959/249.262/209.178 total=879.72 work=50.042 upper=216.574 lower=-130.204 clear=725.757
+git pipe total=419.561 work=264.107 upper=33.967 lower=85.452 clear=20.076 alloc=33251328 calls=5868/5868/5868/5868
+delta git pipe base -6.607 19 -2.266/-7.547/-6.088/-7.457 total=-30.014 work=-0.228 upper=0.993 lower=-32.241 clear=-0.995 alloc=0
+delta git pipe bundled -0.207 10 7.815/-0.564/-4.231/-0.487 total=-0.892 work=-1.671 upper=31.751 lower=-41.399 clear=6.701 alloc=-3006464
+delta git pipe plain -6.01 18 -3.053/-9.546/-5.111/-6.859 total=-24.2 work=0.034 upper=1 lower=-25.66 clear=-0.448 alloc=0
+git tmpfs total=294.489 work=266.51 upper=2.314 lower=0.001 clear=21.447
+delta git tmpfs base -33.756 20 -13.141/-32.367/-35.851/-34.067 total=-152.298 work=1.378 upper=-30.599 lower=-118.335 clear=-0.119
+delta git tmpfs bundled -29.058 20 -3.802/-29.6/-34.583/-29.141 total=-123.46 work=-0.722 upper=0.053 lower=-130.204 clear=8.176
+git combo total=410.9 work=260.745 upper=30.222 lower=87.55 clear=19.185 alloc=33124352 calls=5738/5738/5738/5738
+delta git combo base -8.05 20 -4.838/-9.062/-5.77/-9.343 total=-35.853 work=-3.062 upper=-2.189 lower=-28.218 clear=-1.907 alloc=-126976
+delta git combo bundled -1.068 11 5.689/-6.068/-4.167/-2.851 total=-4.482 work=-2.506 upper=27.98 lower=-39.021 clear=5.517 alloc=-3133440
+delta git combo plain -5.905 18 -5.097/-11.021/-4.144/-8.359 total=-22.986 work=-2.336 upper=-2.294 lower=-19.458 clear=-0.894 alloc=-126976
+git drop total=446.73 work=265.613 upper=34.602 lower=118.837 clear=20.258 alloc=33251328 calls=5868/5868/5868/5868
+delta git drop base -0.049 10 -0.773/0.291/-0.484/0.126 total=-0.205 work=0.137 upper=0.088 lower=-0.305 clear=-0.328 alloc=0
+delta git drop bundled 7.167 3 9.222/5.551/3.606/6.896 total=19.631 work=-2.261 upper=32.366 lower=-10.397 clear=7.18 alloc=-3006464
+git base total=445.958 work=264.7 upper=32.996 lower=118.336 clear=21.349 alloc=33251328 calls=5868/5868/5868/5868
+delta git base bundled 7.974 2 9.843/3.517/1.977/9.267 total=22.658 work=-2.011 upper=30.719 lower=-6.119 clear=7.977 alloc=-3006464
+git rc total=422.799 work=266.477 upper=2.228 lower=130.235 clear=12.856 alloc=36257792
+delta git rc base -6.192 18 -9.131/-6.238/-4.884/-4.49 total=-22.309 work=1.697 upper=-30.758 lower=10.945 clear=-7.962 alloc=3006464
+delta git rc bundled 1.004 9 0.969/-2.695/-0.342/1.969 total=2.691 work=-0.343 upper=-0.009 lower=1.543 clear=0.15 alloc=0
+tar plain total=270.847 work=79.514 upper=32.929 lower=115.154 clear=20.598 alloc=33251328 calls=5868/5868/5868/5868
+delta tar plain base -0.695 13 -0.91/0.605/-0.479/-1.653 total=-1.148 work=0.124 upper=-0.04 lower=0.23 clear=-0.945 alloc=0
+delta tar plain bundled 2.519 9 23.942/4.782/-15.597/-0.378 total=6.628 work=-4.481 upper=28.086 lower=-24.02 clear=6.699 alloc=-5107712
+tar bundled total=268.293 work=87.875 upper=4.69 lower=148.953 clear=12.65 alloc=38359040
+delta tar bundled base -4.206 13 -18.922/-4.935/14.03/-1.619 total=-11.301 work=4.779 upper=-28.211 lower=24.416 clear=-7.395 alloc=5107712
+tar ext4 total=1149.439 work=151.279 upper=222.442 lower=0.001 clear=729.187
+delta tar ext4 base 307.375 0 90.231/308.927/404.526/300.953 total=866.939 work=68.016 upper=184.592 lower=-116.243 clear=704.277
+delta tar ext4 bundled 313.848 0 132.516/328.287/335.126/325.049 total=874.971 work=63.275 upper=217.396 lower=-148.952 clear=715.442
+tar pipe total=242.346 work=82.953 upper=33.669 lower=83.643 clear=19.377 alloc=33251328 calls=5868/5868/5868/5868
+delta tar pipe base -10.929 17 -4.299/-10.988/-13.316/-12.977 total=-25.21 work=-0.161 upper=1.028 lower=-23.035 clear=-1.036 alloc=0
+delta tar pipe bundled -6.699 14 20.057/-6.407/-12.866/-7.827 total=-17.884 work=-4.855 upper=29.101 lower=-53.77 clear=6.497 alloc=-5107712
+delta tar pipe plain -10.5 17 -3.006/-11.992/-9.304/-12.177 total=-21.095 work=-0.219 upper=0.73 lower=-23.129 clear=-0.395 alloc=0
+tar tmpfs total=107.325 work=81.2 upper=2.175 lower=0.001 clear=20.675
+delta tar tmpfs base -53.821 20 -34.705/-52.889/-67.09/-53.97 total=-150.748 work=-1.972 upper=-30.693 lower=-116.244 clear=-0.235
+delta tar tmpfs bundled -52.688 20 -17.312/-51.112/-72.441/-54.263 total=-148.156 work=-6.776 upper=-2.505 lower=-148.952 clear=7.36
+tar combo total=237.998 work=83.479 upper=33.609 lower=80.114 clear=19.689 alloc=33243136 calls=5864/5863/5863/5863
+delta tar combo base -11.597 19 -4.187/-12.758/-12.89/-11.817 total=-31.828 work=0.017 upper=0.829 lower=-29.92 clear=-0.455 alloc=-8192
+delta tar combo bundled -7.301 14 19.822/-8.947/-27.532/-9.232 total=-18.613 work=-4.561 upper=28.784 lower=-53.184 clear=6.461 alloc=-5115904
+delta tar combo plain -10.938 18 -3.325/-13.103/-8.793/-10.519 total=-25.963 work=-0.256 upper=0.804 lower=-27.329 clear=0.205 alloc=-8192
+tar drop total=267.033 work=82.939 upper=32.965 lower=114.573 clear=19.395 alloc=33251328 calls=5868/5868/5868/5868
+delta tar drop base -0.028 11 2.188/-0.045/-3.826/4.854 total=-0.054 work=0.139 upper=0.015 lower=1.37 clear=-0.859 alloc=0
+delta tar drop bundled 5.55 6 30.063/4.223/-16.659/8.632 total=14.306 work=-4.794 upper=28.103 lower=-19.761 clear=6.641 alloc=-5107712
+tar base total=275.341 work=83.067 upper=32.989 lower=116.245 clear=21.422 alloc=33251328 calls=5868/5868/5868/5868
+delta tar base bundled 4.397 7 23.338/5.192/-12.304/1.646 total=11.301 work=-4.779 upper=28.211 lower=-24.416 clear=7.395 alloc=-5107712
+tar rc total=265.54 work=87.35 upper=4.5 lower=137.169 clear=12.64 alloc=38356992
+delta tar rc base -6.281 14 -19.085/-6.538/20.507/-3.354 total=-15.651 work=4.193 upper=-28.244 lower=18.706 clear=-7.96 alloc=5105664
+delta tar rc bundled -1.063 11 -3.099/-2.732/14.447/0.129 total=-1.988 work=-0.525 upper=-0.124 lower=-0.028 clear=-0.547 alloc=0
+discard plain total=106.856 work=83.174 upper=0 lower=0.002 clear=20.387 alloc=4096 calls=11/11/11/11
+delta discard plain base -3.494 20 -4.648/-3.61/-3.378/-2.567 total=-3.269 work=-0.061 upper=0 lower=0 clear=-3.414 alloc=0
+delta discard plain bundled 0.684 7 0.638/-0.441/0.076/2.418 total=0.882 work=-4.968 upper=0 lower=0 clear=5.646 alloc=-38342656
+discard bundled total=107.559 work=88.458 upper=0 lower=0.002 clear=15.06 alloc=38346752
+delta discard bundled base -4.178 19 -6.945/-3.453/-3.618/-4.867 total=-4.486 work=4.883 upper=0 lower=0 clear=-8.909 alloc=38342656
+discard ext4 total=239.681 work=156.624 upper=0 lower=0.002 clear=82.364
+delta discard ext4 base 113.19 0 96.11/119.639/100.794/115.722 total=127.809 work=72.04 upper=0 lower=0 clear=58.83
+delta discard ext4 bundled 123.05 0 105.597/128.764/108.332/127.965 total=130.756 work=67.115 upper=0 lower=0 clear=66.846
+discard pipe total=104.603 work=80.105 upper=0 lower=0.002 clear=20.513 alloc=4096 calls=11/11/11/11
+delta discard pipe base -3.246 18 -2.929/-3.352/-3.139/-3.863 total=-2.815 work=-0.135 upper=0 lower=0 clear=-3.379 alloc=0
+delta discard pipe bundled 0.687 8 2.485/0.962/-0.858/3.076 total=0.882 work=-4.612 upper=0 lower=0 clear=5.935 alloc=-38342656
+delta discard pipe plain 0.12 10 -0.48/0.477/0.248/-0.239 total=0.098 work=-0.006 upper=0 lower=0 clear=0.324 alloc=0
+discard tmpfs total=105.408 work=81.683 upper=0 lower=0.002 clear=20.72
+delta discard tmpfs base -4.455 18 -8.357/-3.55/-5.337/-4.518 total=-4.911 work=-1.77 upper=0 lower=0 clear=-2.906
+delta discard tmpfs bundled -0.767 11 -3.636/0.294/-3.108/1.955 total=-0.724 work=-5.723 upper=0 lower=0 clear=6.248
+discard combo total=105.824 work=83.129 upper=0 lower=0.002 clear=19.999 alloc=4096 calls=11/11/11/11
+delta discard combo base -4.019 19 -5.342/-3.69/-3.983/-4.056 total=-4.708 work=-0.367 upper=0 lower=0 clear=-4.271 alloc=0
+delta discard combo bundled 0.916 6 1.634/-0.68/0.874/0.834 total=0.833 work=-4.924 upper=0 lower=0 clear=5.18 alloc=-38342656
+delta discard combo plain -0.979 12 0.776/-0.989/-0.625/-1.741 total=-1.175 work=-0.144 upper=0 lower=0 clear=-0.293 alloc=0
+discard drop total=107.31 work=83.063 upper=0 lower=0.002 clear=20.163 alloc=4096 calls=11/11/11/11
+delta discard drop base -2.85 18 -0.566/-2.346/-3.047/-3.681 total=-2.916 work=0.098 upper=0 lower=0 clear=-3.454 alloc=0
+delta discard drop bundled 1.496 5 3.704/1.712/0.898/1.246 total=1.631 work=-4.336 upper=0 lower=0 clear=5.461 alloc=-38342656
+discard base total=110.705 work=83.316 upper=0 lower=0.002 clear=23.651 alloc=4096 calls=11/11/11/11
+delta discard base bundled 4.361 1 7.463/3.576/3.754/5.116 total=4.486 work=-4.883 upper=0 lower=0 clear=8.909 alloc=-38342656
+discard rc total=106.067 work=87.717 upper=0 lower=0.002 clear=14.572 alloc=38346752
+delta discard rc base -4.365 16 -1.13/-4.423/-0.692/-4.473 total=-5.579 work=4.737 upper=0 lower=0 clear=-9.041 alloc=38342656
+delta discard rc bundled 0.421 7 2.928/-1.281/1.202/0.413 total=0.403 work=-0.133 upper=0 lower=0 clear=0.47 alloc=0
+npm plain total=1389.03 work=1201.922 upper=34.497 lower=119.995 clear=21.896 alloc=33396736 calls=5871/5871/5871/5871
+delta npm plain base 0.085 10 1.033/-0.07/-2.334/0.648 total=0.606 work=-1.488 upper=0.237 lower=0.536 clear=-0.581 alloc=0
+delta npm plain bundled 1.465 4 2.974/1.475/-0.058/1.128 total=20.204 work=-2.956 upper=32.308 lower=-16.662 clear=7.957 alloc=-5056512
+npm bundled total=1366.729 work=1215.861 upper=2.209 lower=137.547 clear=13.769 alloc=38449152
+delta npm bundled base -1.22 16 -1.814/-1.186/-1.254/-1.169 total=-16.38 work=2.545 upper=-30.446 lower=17.18 clear=-7.371 alloc=5066752
+npm ext4 total=2257.235 work=1246.172 upper=237.594 lower=0.001 clear=748.69
+delta npm ext4 base 58.971 0 9.317/58.003/67.283/61.393 total=837.322 work=23.002 upper=202.823 lower=-120.119 clear=724.371
+delta npm ext4 bundled 60.667 0 10.513/60.828/69.407/62.163 total=834.604 work=19.637 upper=235.207 lower=-137.546 clear=734.6
+npm pipe total=1359.085 work=1208.456 upper=33.65 lower=85.009 clear=21.068 alloc=33398784 calls=5871/5871/5871/5871
+delta npm pipe base -2.112 15 -0.32/-2.797/-2.663/-2.137 total=-29.525 work=-0.666 upper=0.711 lower=-24.939 clear=-0.784 alloc=-2048
+delta npm pipe bundled -0.186 10 1.842/-0.964/-1.362/-1.669 total=-2.486 work=-3.159 upper=31.288 lower=-49.919 clear=7.503 alloc=-5056512
+delta npm pipe plain -1.195 16 -0.559/-2.729/-0.14/-2.156 total=-14.641 work=2.348 upper=0.491 lower=-24.908 clear=-0.416 alloc=8192
+npm tmpfs total=1237.067 work=1206.092 upper=2.217 lower=0.001 clear=22.915
+delta npm tmpfs base -10.576 20 -2.273/-10.898/-9.856/-11.185 total=-147.881 work=0.08 upper=-30.585 lower=-120.119 clear=0.485
+delta npm tmpfs bundled -9.413 19 -0.903/-9.385/-9.554/-10.074 total=-130.119 work=-2.082 upper=-0.032 lower=-137.546 clear=9.183
+npm combo total=1361.579 work=1210.513 upper=32.484 lower=87.034 clear=21.124 alloc=33353728 calls=5833/5833/5833/5833
+delta npm combo base -1.482 13 0.354/-1.96/-2.662/-2.648 total=-21.422 work=3.889 upper=0.079 lower=-26.608 clear=-0.394 alloc=-45056
+delta npm combo bundled 0.048 10 2.515/-0.008/-0.69/-1.497 total=0.664 work=6.336 upper=30.289 lower=-48.395 clear=6.673 alloc=-5099520
+delta npm combo plain -0.745 14 0.113/-1.886/-0.335/-2.412 total=-10.19 work=11.889 upper=-0.271 lower=-25.433 clear=-0.12 alloc=-40960
+npm drop total=1395.142 work=1207.186 upper=32.925 lower=119.64 clear=21.966 alloc=33398784 calls=5871/5871/5871/5871
+delta npm drop base 0.041 10 1.284/0.231/-0.234/0.565 total=0.748 work=1.471 upper=0.019 lower=0.327 clear=-0.278 alloc=4096
+delta npm drop bundled 1.953 3 2.723/1.434/1.033/1.565 total=22.019 work=0.022 upper=30.795 lower=-14.961 clear=7.72 alloc=-5060608
+npm base total=1400.909 work=1213.195 upper=32.575 lower=120.119 clear=22.145 alloc=33398784 calls=5871/5871/5871/5871
+delta npm base bundled 1.235 4 1.848/1.2/1.27/1.183 total=16.38 work=-2.545 upper=30.446 lower=-17.18 clear=7.371 alloc=-5066752
+npm rc total=1383.831 work=1206.181 upper=2.255 lower=139.425 clear=14.156 alloc=38477824
+delta npm rc base -0.865 14 -0.919/-0.812/-0.648/-2.004 total=-10.592 work=2.814 upper=-30.451 lower=19.674 clear=-7.769 alloc=5072896
+delta npm rc bundled 0.136 10 -0.611/0.38/-1.111/-0.262 total=1.821 work=-2.665 upper=0.007 lower=0.984 clear=0.215 alloc=14336
+pnpm plain total=827.571 work=577.121 upper=37.967 lower=165.023 clear=22.849 alloc=46972928 calls=6291/6291/6291/6291
+delta pnpm plain base -0.214 11 -0.379/-0.374/0.26/-0.055 total=-1.27 work=0.098 upper=-0.193 lower=0.108 clear=-2.156 alloc=-2048
+delta pnpm plain bundled 3.366 2 4.539/3.192/1.47/4.188 total=23.882 work=-6.878 upper=33.318 lower=-10.481 clear=7.697 alloc=-2959360
+pnpm bundled total=800.215 work=582.999 upper=4.685 lower=185.948 clear=14.846 alloc=49928192
+delta pnpm bundled base -2.984 18 -5.981/-4.55/-1.114/-2.96 total=-24.589 work=2.142 upper=-34.072 lower=9.271 clear=-8.812 alloc=2961408
+pnpm ext4 total=1573.955 work=775.268 upper=39.545 lower=0.001 clear=735.528
+delta pnpm ext4 base 89.079 0 13.701/86.689/111.627/91.62 total=733.671 work=191.444 upper=-2.903 lower=-169.908 clear=708.372
+delta pnpm ext4 bundled 95.073 0 18.64/93.325/116.535/97.465 total=755.937 work=187.328 upper=34.667 lower=-185.946 clear=719.164
+pnpm pipe total=789.802 work=582.475 upper=38.479 lower=125.114 clear=22.436 alloc=46968832 calls=6291/6291/6291/6291
+delta pnpm pipe base -2.907 16 -1.975/-4.202/-2.303/-6.016 total=-23.781 work=2.289 upper=1.021 lower=-32.158 clear=-2.345 alloc=-4096
+delta pnpm pipe bundled -0.431 11 3.247/-1.05/-1.826/-1.911 total=-3.466 work=-0.334 upper=33.87 lower=-43.421 clear=6.587 alloc=-2957312
+delta pnpm pipe plain -3.474 16 -1.351/-4.105/-0.61/-4.545 total=-29.673 work=4.196 upper=1.293 lower=-27.393 clear=-0.055 alloc=2048
+pnpm tmpfs total=616.552 work=582.57 upper=2.153 lower=0.001 clear=23.782
+delta pnpm tmpfs base -25.012 20 -7.781/-27.266/-25.966/-25.135 total=-212.874 work=-0.18 upper=-36.653 lower=-169.908 clear=-0.764
+delta pnpm tmpfs bundled -22.291 19 -3.292/-22.072/-24.33/-22.904 total=-183.18 work=-4.584 upper=-2.455 lower=-185.947 clear=8.701
+pnpm combo total=771.821 work=575.506 upper=33.717 lower=132.507 clear=21.12 alloc=46733312 calls=5990/5990/5990/5990
+delta pnpm combo base -4.802 20 -2.895/-6.569/-3.525/-6.064 total=-38.132 work=-1.386 upper=-4.84 lower=-27.651 clear=-3.077 alloc=-241664
+delta pnpm combo bundled -1.494 16 1.238/-1.46/-2.096/-4.147 total=-13.166 work=-4.559 upper=29.038 lower=-41.873 clear=5.532 alloc=-3196928
+delta pnpm combo plain -4.445 19 -3.271/-4.43/-4.46/-6.344 total=-36.193 work=-1.469 upper=-4.331 lower=-26.127 clear=-1.758 alloc=-237568
+pnpm drop total=826.839 work=580.51 upper=38.571 lower=166.602 clear=22.009 alloc=46974976 calls=6291/6291/6291/6291
+delta pnpm drop base -0.046 10 -1.56/-0.756/4.014/-0.995 total=-0.509 work=-1.608 upper=0.182 lower=-1.293 clear=-2.3 alloc=-6144
+delta pnpm drop bundled 4.165 2 2.562/4.109/6.137/4.221 total=29.514 work=-3.929 upper=33.886 lower=-6.989 clear=7.24 alloc=-2965504
+pnpm base total=829.984 work=580.108 upper=38.768 lower=169.909 clear=24.358 alloc=46977024 calls=6291/6291/6291/6291
+delta pnpm base bundled 3.076 2 6.361/4.767/1.126/3.05 total=24.589 work=-2.142 upper=34.072 lower=-9.271 clear=8.812 alloc=-2961408
+pnpm rc total=801.572 work=587.542 upper=4.434 lower=196.8 clear=14.225 alloc=49971200
+delta pnpm rc base -3.145 17 -5.702/-3.729/-1.91/-1.941 total=-23.7 work=2.684 upper=-34.005 lower=13.008 clear=-10.52 alloc=2983936
+delta pnpm rc bundled 0.522 9 0.787/1.642/-1.298/1.413 total=3.209 work=-0.856 upper=-0.051 lower=2.84 clear=-0.482 alloc=-12288
+parallel plain total=1110.831 work=342.023 upper=124.253 lower=545.156 clear=75.622 alloc=133031936 calls=23472/23472/23472/23472
+delta parallel plain base -0.547 11 0.487/-2.267/0.575/-2.13 total=-5.033 work=0.411 upper=-0.303 lower=1.294 clear=-4.59 alloc=-18432
+delta parallel plain bundled -5.894 12 21.275/-7.764/-7.708/-7.633 total=-76.464 work=-9.466 upper=122.252 lower=-220.294 clear=22.194 alloc=-14520320
+parallel bundled total=1240.916 work=357.062 upper=2.217 lower=824.468 clear=49.077 alloc=147572736
+delta parallel bundled base 3.669 8 -17.346/6.716/13.777/2.513 total=43.645 work=9.732 upper=-121.773 lower=211.841 clear=-27.573 alloc=14489600
+parallel ext4 total=4457.712 work=430.958 upper=951.202 lower=0.001 clear=2970.488
+delta parallel ext4 base 275.881 0 55.201/262.653/341.154/299.854 total=3281.264 work=81.218 upper=818.469 lower=-592.197 clear=2876.434
+delta parallel ext4 bundled 251.142 0 87.96/239.832/287.738/298.688 total=3222.407 work=67.29 upper=948.912 lower=-824.465 clear=2918.546
+parallel pipe total=972.274 work=342.603 upper=125.425 lower=410.677 clear=75.775 alloc=133038080 calls=23472/23472/23472/23472
+delta parallel pipe base -9.566 19 -7.389/-13.094/-8.978/-14.456 total=-110.05 work=-0.097 upper=2.065 lower=-107.915 clear=-3.875 alloc=-8192
+delta parallel pipe bundled -17.908 14 12.002/-21.444/-19.968/-18.429 total=-233.02 work=-11.948 upper=123.438 lower=-360.188 clear=23.904 alloc=-14522368
+delta parallel pipe plain -9.721 20 -7.303/-14.831/-9.557/-11.687 total=-102.456 work=-0.851 upper=2.314 lower=-108.965 clear=0.305 alloc=32768
+parallel tmpfs total=437.619 work=339.961 upper=2.2 lower=0.001 clear=81.543
+delta parallel tmpfs base -62.345 20 -29.374/-63.36/-62.878/-62.28 total=-732.529 work=-4.19 upper=-121.672 lower=-592.199 clear=0.367
+delta parallel tmpfs bundled -64.78 20 -14.74/-65.075/-67.577/-63.63 total=-798.939 work=-15.1 upper=0.014 lower=-824.467 clear=32.377
+parallel combo total=1003.429 work=338.115 upper=113.632 lower=450.023 clear=71.704 alloc=132464640 calls=22952/22952/22952/22952
+delta parallel combo base -10.963 19 -8.875/-13.632/-10.839/-13.492 total=-125.062 work=-0.685 upper=-12.021 lower=-110.563 clear=-6.731 alloc=-573440
+delta parallel combo bundled -13.123 13 10.31/-23.891/-21.228/-4.478 total=-171.716 work=-13.024 upper=111.713 lower=-296.967 clear=21.88 alloc=-15124480
+delta parallel combo plain -8.995 19 -9.026/-17.485/-8.707/-6.689 total=-79.895 work=-1.166 upper=-11.424 lower=-66.844 clear=-3.272 alloc=-563200
+parallel drop total=1157.926 work=350.417 upper=123.974 lower=584.423 clear=75.717 alloc=133007360 calls=23472/23472/23472/23472
+delta parallel drop base -0.164 10 0.5/-2.351/-0.457/0.326 total=-0.854 work=0.435 upper=0.532 lower=-0.055 clear=-3.528 alloc=-34816
+delta parallel drop bundled -5.574 12 20.934/-9.73/-11.349/-3.155 total=-68.798 work=-8.625 upper=121.939 lower=-228.825 clear=26.522 alloc=-14565376
+parallel base total=1170.443 work=344.984 upper=123.712 lower=592.199 clear=79.76 alloc=133052416 calls=23472/23472/23472/23472
+delta parallel base bundled -3.538 12 20.987/-6.293/-12.108/-2.451 total=-43.645 work=-9.732 upper=121.773 lower=-211.841 clear=27.573 alloc=-14489600
+parallel rc total=1265.566 work=357.541 upper=2.218 lower=851.11 clear=49.065 alloc=147562496
+delta parallel rc base 6.042 7 -16.704/6.019/14.794/13.565 total=70.561 work=10.559 upper=-121.514 lower=223.514 clear=-30.46 alloc=14604288
+delta parallel rc bundled 1.062 7 0.567/-1.203/1.454/5.414 total=4.778 work=-0.172 upper=0.004 lower=4.31 clear=0.454 alloc=-137216
+edits plain total=77.424 work=40.086 upper=6.584 lower=10.065 clear=20.254 alloc=36294656 calls=7013/7013/7013/7013
+delta edits plain base 2.256 9 -1.084/3.649/-3.275/10.836 total=1.544 work=-0.122 upper=0.013 lower=0.378 clear=0.196 alloc=0
+delta edits plain bundled 23.703 0 16.966/26.857/12.525/35.402 total=13.557 work=3.488 upper=4.258 lower=-0.13 clear=7.213 alloc=-5382144
+edits bundled total=62.907 work=34.245 upper=2.229 lower=10.339 clear=13.485 alloc=41676800
+delta edits bundled base -17.996 20 -17.256/-17.169/-16.267/-20.859 total=-12.203 work=-3.872 upper=-3.978 lower=0.839 clear=-7.602 alloc=5382144
+edits ext4 total=973.144 work=236.756 upper=7.254 lower=0.002 clear=729.324
+delta edits ext4 base 1038.881 0 170.25/1046.666/1828.088/1011.748 total=885.148 work=189.683 upper=1.538 lower=-7.687 clear=706.593
+delta edits ext4 bundled 1301.458 0 228.105/1265.551/2181.571/1304.773 total=903.157 work=194.604 upper=5.015 lower=-10.338 clear=715.521
+edits pipe total=79.325 work=40.316 upper=6.334 lower=7.059 clear=20.318 alloc=36294656 calls=7013/7013/7013/7013
+delta edits pipe base -0.253 11 1.304/2.267/-3.805/-1.185 total=-0.191 work=0.009 upper=0.025 lower=-0.955 clear=-0.046 alloc=0
+delta edits pipe bundled 22.529 0 22.952/26.498/10.695/22.624 total=13.823 work=4.526 upper=4.083 lower=-2.212 clear=7.443 alloc=-5382144
+delta edits pipe plain -0.957 14 -1.113/-0.664/-0.548/-9.577 total=-0.538 work=0.094 upper=0.002 lower=-1.949 clear=-0.195 alloc=0
+edits tmpfs total=67.257 work=39.288 upper=2.097 lower=0.001 clear=21.612
+delta edits tmpfs base -13.526 20 -11.923/-11.329/-25.719/-16.273 total=-11.588 work=-0.676 upper=-4.077 lower=-7.687 clear=0.737
+delta edits tmpfs bundled 4.983 5 7.831/4.448/-15.074/5.517 total=2.793 work=3.362 upper=-0.078 lower=-10.339 clear=8.012
+edits combo total=73.111 work=37.86 upper=5.695 lower=6.479 clear=20.192 alloc=36282368 calls=6998/6997/6997/6997
+delta edits combo base -3.559 13 -1.924/2.21/-6.452/-7.04 total=-1.688 work=-0.543 upper=-0.322 lower=-1.721 clear=0.116 alloc=-12288
+delta edits combo bundled 16.532 0 17.63/20.559/8.347/18.463 total=8.97 work=3.385 upper=3.722 lower=-4.09 clear=6.486 alloc=-5394432
+delta edits combo plain -4.087 17 0.568/-1.644/-3.713/-6.069 total=-3.25 work=-0.335 upper=-0.369 lower=-1.649 clear=-0.167 alloc=-12288
+edits drop total=78.016 work=39.309 upper=6.136 lower=9.374 clear=19.305 alloc=36294656 calls=7013/7013/7013/7013
+delta edits drop base 0.725 10 -2.275/6.38/-0.125/1.575 total=0.684 work=-0.155 upper=0.007 lower=0.62 clear=0.157 alloc=0
+delta edits drop bundled 22.479 0 20.657/26.73/17.081/26.046 total=14.261 work=4.202 upper=4.139 lower=-0.457 clear=6.352 alloc=-5382144
+edits base total=78.781 work=37.941 upper=6.18 lower=7.689 clear=20.46 alloc=36294656 calls=7013/7013/7013/7013
+delta edits base bundled 21.945 0 20.855/20.728/19.428/26.357 total=12.203 work=3.872 upper=3.978 lower=-0.839 clear=7.602 alloc=-5382144
+edits rc total=64.558 work=34.648 upper=2.237 lower=9.906 clear=12.785 alloc=41672704
+delta edits rc base -19.012 19 -19.065/-21.805/-11.705/-18.96 total=-12.86 work=-3.43 upper=-3.974 lower=0.639 clear=-7.446 alloc=5378048
+delta edits rc bundled -0.851 11 -1.704/-3.278/7.477/0.566 total=-0.569 work=0.001 upper=0.015 lower=0.128 clear=-0.631 alloc=0
+cargo plain total=399.685 work=374.895 upper=4.152 lower=10.441 clear=4.376 alloc=3223552 calls=117/117/117/117
+delta cargo plain base 1.124 5 2.186/0.076/-0.355/1.767 total=4.43 work=2.226 upper=0.14 lower=0.248 clear=0.443 alloc=0
+delta cargo plain bundled -0.89 12 0.248/-1.703/0.213/-6.794 total=-3.574 work=-2.014 upper=1.79 lower=-1.858 clear=0.328 alloc=-1957888
+cargo bundled total=411.309 work=378.664 upper=2.367 lower=15.252 clear=3.875 alloc=5181440
+delta cargo bundled base 2.407 6 1.81/2.124/-0.082/7.291 total=8.697 work=4.351 upper=-1.751 lower=4.753 clear=0.142 alloc=1957888
+cargo ext4 total=420.845 work=374.597 upper=30.579 lower=0.001 clear=10.854
+delta cargo ext4 base 4.987 1 1.707/6.148/3.348/5.735 total=19.689 work=3.453 upper=26.28 lower=-9.784 clear=6.838
+delta cargo ext4 bundled 0.979 7 -0.884/5.987/4.92/-1.451 total=4.321 work=-3.298 upper=28.372 lower=-15.251 clear=6.842
+cargo pipe total=400.9 work=384.483 upper=4.088 lower=10.111 clear=4.268 alloc=3223552 calls=117/117/117/117
+delta cargo pipe base 0.645 7 0.188/0.935/-1.281/2.776 total=2.493 work=2.962 upper=0.021 lower=0.279 clear=0.075 alloc=0
+delta cargo pipe bundled -1.393 14 -1.558/-1.164/-1.096/-8.313 total=-5.745 work=-2.096 upper=1.758 lower=-2.124 clear=0.362 alloc=-1957888
+delta cargo pipe plain -0.838 12 -2.483/0.548/-0.929/-0.183 total=-4.136 work=-1.39 upper=-0.087 lower=-0.336 clear=-0.165 alloc=0
+cargo tmpfs total=383.354 work=373.962 upper=2.319 lower=0.001 clear=3.857
+delta cargo tmpfs base -2.886 13 0.86/-3.962/-3.804/-3.451 total=-11.513 work=-0.812 upper=-1.676 lower=-9.784 clear=-0.149
+delta cargo tmpfs bundled -3.889 16 0.085/-3.968/-4.736/-10.012 total=-16.116 work=-3.957 upper=-0.029 lower=-15.251 clear=-0.369
+cargo combo total=398.334 work=376.796 upper=3.865 lower=9.855 clear=4.534 alloc=3223552 calls=102/102/102/102
+delta cargo combo base 0.077 10 -0.802/-0.744/0.683/4.229 total=0.342 work=-3.165 upper=-0.219 lower=0.389 clear=0.285 alloc=0
+delta cargo combo bundled -1.234 12 -2.394/-1.234/0.162/0.257 total=-4.591 work=-7.492 upper=1.492 lower=-0.618 clear=0.397 alloc=-1957888
+delta cargo combo plain -0.601 12 -2.635/-0.382/-0.051/3.243 total=-2.313 work=-4.586 upper=-0.306 lower=0.804 clear=-0.139 alloc=0
+cargo drop total=403.645 work=380.371 upper=4.033 lower=9.924 clear=4.49 alloc=3223552 calls=117/117/117/117
+delta cargo drop base 0.687 7 0.277/1.727/0.631/0.743 total=3.132 work=-0.077 upper=0.076 lower=0.104 clear=0.395 alloc=0
+delta cargo drop bundled -0.756 12 -0.528/-1.605/0.538/-6 total=-3.382 work=0.41 upper=1.673 lower=-2.186 clear=0.162 alloc=-1957888
+cargo base total=395.37 work=374.567 upper=4.143 lower=9.785 clear=4.072 alloc=3223552 calls=117/117/117/117
+delta cargo base bundled -2.35 14 -1.777/-2.08/0.083/-6.796 total=-8.697 work=-4.351 upper=1.751 lower=-4.753 clear=-0.142 alloc=-1957888
+cargo rc total=399.528 work=377.201 upper=2.394 lower=12.682 clear=3.979 alloc=5181440
+delta cargo rc base 0.132 9 0.13/-1.718/-1.367/1.801 total=0.511 work=-3.141 upper=-1.67 lower=4.481 clear=-0.019 alloc=1957888
+delta cargo rc bundled -2.315 13 -2.373/-2.764/-0.927/-5.949 total=-8.963 work=-6.225 upper=-0.011 lower=-0.099 clear=0.03 alloc=0
+scratch plain total=93.938 work=64.892 upper=0 lower=0.002 clear=25.905 alloc=0 calls=0/0/0/0
+delta scratch plain base -4.408 20 -8.768/-3.111/-2.379/-5.822 total=-4.586 work=-0.094 upper=0 lower=0 clear=-4.827 alloc=0
+delta scratch plain bundled 24.207 0 25.942/24.829/31.657/19.354 total=17.999 work=9.648 upper=0 lower=0 clear=7.851 alloc=-5042176
+scratch bundled total=74.153 work=54.084 upper=0 lower=0.002 clear=16.59 alloc=5042176
+delta scratch bundled base -24.189 20 -25.519/-23.035/-24.746/-19.834 total=-20.621 work=-9.143 upper=0 lower=0 clear=-12.292 alloc=5042176
+scratch ext4 total=345.046 work=199.751 upper=0 lower=0.002 clear=144.401
+delta scratch ext4 base 215.623 0 202.746/221.74/195.756/220.698 total=246.269 work=117.721 upper=0 lower=0 clear=113.786
+delta scratch ext4 bundled 307.189 0 307.142/314.082/291.759/302.559 total=268.52 work=128.382 upper=0 lower=0 clear=125.626
+scratch pipe total=92.677 work=64.438 upper=0 lower=0.002 clear=25.538 alloc=0 calls=0/0/0/0
+delta scratch pipe base -5.119 20 -7.168/-3.732/-5.209/-4.389 total=-3.994 work=0.115 upper=0 lower=0 clear=-4.518 alloc=0
+delta scratch pipe bundled 24.231 0 24.369/26.457/25.962/20.29 total=15.306 work=9.359 upper=0 lower=0 clear=7.259 alloc=-5042176
+delta scratch pipe plain 0.65 9 2.587/0.559/-3.238/0.783 total=0.741 work=0.281 upper=0 lower=0 clear=-0.081 alloc=0
+scratch tmpfs total=91.311 work=63.218 upper=0 lower=0.002 clear=25.152
+delta scratch tmpfs base -6.419 20 -9.47/-6.954/-6.326/-4.676 total=-4.974 work=-0.851 upper=0 lower=0 clear=-4.739
+delta scratch tmpfs bundled 22.665 0 24.378/21.923/24.406/18.908 total=16.474 work=8.458 upper=0 lower=0 clear=7.408
+scratch combo total=93.077 work=63.972 upper=0 lower=0.002 clear=25.533 alloc=0 calls=0/0/0/0
+delta scratch combo base -4.926 20 -5.874/-5.51/-2.854/-2.129 total=-3.343 work=0.172 upper=0 lower=0 clear=-4.123 alloc=0
+delta scratch combo bundled 23.41 0 26.349/21.888/30.078/20.955 total=17.729 work=9.096 upper=0 lower=0 clear=8.68 alloc=-5042176
+delta scratch combo plain -1.112 11 3.172/-2.5/-1.2/2.316 total=-1.036 work=0.187 upper=0 lower=0 clear=0.367 alloc=0
+scratch drop total=93.145 work=64.651 upper=0 lower=0.002 clear=25.743 alloc=0 calls=0/0/0/0
+delta scratch drop base -5.243 19 -7.628/-5.532/-3.576/-2.979 total=-4.252 work=0.24 upper=0 lower=0 clear=-4.587 alloc=0
+delta scratch drop bundled 23.949 0 22.979/22.878/26/23.947 total=16.502 work=9.567 upper=0 lower=0 clear=7.012 alloc=-5042176
+scratch base total=97.793 work=64.386 upper=0 lower=0.002 clear=30.093 alloc=0 calls=0/0/0/0
+delta scratch base bundled 31.91 0 34.262/29.929/32.884/24.741 total=20.621 work=9.143 upper=0 lower=0 clear=12.292 alloc=-5042176
+scratch rc total=74.588 work=54.713 upper=0 lower=0.002 clear=16.696 alloc=5042176
+delta scratch rc base -23.733 20 -26.559/-23.39/-25.283/-20.955 total=-20.183 work=-9.676 upper=0 lower=0 clear=-11.388 alloc=5042176
+delta scratch rc bundled -0.055 10 1.515/-0.462/0.121/0.984 total=-0.073 work=0.02 upper=0 lower=0 clear=0.012 alloc=0
+remove plain total=119.591 work=106.677 upper=2.104 lower=0.282 clear=6.997 alloc=0 calls=0/0/0/0
+delta remove plain base 0.671 9 -1.561/-0.277/1.687/1.035 total=0.763 work=0.896 upper=0.052 lower=-0.007 clear=-0.219 alloc=0
+delta remove plain bundled 7.886 3 18.712/12.042/0.912/5.977 total=9.104 work=20.51 upper=-0.039 lower=-13.582 clear=-0.285 alloc=-5042176
+remove bundled total=117.686 work=83.04 upper=2.062 lower=15.769 clear=7.303 alloc=5042176
+delta remove bundled base -7.411 15 -14.962/-11.332/2.345/-5.283 total=-8.284 work=-20.74 upper=0.114 lower=11.208 clear=0.057 alloc=5042176
+remove ext4 total=289.62 work=259.465 upper=31.955 lower=0.001 clear=0.081
+delta remove ext4 base 142.487 0 113.121/147.21/129.954/143.594 total=173.682 work=167.171 upper=29.92 lower=-0.326 clear=-7.122
+delta remove ext4 bundled 151.402 0 144.448/184.54/134.215/159.967 total=185.399 work=185.593 upper=29.93 lower=-15.768 clear=-7.161
+remove pipe total=124.312 work=107.122 upper=2.105 lower=0.323 clear=7.437 alloc=0 calls=0/0/0/0
+delta remove pipe base 0.734 5 1.62/0.195/6.742/0.192 total=1.036 work=0.868 upper=0.083 lower=-0.016 clear=0.087 alloc=0
+delta remove pipe bundled 8.873 2 22.836/12.946/4.296/5.745 total=8.893 work=23.085 upper=-0.036 lower=-11.23 clear=0.037 alloc=-5042176
+delta remove pipe plain 0.51 9 2.165/-0.882/4.009/-0.114 total=0.536 work=-0.021 upper=0.024 lower=0.014 clear=0.177 alloc=0
+remove tmpfs total=113.336 work=104.581 upper=2.062 lower=0.001 clear=2.829
+delta remove tmpfs base -3.164 14 -9.081/0.197/-4.496/-1.178 total=-2.788 work=1.844 upper=0.011 lower=-0.328 clear=-4.005
+delta remove tmpfs bundled 4.082 7 7.358/12.342/-8.261/3.464 total=4.815 work=21.654 upper=-0.057 lower=-15.769 clear=-3.921
+remove combo total=124.391 work=106.546 upper=2.068 lower=0.405 clear=7.268 alloc=0 calls=0/0/0/0
+delta remove combo base 1.411 6 0.539/1.422/1.783/1.399 total=1.661 work=0.609 upper=0.043 lower=0.018 clear=0.272 alloc=0
+delta remove combo bundled 11.252 4 18.229/15.324/2.446/6.967 total=9.901 work=21.803 upper=-0.123 lower=-10.291 clear=-0.05 alloc=-5042176
+delta remove combo plain 0.856 8 3.108/-0.014/0.635/0.934 total=1.269 work=0.105 upper=0.016 lower=0.035 clear=0.004 alloc=0
+remove drop total=133.594 work=105.295 upper=2.027 lower=0.305 clear=7.409 alloc=0 calls=0/0/0/0
+delta remove drop base 0.843 7 0.378/-0.205/3.581/0.944 total=0.914 work=0.668 upper=0.007 lower=-0.008 clear=0.092 alloc=0
+delta remove drop bundled 10.202 2 16.99/12.954/1.895/5.606 total=9.983 work=21.843 upper=-0.098 lower=-11.255 clear=-0.194 alloc=-5042176
+remove base total=121.152 work=105.073 upper=1.98 lower=0.329 clear=7.211 alloc=0 calls=0/0/0/0
+delta remove base bundled 8.017 5 17.595/12.78/-2.291/5.578 total=8.284 work=20.74 upper=-0.114 lower=-11.208 clear=-0.057 alloc=-5042176
+remove rc total=112.71 work=81.854 upper=1.973 lower=17.025 clear=7.547 alloc=5042176
+delta remove rc base -7.051 15 -17.785/-10.955/-1.167/-0.278 total=-8.505 work=-22.805 upper=-0.012 lower=13.415 clear=0.117 alloc=5042176
+delta remove rc bundled 1.592 8 -3.208/4.895/0.776/5.284 total=0.872 work=-1.268 upper=-0.097 lower=1.458 clear=0.35 alloc=0
+ubuntu-24.04-arm
+git ext4 total=709.806 work=252.269 upper=172.431 lower=0.001 clear=268.527
+delta git ext4 base 97.43 0 86.7/203.484/95.92/97.256 total=340.072 work=42.377 upper=144.387 lower=-93.771 clear=249.454
+delta git ext4 bundled 111.559 0 107.629/216.971/106.395/117.051 total=372.453 work=39.891 upper=170.207 lower=-101.239 clear=258.072
+git base total=357.555 work=208.583 upper=30.422 lower=93.773 clear=18.478 alloc=33251328 calls=5868/5868/5868/5868
+delta git base bundled 8.221 1 10.625/5.37/5.347/9.377 total=25.239 work=-2.055 upper=27.832 lower=-7.13 clear=8.745 alloc=-3010560
+git tmpfs total=232.56 work=208.088 upper=2.288 lower=0.001 clear=17.161
+delta git tmpfs base -35.395 20 -34.732/-36.887/-34.523/-35.371 total=-124.171 work=-0.854 upper=-27.795 lower=-93.772 clear=-2.314
+delta git tmpfs bundled -29.553 20 -27.548/-32.881/-31.977/-28.569 total=-94.379 work=-1.591 upper=-0.1 lower=-101.247 clear=7.407
+git bundled total=332.205 work=211.015 upper=2.306 lower=101.248 clear=9.965 alloc=36261888
+delta git bundled base -7.595 19 -9.605/-5.096/-5.075/-8.573 total=-25.239 work=2.055 upper=-27.832 lower=7.13 clear=-8.745 alloc=3010560
+git plain total=356.398 work=210.075 upper=31.035 lower=93.686 clear=17.613 alloc=33251328 calls=5868/5868/5868/5868
+delta git plain base -0.32 11 -1.418/-0.276/0.555/2.159 total=-1.043 work=0.428 upper=-0.052 lower=-0.173 clear=-1.722 alloc=0
+delta git plain bundled 8.148 1 8.847/6.86/4.963/12.47 total=26.167 work=-0.631 upper=28.816 lower=-7.246 clear=7.533 alloc=-3010560
+git pipe total=331.292 work=208.199 upper=30.66 lower=65.221 clear=16.361 alloc=33251328 calls=5868/5868/5868/5868
+delta git pipe base -7.59 19 -8.635/-7.279/-8.432/-6.013 total=-27.095 work=0.313 upper=0.916 lower=-25.348 clear=-1.989 alloc=0
+delta git pipe bundled 0.34 9 0.638/0.7/-1.257/1.849 total=1.063 work=-1.869 upper=28.377 lower=-35.422 clear=6.308 alloc=-3010560
+delta git pipe plain -8.063 19 -8.266/-5.968/-8.703/-9.443 total=-27.259 work=-1.096 upper=0.744 lower=-28.426 clear=0.019 alloc=0
+git drop total=354.63 work=209.82 upper=30.57 lower=93.859 clear=16.544 alloc=33251328 calls=5868/5868/5868/5868
+delta git drop base -0.132 10 -1.178/0.147/0.359/2.197 total=-0.546 work=0.28 upper=-0.05 lower=-0.217 clear=-1.575 alloc=0
+delta git drop bundled 7.35 1 8.751/5.525/5.514/8.899 total=21.78 work=-0.573 upper=28.039 lower=-7.329 clear=6.591 alloc=-3010560
+git rc total=333.034 work=209.286 upper=2.319 lower=101.467 clear=10.155 alloc=36261888
+delta git rc base -7.427 17 -8.658/-7.402/-5.268/-7.337 total=-25.932 work=0.92 upper=-28.041 lower=7.815 clear=-8.737 alloc=3010560
+delta git rc bundled 0.988 8 1.395/-1.387/0.784/1.186 total=3.287 work=-1.146 upper=-0.111 lower=0.564 clear=-0.063 alloc=0
+git combo total=324.084 work=207.537 upper=26.879 lower=69.778 clear=15.266 alloc=33124352 calls=5738/5738/5738/5738
+delta git combo base -8.376 20 -9.878/-7.495/-9.024/-7.103 total=-28.148 work=-1.647 upper=-3.418 lower=-20.05 clear=-2.926 alloc=-126976
+delta git combo bundled -0.782 13 -0.303/-0.246/-2.913/0.36 total=-2.625 work=-3.355 upper=24.801 lower=-31.451 clear=5.381 alloc=-3137536
+delta git combo plain -8.61 20 -8.637/-6.279/-9.526/-8.998 total=-31.25 work=-1.827 upper=-3.447 lower=-22.954 clear=-1.628 alloc=-126976
+parallel ext4 total=2103.39 work=292.434 upper=685.274 lower=0.001 clear=1094.993
+delta parallel ext4 base 159.332 0 151.127/343.162/159.331/159.334 total=1268.143 work=58.297 upper=576.479 lower=-376.371 clear=1023.141
+delta parallel ext4 bundled 179.209 0 111.152/272.103/133.48/163.31 total=1308.473 work=37.245 upper=682.797 lower=-608.881 clear=1052.668
+parallel base total=799.191 work=234.099 upper=108.776 lower=376.372 clear=66.326 alloc=133091328 calls=23472/23472/23472/23472
+delta parallel base bundled -10.524 13 -15.918/-9.439/-1.956/-15.99 total=-90.986 work=-16.636 upper=106.66 lower=-185.721 clear=28.638 alloc=-14876672
+parallel tmpfs total=291.068 work=221.543 upper=2.285 lower=0.001 clear=65.811
+delta parallel tmpfs base -63.615 20 -61.811/-69.843/-63.604/-63.619 total=-500.357 work=-9.761 upper=-106.646 lower=-376.371 clear=-2.455
+delta parallel tmpfs bundled -67.94 20 -67.89/-73.27/-66.284/-68.053 total=-611.353 work=-27.148 upper=-0.049 lower=-608.881 clear=25.387
+parallel bundled total=864.3 work=248.94 upper=2.414 lower=608.882 clear=38.21 alloc=147978240
+delta parallel bundled base 11.779 7 18.932/10.423/1.995/19.034 total=90.986 work=16.636 upper=-106.66 lower=185.721 clear=-28.638 alloc=14876672
+parallel plain total=801.11 work=230.044 upper=111.048 lower=398.412 clear=61.132 alloc=133099520 calls=23472/23472/23472/23472
+delta parallel plain base -0.073 10 -0.263/0.283/0.024/2.206 total=-0.592 work=2.369 upper=-0.137 lower=1.453 clear=-5.95 alloc=0
+delta parallel plain bundled -8.827 13 -15.208/-11.871/-2.886/-8.608 total=-80.378 work=-14.673 upper=108.54 lower=-192.424 clear=22.284 alloc=-14938112
+parallel pipe total=701.206 work=231.904 upper=112.577 lower=299.267 clear=61.462 alloc=133101568 calls=23472/23472/23472/23472
+delta parallel pipe base -12.824 18 -14.636/-10.32/-13.234/-13.196 total=-101.437 work=0.918 upper=2.642 lower=-104.64 clear=-5.426 alloc=4096
+delta parallel pipe bundled -19.999 17 -24.639/-19.895/-18.396/-24.29 total=-171.337 work=-15.675 upper=110.284 lower=-282.961 clear=21.743 alloc=-14878720
+delta parallel pipe plain -13.263 18 -12.361/-9.828/-13.734/-17.159 total=-108.263 work=-0.066 upper=1.454 lower=-116.099 clear=-0.046 alloc=4096
+parallel drop total=796.104 work=232.16 upper=108.477 lower=415.42 clear=61.202 alloc=133085184 calls=23472/23472/23472/23472
+delta parallel drop base -0.975 11 -0.956/-1.417/-0.994/0.605 total=-7.672 work=0.808 upper=0.492 lower=-1.043 clear=-6.594 alloc=-10240
+delta parallel drop bundled -10.667 13 -13.28/-11.318/-3.384/-5.916 total=-92.223 work=-15.04 upper=106.111 lower=-193.01 clear=21.556 alloc=-14888960
+parallel rc total=849.428 work=249.498 upper=2.435 lower=602.123 clear=36.01 alloc=148047872
+delta parallel rc base 7.827 7 -7.264/10.979/-9.033/10.557 total=63.318 work=15.487 upper=-106.604 lower=167.333 clear=-29.119 alloc=14946304
+delta parallel rc bundled -0.806 13 -4.523/-0.497/1.028/-6.55 total=-5.733 work=0.735 upper=-0.012 lower=-9.163 clear=-0.834 alloc=28672
+parallel combo total=674.784 work=226.164 upper=98.439 lower=286.704 clear=56.813 alloc=132460544 calls=22952/22952/22952/22952
+delta parallel combo base -15.339 20 -14.879/-12.758/-16.283/-16.265 total=-121.929 work=-1.873 upper=-10.391 lower=-95.631 clear=-9.992 alloc=-632832
+delta parallel combo bundled -21.864 19 -26.676/-22.724/-21.004/-19.6 total=-190.397 work=-19.663 upper=96.301 lower=-272.301 clear=17.661 alloc=-15532032
+delta parallel combo plain -14.875 20 -13.715/-10.352/-18.175/-19.997 total=-118.291 work=-4.152 upper=-10.35 lower=-97.975 clear=-5.034 alloc=-628736
+discard ext4 total=180.477 work=116.875 upper=0 lower=0.002 clear=63.489
+delta discard ext4 base 89.035 0 83.796/89.399/93.606/86.278 total=85.027 work=46.589 upper=0 lower=0 clear=42.113
+delta discard ext4 bundled 103.943 0 100.365/106.964/103.579/103.016 total=91.613 work=42.906 upper=0 lower=0 clear=52.059
+discard base total=95.35 work=70.329 upper=0 lower=0.002 clear=21.912 alloc=4096 calls=11/11/11/11
+delta discard base bundled 7.675 0 8.807/7.983/6.502/7.508 total=6.791 work=-3.125 upper=0 lower=0 clear=9.597 alloc=-38326272
+discard tmpfs total=87.508 work=67.858 upper=0 lower=0.002 clear=17.304
+delta discard tmpfs base -7.541 20 -7.514/-11.437/-5.749/-7.336 total=-7.529 work=-2.549 upper=0 lower=0 clear=-4.845
+delta discard tmpfs bundled 0.299 9 1.831/-1.684/-2.785/0.827 total=0.263 work=-5.343 upper=0 lower=0 clear=5.216
+discard bundled total=89.468 work=73.518 upper=0 lower=0.001 clear=12.148 alloc=38330368
+delta discard bundled base -7.128 20 -8.094/-7.393/-6.105/-6.983 total=-6.791 work=3.125 upper=0 lower=0 clear=-9.597 alloc=38326272
+discard plain total=91.056 work=70.172 upper=0 lower=0.002 clear=18.03 alloc=4096 calls=11/11/11/11
+delta discard plain base -4.913 20 -4.025/-5.761/-4.976/-4.571 total=-4.109 work=-0.2 upper=0 lower=0 clear=-3.682 alloc=0
+delta discard plain bundled 3.276 0 5.673/3.355/0.443/3.467 total=2.378 work=-2.827 upper=0 lower=0 clear=5.907 alloc=-38326272
+discard pipe total=90.055 work=69.573 upper=0 lower=0.002 clear=18.341 alloc=4096 calls=11/11/11/11
+delta discard pipe base -3.59 20 -3.181/-3.671/-4.554/-2.35 total=-2.982 work=0.336 upper=0 lower=0 clear=-3.224 alloc=0
+delta discard pipe bundled 4.382 1 4.516/3.524/1.702/5.384 total=4.062 work=-2.597 upper=0 lower=0 clear=6.208 alloc=-38326272
+delta discard pipe plain 1.353 8 -0.335/2.411/1.274/2.327 total=1.198 work=0.082 upper=0 lower=0 clear=0.085 alloc=0
+discard drop total=94.524 work=71.07 upper=0 lower=0.002 clear=18.813 alloc=4096 calls=11/11/11/11
+delta discard drop base -3.172 17 -3.661/-5.188/-2.97/-1.468 total=-3.155 work=0.231 upper=0 lower=0 clear=-3.21 alloc=0
+delta discard drop bundled 4.559 0 4.824/2.817/3.805/7.496 total=4.022 work=-2.918 upper=0 lower=0 clear=6.216 alloc=-38326272
+discard rc total=88.053 work=73.559 upper=0 lower=0.002 clear=11.522 alloc=38330368
+delta discard rc base -7.875 20 -8.593/-9.5/-7.478/-7.198 total=-6.977 work=2.925 upper=0 lower=0 clear=-9.783 alloc=38326272
+delta discard rc bundled -0.751 11 0.643/1.191/-1.501/0.471 total=-0.636 work=-0.218 upper=0 lower=0 clear=-0.099 alloc=0
+discard combo total=91.525 work=69.415 upper=0 lower=0.002 clear=18.024 alloc=4096 calls=11/11/11/11
+delta discard combo base -4.637 20 -4.273/-6.38/-4.254/-4.867 total=-4.394 work=-0.258 upper=0 lower=0 clear=-3.876 alloc=0
+delta discard combo bundled 2.974 2 4.282/2.703/1.281/4.411 total=2.09 work=-3.558 upper=0 lower=0 clear=5.514 alloc=-38326272
+delta discard combo plain -0.025 10 -1.042/-0.106/0.454/0.572 total=-0.008 work=-0.628 upper=0 lower=0 clear=-0.401 alloc=0
+edits ext4 total=509.192 work=205.867 upper=6.939 lower=0.001 clear=279.775
+delta edits ext4 base 463.804 0 402.547/1443.726/474.88/442.954 total=416.828 work=149.61 upper=1.013 lower=-5.634 clear=259.539
+delta edits ext4 bundled 576.652 0 499.897/1830.874/604.285/527.991 total=431.153 work=153.071 upper=4.564 lower=-5.575 clear=268.315
+edits base total=88.918 work=56.161 upper=5.841 lower=5.636 clear=18.177 alloc=36306944 calls=7013/7013/7013/7013
+delta edits base bundled 20.79 0 17.313/26.426/23.151/17.824 total=14.089 work=3.326 upper=3.7 lower=-0.24 clear=7.647 alloc=-5349376
+edits tmpfs total=70.653 work=47.46 upper=2.238 lower=0.001 clear=17.104
+delta edits tmpfs base -21.177 20 -27.898/-17.992/-9.847/-21.534 total=-16.403 work=-5.207 upper=-3.668 lower=-5.634 clear=-1.584
+delta edits tmpfs bundled -3.116 11 -12.792/2.102/8.979/-7.291 total=-2.45 work=-1.747 upper=-0.089 lower=-5.574 clear=6.197
+edits bundled total=74.789 work=51.344 upper=2.222 lower=5.576 clear=10.302 alloc=41656320
+delta edits bundled base -17.211 20 -14.758/-20.902/-18.799/-15.128 total=-14.089 work=-3.326 upper=-3.7 lower=0.24 clear=-7.647 alloc=5349376
+edits plain total=89.994 work=55.461 upper=5.843 lower=8.266 clear=17.549 alloc=36306944 calls=7013/7013/7013/7013
+delta edits plain base -0.448 11 -3.181/5.739/-0.655/-0.24 total=-0.391 work=0.194 upper=-0.098 lower=0.007 clear=-0.204 alloc=0
+delta edits plain bundled 19.404 0 16.749/29.088/22.188/14.811 total=12.762 work=3.437 upper=3.624 lower=-0.141 clear=6.712 alloc=-5349376
+edits pipe total=88.306 work=55.151 upper=5.746 lower=7.252 clear=17.315 alloc=36306944 calls=7013/7013/7013/7013
+delta edits pipe base -1.756 14 -3.618/1.852/-1.188/-3.56 total=-1.472 work=0.134 upper=0.035 lower=-0.353 clear=-1.175 alloc=0
+delta edits pipe bundled 18.92 0 16.511/23.89/22.137/14.46 total=12.905 work=3.589 upper=3.667 lower=-0.619 clear=6.087 alloc=-5349376
+delta edits pipe plain -1.26 15 -0.995/-3.226/-0.536/-0.588 total=-1.026 work=-0.182 upper=0.049 lower=-0.688 clear=-0.674 alloc=0
+edits drop total=89.293 work=55.623 upper=5.834 lower=6.605 clear=17.515 alloc=36306944 calls=7013/7013/7013/7013
+delta edits drop base 0.112 10 0.548/3.859/0.926/-0.713 total=0.102 work=0.334 upper=-0.045 lower=-0.017 clear=-0.59 alloc=0
+delta edits drop bundled 19.799 0 18.755/26.331/22.438/17.04 total=14.141 work=4.025 upper=3.452 lower=-0.273 clear=7.129 alloc=-5349376
+edits rc total=73.631 work=50.258 upper=2.192 lower=5.516 clear=10.524 alloc=41656320
+delta edits rc base -18.147 20 -16.542/-21.576/-18.945/-16.302 total=-15.397 work=-3.974 upper=-3.529 lower=0.157 clear=-7.782 alloc=5349376
+delta edits rc bundled -1.886 13 -1.868/-3.414/-1.567/0.285 total=-1.193 work=-0.777 upper=0.025 lower=-0.017 clear=-0.126 alloc=0
+edits combo total=85.967 work=55.691 upper=5.747 lower=3.15 clear=17.158 alloc=36294656 calls=6993/6993/6993/6993
+delta edits combo base -4.393 17 -5.221/-1.03/-1.67/-6.431 total=-3.468 work=-0.257 upper=-0.328 lower=-1.834 clear=-1.534 alloc=-12288
+delta edits combo bundled 17.256 0 11.189/21.337/20.114/10.346 total=8.666 work=3.509 upper=3.331 lower=-0.854 clear=5.755 alloc=-5361664
+delta edits combo plain -3.423 17 -1.476/-4.73/-1.697/-4.73 total=-2.19 work=-0.191 upper=-0.271 lower=-2.442 clear=-0.797 alloc=-12288
+remove ext4 total=203.533 work=180.223 upper=25.413 lower=0.001 clear=0.111
+delta remove ext4 base 110.424 0 106.172/130.964/112.649/103.794 total=104.087 work=92.978 upper=22.997 lower=-0.348 clear=-6.574
+delta remove ext4 bundled 131.055 0 122.272/169.757/138.806/119.699 total=113.288 work=116.573 upper=22.936 lower=-12.515 clear=-6.935
+remove base total=94.627 work=81.788 upper=2.206 lower=0.349 clear=6.872 alloc=0 calls=0/0/0/0
+delta remove base bundled 11.018 1 10.529/13.031/11.197/7.245 total=9.183 work=20.93 upper=0.057 lower=-11.983 clear=-0.108 alloc=-5042176
+remove tmpfs total=88.455 work=79.375 upper=2.13 lower=0.001 clear=3.012
+delta remove tmpfs base -7.276 19 -9.752/-6.045/-5.928/-6.436 total=-7.115 work=-3.186 upper=0.056 lower=-0.348 clear=-3.401
+delta remove tmpfs bundled 1.656 7 0.562/5.58/7.392/-3.468 total=1.332 work=16.964 upper=0.087 lower=-12.515 clear=-3.738
+remove bundled total=86.742 work=62.297 upper=2.037 lower=12.516 clear=7.064 alloc=5042176
+delta remove bundled base -9.924 19 -9.526/-11.528/-10.07/-6.755 total=-9.183 work=-20.93 upper=-0.057 lower=11.983 clear=0.108 alloc=5042176
+remove plain total=97.711 work=83.294 upper=2.075 lower=0.371 clear=6.939 alloc=0 calls=0/0/0/0
+delta remove plain base -0.207 11 -1.482/1.161/3.52/-1.401 total=-0.214 work=-0.691 upper=-0.02 lower=0.01 clear=0.265 alloc=0
+delta remove plain bundled 9.104 1 7.648/12.698/17.215/6.43 total=7.834 work=20.5 upper=-0.011 lower=-12.233 clear=-0.169 alloc=-5042176
+remove pipe total=96.671 work=83.892 upper=2.051 lower=0.39 clear=7.032 alloc=0 calls=0/0/0/0
+delta remove pipe base 0.224 10 0.997/-0.493/1.973/0.797 total=0.293 work=-0.089 upper=-0.016 lower=-0.021 clear=0.175 alloc=0
+delta remove pipe bundled 10.347 0 11.107/14.517/14.487/7.649 total=8.768 work=21.676 upper=0.019 lower=-10.618 clear=-0.057 alloc=-5042176
+delta remove pipe plain 0.74 8 3.819/-2.761/-2.328/0.714 total=0.717 work=0.735 upper=0.001 lower=-0.017 clear=-0.05 alloc=0
+remove drop total=94.443 work=82.479 upper=2.025 lower=0.4 clear=6.488 alloc=0 calls=0/0/0/0
+delta remove drop base -1.271 14 -1.516/-1.157/-1.62/0.551 total=-1.146 work=-1.145 upper=0.001 lower=0.043 clear=-0.07 alloc=0
+delta remove drop bundled 9.367 1 6.49/13.78/13.081/8.845 total=7.989 work=20.34 upper=0.011 lower=-10.567 clear=-0.328 alloc=-5042176
+remove rc total=91.049 work=63.038 upper=2.243 lower=14.414 clear=6.682 alloc=5042176
+delta remove rc base -8.938 17 -9.314/-10.723/-9.669/-5.227 total=-7.503 work=-19.534 upper=-0.064 lower=13.776 clear=0.206 alloc=5042176
+delta remove rc bundled 2.302 6 1.589/0.91/4.93/4.553 total=1.703 work=0.731 upper=0.027 lower=1.069 clear=0.105 alloc=0
+remove combo total=94.926 work=82.599 upper=2.1 lower=0.37 clear=6.74 alloc=0 calls=0/0/0/0
+delta remove combo base 0.365 9 0.403/1.089/-0.846/-0.709 total=0.357 work=-0.332 upper=-0.003 lower=-0.009 clear=0.176 alloc=0
+delta remove combo bundled 10.049 1 9.862/15.491/14.646/6.318 total=8.394 work=20.141 upper=0.024 lower=-10.574 clear=-0.312 alloc=-5042176
+delta remove combo plain 0.562 8 1.252/1.729/-3.084/-0.105 total=0.578 work=0.204 upper=0.048 lower=-0.023 clear=-0.011 alloc=0
+npm ext4 total=1972.854 work=1473.443 upper=174.526 lower=0.001 clear=287.704
+delta npm ext4 base 19.873 0 17.308/69.472/18.6/19.63 total=317.352 work=9.767 upper=146.05 lower=-94.658 clear=265.371
+delta npm ext4 bundled 20.118 0 18.413/72.752/18.863/20.969 total=328.186 work=-3.086 upper=172.334 lower=-108.287 clear=275.465
+npm base total=1613.437 work=1462.303 upper=29.318 lower=94.66 clear=20.373 alloc=33398784 calls=5871/5871/5871/5871
+delta npm base bundled -0.661 11 -0.709/2.136/-0.613/-1.394 total=-10.986 work=-20.149 upper=26.822 lower=-13.021 clear=8.238 alloc=-5015552
+npm tmpfs total=1480.029 work=1457.25 upper=2.275 lower=0.001 clear=17.486
+delta npm tmpfs base -8.591 19 -7.806/-12.863/-7.575/-8.256 total=-119.349 work=3.908 upper=-26.757 lower=-94.659 clear=-2.796
+delta npm tmpfs bundled -8.773 20 -5.636/-12.255/-8.511/-8.593 total=-117.378 work=-10.261 upper=-0.045 lower=-108.287 clear=5.743
+npm bundled total=1619.926 work=1489.85 upper=2.407 lower=108.288 clear=11.261 alloc=38418432
+delta npm bundled base 0.666 9 0.715/-2.091/0.617/1.414 total=10.986 work=20.149 upper=-26.822 lower=13.021 clear=-8.238 alloc=5015552
+npm plain total=1618.153 work=1466.044 upper=29.186 lower=93.934 clear=18.676 alloc=33398784 calls=5871/5871/5871/5871
+delta npm plain base -0.021 10 -0.079/0.037/-0.665/1.769 total=-0.506 work=2.529 upper=-0.258 lower=1.126 clear=-1.005 alloc=-2048
+delta npm plain bundled 0.953 6 1.023/1.745/-0.414/0.883 total=14.161 work=-13.336 upper=26.655 lower=-11.949 clear=7.192 alloc=-5021696
+npm pipe total=1585.132 work=1463.754 upper=29.545 lower=68.8 clear=18.083 alloc=33390592 calls=5871/5871/5871/5871
+delta npm pipe base -2.07 18 -3.354/-2.119/-1.678/-1.853 total=-20.363 work=0.013 upper=0.821 lower=-23.455 clear=-1.356 alloc=-4096
+delta npm pipe bundled -1.443 14 -2.542/0.347/-1.001/-3.152 total=-18.943 work=-13.144 upper=27.117 lower=-36.617 clear=6.433 alloc=-5027840
+delta npm pipe plain -1.721 19 -1.859/-2.153/-1.366/-4 total=-24.98 work=-2.906 upper=0.956 lower=-26.399 clear=-0.551 alloc=-4096
+npm drop total=1671.118 work=1521.107 upper=28.738 lower=93.933 clear=18.836 alloc=33394688 calls=5871/5871/5871/5871
+delta npm drop base -0.016 10 -0.407/-0.073/1.494/2.217 total=-0.13 work=3.22 upper=0.096 lower=-0.719 clear=-0.924 alloc=-2048
+delta npm drop bundled 0.903 6 0.996/2.061/0.459/0.81 total=15.12 work=-3.659 upper=26.521 lower=-12.606 clear=7.646 alloc=-5023744
+npm rc total=1608.868 work=1464.384 upper=2.429 lower=112.62 clear=11.779 alloc=38406144
+delta npm rc base -1.533 11 -1.537/-2.218/0.283/1.805 total=-18.452 work=-2.279 upper=-26.644 lower=13.536 clear=-7.788 alloc=5015552
+delta npm rc bundled -0.074 12 0.523/-0.13/-0.019/-0.412 total=-0.691 work=-15.26 upper=0.058 lower=0.403 clear=0.23 alloc=-18432
+npm combo total=1576.902 work=1458.667 upper=28.905 lower=67.977 clear=18.905 alloc=33353728 calls=5833/5833/5833/5833
+delta npm combo base -2.179 16 -2.356/-2.915/-1.48/-0.577 total=-25.904 work=-0.002 upper=-0.354 lower=-25.184 clear=-1.665 alloc=-45056
+delta npm combo bundled -1.537 17 -2.939/-1.181/-1.816/-1.074 total=-22.775 work=-10.318 upper=26.567 lower=-37.77 clear=6.861 alloc=-5060608
+delta npm combo plain -2.35 18 -4.09/-2.95/-0.784/-1.517 total=-36.173 work=-1.062 upper=-0.422 lower=-26.785 clear=-0.029 alloc=-45056
+pnpm ext4 total=1068.183 work=759.017 upper=28.795 lower=0.001 clear=278.726
+delta pnpm ext4 base 33.861 0 27.976/93.383/32.548/34.878 total=279.372 work=143.723 upper=-4.775 lower=-132.548 clear=255.059
+delta pnpm ext4 bundled 38.051 0 35.458/100.486/38.022/37.457 total=297.199 work=136.815 upper=24.864 lower=-139.76 clear=265.552
+pnpm base total=803.708 work=610.597 upper=34.139 lower=132.549 clear=20.777 alloc=46974976 calls=6291/6291/6291/6291
+delta pnpm base bundled 3.742 1 5.693/3.673/5.302/0.838 total=27.579 work=-4.698 upper=30.502 lower=-8.332 clear=10.058 alloc=-2979840
+pnpm tmpfs total=634.735 work=609.628 upper=2.279 lower=0.001 clear=18.799
+delta pnpm tmpfs base -22.085 20 -21.591/-27.758/-22.165/-21.867 total=-177.009 work=-7.138 upper=-32.017 lower=-132.548 clear=-1.807
+delta pnpm tmpfs bundled -18.937 20 -17.964/-25.945/-17.64/-18.962 total=-139.556 work=-8.232 upper=-1.47 lower=-139.759 clear=7.28
+pnpm bundled total=781.596 work=618.796 upper=3.702 lower=139.76 clear=11.398 alloc=49952768
+delta pnpm bundled base -3.607 19 -5.386/-3.543/-5.035/-0.831 total=-27.579 work=4.698 upper=-30.502 lower=8.332 clear=-10.058 alloc=2979840
+pnpm plain total=811.317 work=613.39 upper=34.507 lower=131.96 clear=19.492 alloc=46970880 calls=6291/6291/6291/6291
+delta pnpm plain base -1.02 12 -0.97/-3.311/-1.092/-0.974 total=-8.368 work=-4.004 upper=-0.128 lower=-2.685 clear=-2.235 alloc=-4096
+delta pnpm plain bundled 3.377 3 4.667/3.723/4.352/2.8 total=26.518 work=-1.837 upper=30.633 lower=-8.572 clear=7.12 alloc=-2990080
+pnpm pipe total=771.182 work=605.956 upper=35.023 lower=104.41 clear=18.566 alloc=46968832 calls=6291/6291/6291/6291
+delta pnpm pipe base -3.887 18 -3.499/-4.022/-4.268/-3.752 total=-29.218 work=-0.905 upper=0.599 lower=-27.708 clear=-1.716 alloc=0
+delta pnpm pipe bundled -0.355 12 1.433/0.759/-0.523/-2.117 total=-2.783 work=-5.457 upper=31.17 lower=-33.53 clear=7.335 alloc=-2998272
+delta pnpm pipe plain -3.836 16 -3.09/-4.679/-3.285/-4.386 total=-26.354 work=2.111 upper=0.651 lower=-27.561 clear=0.227 alloc=-2048
+pnpm drop total=802.792 work=617.406 upper=34.813 lower=131.918 clear=19.207 alloc=46968832 calls=6291/6291/6291/6291
+delta pnpm drop base -0.254 12 -0.973/-0.534/-0.302/0.781 total=-2.042 work=1.999 upper=-0.031 lower=-1.471 clear=-2.326 alloc=-8192
+delta pnpm drop bundled 3.474 1 4.067/2.882/4.742/1.999 total=23.129 work=-1.648 upper=30.948 lower=-8.625 clear=7.722 alloc=-2971648
+pnpm rc total=774.714 work=617.006 upper=3.966 lower=139.493 clear=11.493 alloc=49963008
+delta pnpm rc base -3.478 18 -3.843/-2.936/-4.218/-2.856 total=-28.182 work=6.444 upper=-29.903 lower=5.49 clear=-9.547 alloc=2983936
+delta pnpm rc bundled -0.113 11 -0.064/1.239/-0.22/-2.101 total=-0.915 work=0.258 upper=-0.004 lower=-5.434 clear=-0.075 alloc=0
+pnpm combo total=758.784 work=606.36 upper=28.488 lower=104.977 clear=17.663 alloc=46727168 calls=5990/5990/5990/5990
+delta pnpm combo base -4.792 20 -4.705/-5.363/-4.879/-4.484 total=-36.854 work=-0.299 upper=-5.646 lower=-26.282 clear=-4.514 alloc=-247808
+delta pnpm combo bundled -1.546 17 -1.07/-1.887/-1.448/-5.26 total=-11.148 work=-6.859 upper=24.64 lower=-35.902 clear=5.086 alloc=-3219456
+delta pnpm combo plain -4.546 19 -4.474/-7.705/-4.564/-4.528 total=-37.368 work=-0.341 upper=-5.302 lower=-27.766 clear=-2.049 alloc=-239616
+cargo ext4 total=497.234 work=463.395 upper=24.704 lower=0.001 clear=5.031
+delta cargo ext4 base 4.174 1 4.342/6.972/2.55/3.629 total=18.444 work=-0.843 upper=19.743 lower=-8.276 clear=0.591
+delta cargo ext4 bundled 4.238 4 4.685/5.874/1.203/2.136 total=15.648 work=0.481 upper=21.96 lower=-13.996 clear=0.967
+cargo base total=475.609 work=444.982 upper=4.115 lower=8.277 clear=4.391 alloc=3239936 calls=117/117/117/117
+delta cargo base bundled -0.504 12 0.329/-1.026/-2.005/-0.26 total=-2.457 work=0.738 upper=1.746 lower=-5.919 clear=0.351 alloc=-1974272
+cargo tmpfs total=459.456 work=449.614 upper=2.228 lower=0.001 clear=3.554
+delta cargo tmpfs base -2.271 16 -4.825/-1.379/-1.337/-4.038 total=-9.984 work=-1.699 upper=-1.778 lower=-8.276 clear=-0.847
+delta cargo tmpfs bundled -2.601 19 -1.396/-2.233/-2.81/-4.045 total=-10.017 work=0.45 upper=-0.035 lower=-13.997 clear=-0.548
+cargo bundled total=475.119 work=453.548 upper=2.35 lower=13.997 clear=4.051 alloc=5214208
+delta cargo bundled base 0.507 8 -0.328/1.037/2.046/0.26 total=2.457 work=-0.738 upper=-1.746 lower=5.919 clear=-0.351 alloc=1974272
+cargo plain total=473.158 work=455.932 upper=3.984 lower=8.675 clear=4.132 alloc=3239936 calls=117/117/117/117
+delta cargo plain base 0.137 10 1.144/0.729/-0.038/-1.151 total=0.614 work=1.156 upper=-0.047 lower=-0.018 clear=-0.407 alloc=0
+delta cargo plain bundled -0.18 13 1.465/-0.857/-1.357/-0.191 total=-0.916 work=3.31 upper=1.615 lower=-5.911 clear=0.114 alloc=-1974272
+cargo pipe total=473.189 work=456.204 upper=4.048 lower=5.055 clear=4.215 alloc=3239936 calls=117/117/117/117
+delta cargo pipe base -0.055 10 0.092/0.726/-0.553/0.639 total=-0.222 work=0.572 upper=0.029 lower=-0.011 clear=-0.236 alloc=0
+delta cargo pipe bundled -0.709 13 1.611/-1.816/-1.318/-0.608 total=-3.589 work=1.721 upper=1.716 lower=-5.758 clear=0.229 alloc=-1974272
+delta cargo pipe plain 0.134 9 0.143/0.125/-0.272/1.797 total=0.537 work=3.018 upper=0.041 lower=0.026 clear=0.095 alloc=0
+cargo drop total=480.796 work=455.144 upper=4.01 lower=8.72 clear=4.395 alloc=3239936 calls=117/117/117/117
+delta cargo drop base -0.563 11 0.605/-0.954/-0.59/-0.769 total=-2.629 work=-2.196 upper=-0.027 lower=0.05 clear=-0.054 alloc=0
+delta cargo drop bundled -0.633 11 0.084/-2.316/-1.033/0.234 total=-3.18 work=-1.093 upper=1.719 lower=-5.877 clear=0.516 alloc=-1974272
+cargo rc total=472.906 work=450.876 upper=2.387 lower=12.207 clear=4.096 alloc=5214208
+delta cargo rc base 0.481 9 1.874/0.7/0.92/-1.21 total=1.549 work=-0.216 upper=-1.676 lower=5.291 clear=-0.497 alloc=1974272
+delta cargo rc bundled -0.254 11 1.713/0.091/-0.835/-0.297 total=-1.289 work=0.171 upper=0.004 lower=-0.516 clear=0.037 alloc=0
+cargo combo total=474.374 work=456.7 upper=3.791 lower=8.671 clear=3.883 alloc=3239936 calls=102/102/102/102
+delta cargo combo base -0.092 11 -0.146/-0.228/0.575/-0.328 total=-0.365 work=-0.478 upper=-0.244 lower=0.031 clear=-0.524 alloc=0
+delta cargo combo bundled -0.431 13 0.503/-1.612/-0.155/-0.275 total=-2.156 work=0.237 upper=1.404 lower=-5.587 clear=-0.056 alloc=-1974272
+delta cargo combo plain 0.247 10 -0.116/-1.948/0.753/0.771 total=1.076 work=-0.904 upper=-0.149 lower=0.125 clear=0.063 alloc=0
+scratch ext4 total=271.277 work=105.564 upper=0 lower=0.002 clear=162.095
+delta scratch ext4 base 221.109 0 209.1/185.907/260.827/227.459 total=185.642 work=54.854 upper=0 lower=0 clear=132.655
+delta scratch ext4 bundled 339.499 0 333.194/283.824/377.141/342.621 total=208.212 work=63.458 upper=0 lower=0 clear=147.141
+scratch base total=79.019 work=50.829 upper=0 lower=0.001 clear=25.683 alloc=0 calls=0/0/0/0
+delta scratch base bundled 35.042 0 39.95/34.248/33.267/35.168 total=20.432 work=8.361 upper=0 lower=0 clear=11.969 alloc=-5042176
+scratch tmpfs total=71.169 work=48.011 upper=0 lower=0.001 clear=18.736
+delta scratch tmpfs base -12.35 20 -12.176/-15.775/-10.974/-9.999 total=-9.198 work=-2.533 upper=0 lower=0 clear=-5.995
+delta scratch tmpfs bundled 17.268 0 23.111/14.478/21.271/17.382 total=10.544 work=5.551 upper=0 lower=0 clear=5.089
+scratch bundled total=58.795 work=42.83 upper=0 lower=0.002 clear=12.776 alloc=5042176
+delta scratch bundled base -25.949 20 -28.546/-25.511/-24.963/-26.018 total=-20.432 work=-8.361 upper=0 lower=0 clear=-11.969 alloc=5042176
+scratch plain total=76.77 work=51.315 upper=0 lower=0.002 clear=21.426 alloc=0 calls=0/0/0/0
+delta scratch plain base -5.393 18 -7.591/-8.428/-5.341/-4.835 total=-4.253 work=-0.065 upper=0 lower=0 clear=-4.208 alloc=0
+delta scratch plain bundled 28.276 0 29.326/26.407/30.5/27.551 total=16.874 work=8.895 upper=0 lower=0 clear=7.815 alloc=-5042176
+scratch pipe total=76.053 work=51.745 upper=0 lower=0.002 clear=21.584 alloc=0 calls=0/0/0/0
+delta scratch pipe base -6.847 20 -7.75/-7.503/-4.281/-5.693 total=-5.049 work=-0.335 upper=0 lower=0 clear=-3.698 alloc=0
+delta scratch pipe bundled 26.298 0 29.859/22.638/26.101/28.195 total=16.016 work=8.652 upper=0 lower=0 clear=7.1 alloc=-5042176
+delta scratch pipe plain -0.502 13 0.011/-1.852/-1.376/-0.088 total=-0.375 work=-0.268 upper=0 lower=0 clear=0.04 alloc=0
+scratch drop total=74.193 work=50.822 upper=0 lower=0.002 clear=20.254 alloc=0 calls=0/0/0/0
+delta scratch drop base -6.026 20 -7.079/-6.205/-5.009/-5.112 total=-4.317 work=-0.107 upper=0 lower=0 clear=-4.48 alloc=0
+delta scratch drop bundled 26.568 0 28.885/26.545/26.592/25.422 total=14.875 work=8.202 upper=0 lower=0 clear=7.141 alloc=-5042176
+scratch rc total=59.551 work=42.95 upper=0 lower=0.002 clear=13.215 alloc=5042176
+delta scratch rc base -26.504 20 -28.275/-25.281/-25.335/-26.908 total=-20.697 work=-8.284 upper=0 lower=0 clear=-12.354 alloc=5042176
+delta scratch rc bundled -0.742 11 1.324/0.834/-0.699/-2.171 total=-0.437 work=-0.212 upper=0 lower=0 clear=-0.023 alloc=0
+scratch combo total=74.871 work=51.06 upper=0 lower=0.002 clear=20.599 alloc=0 calls=0/0/0/0
+delta scratch combo base -6.194 19 -6.888/-5.741/-5.033/-3.504 total=-4.897 work=0.085 upper=0 lower=0 clear=-4.8 alloc=0
+delta scratch combo bundled 28.19 0 28.662/27.171/27.467/28.601 total=16.263 work=8.49 upper=0 lower=0 clear=7.678 alloc=-5042176
+delta scratch combo plain -0.461 11 0.959/-0.585/-1.188/-0.419 total=-0.328 work=0.03 upper=0 lower=0 clear=-0.361 alloc=0
+tar ext4 total=570.25 work=115.579 upper=174.548 lower=0.001 clear=271.248
+delta tar ext4 base 158.911 0 147.127/347.573/158.757/159.65 total=342.932 work=46.609 upper=146.686 lower=-92.422 clear=249.585
+delta tar ext4 bundled 183.221 0 175.73/386.902/183.895/180.176 total=362.27 work=43.199 upper=170.724 lower=-107.022 clear=260.715
+tar base total=219.519 work=69.824 upper=30.162 lower=92.423 clear=19.369 alloc=33263616 calls=5868/5868/5868/5868
+delta tar base bundled 10.556 3 10.498/11.096/10.884/8.617 total=20.379 work=-3.312 upper=26.335 lower=-13.693 clear=9.062 alloc=-5074944
+tar tmpfs total=90.352 work=66.709 upper=2.281 lower=0.001 clear=16.931
+delta tar tmpfs base -58.885 20 -57.354/-65.232/-57.739/-60.278 total=-127.228 work=-3.019 upper=-27.866 lower=-92.422 clear=-3.245
+delta tar tmpfs bundled -54.994 20 -52.829/-61.374/-54.514/-55.885 total=-108.603 work=-6.286 upper=-1.513 lower=-107.022 clear=6.621
+tar bundled total=199.796 work=74.002 upper=3.659 lower=107.023 clear=10.067 alloc=38338560
+delta tar bundled base -9.548 17 -9.5/-9.988/-9.816/-7.934 total=-20.379 work=3.312 upper=-26.335 lower=13.693 clear=-9.062 alloc=5074944
+tar plain total=213.679 work=70.419 upper=30.707 lower=92.041 clear=17.022 alloc=33263616 calls=5868/5868/5868/5868
+delta tar plain base -1.085 13 -1.085/-2.569/-1.085/0.484 total=-2.357 work=0.885 upper=0.303 lower=-0.042 clear=-2.061 alloc=0
+delta tar plain bundled 8.718 3 8.724/9.571/8.458/6.848 total=16.029 work=-2.325 upper=26.79 lower=-14.608 clear=6.89 alloc=-5074944
+tar pipe total=185.697 work=69.901 upper=30.426 lower=65.496 clear=17.324 alloc=33263616 calls=5868/5868/5868/5868
+delta tar pipe base -13.38 20 -13.927/-14.073/-12.085/-12.7 total=-29.028 work=0.39 upper=0.765 lower=-28.137 clear=-1.908 alloc=0
+delta tar pipe bundled -5.067 18 -4.653/-4.539/-5.345/-7.401 total=-9.737 work=-2.963 upper=26.837 lower=-41.154 clear=6.802 alloc=-5074944
+delta tar pipe plain -13.118 20 -13.115/-7.696/-11.774/-13.9 total=-27.714 work=-0.268 upper=0.5 lower=-27.196 clear=0.206 alloc=0
+tar drop total=211.816 work=69.938 upper=29.798 lower=91.355 clear=16.717 alloc=33263616 calls=5868/5868/5868/5868
+delta tar drop base -1.384 14 -1.505/-2.095/0.321/-1.232 total=-3.116 work=0.281 upper=0.131 lower=-0.302 clear=-2.249 alloc=0
+delta tar drop bundled 8.112 4 8.479/7.333/10.392/6.475 total=16.654 work=-3.198 upper=25.696 lower=-13.405 clear=6.556 alloc=-5074944
+tar rc total=203.42 work=73.338 upper=3.681 lower=108.479 clear=9.963 alloc=38338560
+delta tar rc base -6.834 15 -8.442/-6.1/-7.169/0.571 total=-14.684 work=3.045 upper=-26.388 lower=15.292 clear=-9.075 alloc=5074944
+delta tar rc bundled 1.85 7 1.237/2.151/1.997/11.695 total=3.485 work=0.049 upper=-0.028 lower=4.208 clear=-0.135 alloc=0
+tar combo total=187.463 work=69.255 upper=30.414 lower=65.716 clear=17.03 alloc=33255424 calls=5859/5859/5859/5859
+delta tar combo base -13.463 20 -13.955/-11.726/-11.752/-13.528 total=-28.039 work=0.167 upper=0.667 lower=-27.652 clear=-2.271 alloc=-8192
+delta tar combo bundled -4.206 18 -4.541/-1.931/-3.794/-5.47 total=-8.261 work=-2.88 upper=26.636 lower=-39.428 clear=6.354 alloc=-5083136
+delta tar combo plain -11.819 19 -13.223/-9.901/-11.373/-12.857 total=-24.015 work=-0.816 upper=0.408 lower=-25.963 clear=0.068 alloc=-8192
