@@ -33,9 +33,14 @@ except subprocess.TimeoutExpired:
     proc.kill()
     proc.wait(timeout=10)
 print('dd',proc.returncode,round(time.monotonic()-t,3),os.stat(p).st_size,proc.stderr.read())
+if os.getenv('FIX'):
+    assert proc.returncode==1 and os.stat(p).st_size==int(size)<<20
+    assert os.statvfs(p).f_bavail==0
 with open(p,'rb') as f:
     try: os.fsync(f.fileno()); print('fsync ok')
-    except OSError as e: print('fsync',e)
+    except OSError as e:
+        if os.getenv('FIX'): raise
+        print('fsync',e)
 os.unlink(p)
 PY
   restore
