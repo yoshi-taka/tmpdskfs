@@ -8,6 +8,6 @@ sed -i '
   /kfree(m);/i\	kvfree(m->pending);
   /^static const struct super_operations tmpdskfs_super_operations = {/i#include "../../io-round/ci-sync.h"
   /^static const struct super_operations tmpdskfs_super_operations = {/a\	.sync_fs = ci_sync,
-  /if (READ_ONCE(mapping->i_private_data)) {/a\		if (!force \&\& !inode->i_nlink) return 0;
+  /if (READ_ONCE(mapping->i_private_data)) {/a\		if (!force \&\& ci_defer(inode)) return 0;
   /kill_anon_super(sb);/i\	if (sb->s_root \&\& m \&\& m->disposing \&\& m->pending) ci_discard(m);
 ' "$src"

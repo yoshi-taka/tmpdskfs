@@ -2,7 +2,7 @@ set -euo pipefail
 d=$(mktemp -d "$1/check.XXXXXX")
 mkdir "$d/m" "$d/h"
 mount -t tmpfs -o size=4M tmpfs "$d/h"
-insmod ./bounded.ko slots=128 tmpdskfs_stats_enable=1
+insmod ./bounded.ko slots=128 hold=1 tmpdskfs_stats_enable=1
 for test in normal full discard churn; do
   opts=disposable
   if [[ $test == normal ]]; then opts=defaults; fi

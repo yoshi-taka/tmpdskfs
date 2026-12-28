@@ -9,7 +9,7 @@ for rep in 1 2 3; do
     echo 402653184 > "$cg/memory.max"
     echo 0 > "$cg/memory.swap.max"
     truncate -s 4G "$d/img"
-    if [[ $mode == base ]]; then insmod ./base.ko; else insmod ./bounded.ko slots="$mode"; fi
+    if [[ $mode == base ]]; then insmod ./base.ko; else insmod ./bounded.ko slots="$mode" hold="${HOLD:-0}"; fi
     mount -t tmpdskfs -o disposable "$d/img" "$d/m"
     (
       echo "$BASHPID" > "$cg/cgroup.procs"

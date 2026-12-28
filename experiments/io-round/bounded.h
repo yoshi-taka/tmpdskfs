@@ -3,6 +3,23 @@
  * Overflow uses the unmodified folio path, not an unbounded private store. */
 static unsigned int slots;
 module_param(slots, uint, 0444);
+static bool hold;
+module_param(hold, bool, 0444);
+static unsigned long early, deferred;
+module_param(early, ulong, 0444);
+module_param(deferred, ulong, 0444);
+static bool ci_defer(struct inode *in)
+{
+	if (!in->i_nlink)
+		return true;
+	if (tmpdskfs_stats_enabled) {
+		if (hold)
+			deferred++;
+		else
+			early++;
+	}
+	return hold;
+}
 static unsigned long accepted, overflow, drops, retries;
 module_param(accepted, ulong, 0444);
 module_param(overflow, ulong, 0444);

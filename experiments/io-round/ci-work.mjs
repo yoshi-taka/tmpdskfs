@@ -1,5 +1,6 @@
 import fs from 'node:fs';
-import {execFileSync} from 'node:child_process';
+import {execFileSync,execFile} from 'node:child_process';
+import {promisify} from 'node:util';
 import {randomInt} from 'node:crypto';
 import assert from 'node:assert/strict';
 const t=process.argv[2],work=fs.mkdtempSync(t+'/ci-'),m=work+'/m',img=work+'/img';
@@ -7,9 +8,9 @@ fs.mkdirSync(m);
 const run=(cmd,...args)=>execFileSync(cmd,args,{encoding:'utf8',timeout:120000,maxBuffer:8e6}).trim();
 const now=()=>performance.now(),blocks=()=>fs.statSync(img).blocks*512;
 const param=k=>fs.readFileSync('/sys/module/tmpdskfs/parameters/'+k,'utf8').trim();
-const slots={control:0,small:4096,medium:16384,large:65536};
-const modes=['base','control','small','medium','large','bundled','rc','ext4','tmpfs'];
-const tests=['tar','git','discard','edits','npm','pnpm','cargo'];
+const slots={medium:16384,hold:16384};
+const modes=['base','medium','hold','bundled','rc','ext4','tmpfs'];
+const tests=['tar','git','discard','edits','npm','pnpm','cargo','parallel'];
 const index=fs.readFileSync(t+'/index','utf8').split('\0').filter(x=>x.endsWith('.js')&&!fs.lstatSync(t+'/project/'+x).isSymbolicLink());
 assert(index.length>=1000);
 const edits=index.slice(0,1000);
@@ -26,14 +27,14 @@ for(const f of fs.readdirSync(m))fs.rmSync(m+'/'+f,{recursive:true});
 for(let rep=1;rep<=5;rep++){
   const order=tests.flatMap(test=>modes.map(mode=>({mode,test})));
   for(let i=order.length-1;i;i--){const j=randomInt(i+1);[order[i],order[j]]=[order[j],order[i]]}
-  if(rep===5)for(const test of tests)for(const mode of ['base','small','medium','large'])order.push({mode,test,trace:true});
+  if(rep===5)for(const test of tests)for(const mode of ['base','medium','hold'])order.push({mode,test,trace:true});
   for(const {mode,test,trace=false} of order){
     const mod=!['ext4','tmpfs'].includes(mode),current=mode==='base'||mode in slots;
     const type=mode==='rc'?'rustfs':'tmpdskfs';
     const row={mode,test,rep,trace};
     if(mod){
       run('truncate','-s','4G',img);
-      run('insmod',`./${mode in slots?'bounded':mode}.ko`,...mode in slots?[`slots=${slots[mode]}`]:[],...trace?['tmpdskfs_stats_enable=1']:[]);
+      run('insmod',`./${mode in slots?'bounded':mode}.ko`,...mode in slots?[`slots=${slots[mode]}`,`hold=${+(mode==='hold')}`]:[],...trace?['tmpdskfs_stats_enable=1']:[]);
     }
     const start=now();
     if(mod)run('mount','-t',type,...current?['-o','disposable']:[],img,m);
@@ -50,6 +51,8 @@ for(let rep=1;rep<=5;rep++){
     const a=now();
     if(test==='tar'||test==='discard')extract();
     if(test==='git')git();
+    if(test==='parallel')await Promise.all([0,1,2,3].map(i=>promisify(execFile)('git',
+      ['-c','safe.directory=*','--git-dir='+t+'/project/.git','--work-tree='+m,'checkout-index','--all','--force','--prefix='+m+'/'+i+'/'],{timeout:120000})));
     if(test==='npm')run('npm','--prefix',m,'ci','--offline','--cache',t+'/cache','--ignore-scripts','--no-audit','--no-fund');
     if(test==='pnpm')install();
     if(test==='cargo')run('cargo','build','-q','--offline','-j4','--lib','--manifest-path',m+'/Cargo.toml');
@@ -70,9 +73,10 @@ for(let rep=1;rep<=5;rep++){
     row.sync=now()-b;
     if(trace){
       row.calls=+param('tmpdskfs_data_stats').match(/backing_calls=(\d+)/)[1];
-      if(mode in slots)for(const k of ['accepted','overflow','members','groups','retries'])row[k]=+param(k);
+      if(mode in slots)for(const k of ['accepted','overflow','members','groups','retries','early','deferred'])row[k]=+param(k);
     }
     if(['tar','git','npm'].includes(test))compare();
+    if(test==='parallel')for(let i=0;i<4;i++)run('diff','-qr','--no-dereference',t+'/project/node_modules',m+'/'+i+'/node_modules');
     if(test==='edits')for(const rel of edits){
       const expect=Buffer.concat([fs.readFileSync(t+'/project/'+rel),Buffer.from('\n// changed\n')]);
       assert(fs.readFileSync(m+'/'+rel).equals(expect));
