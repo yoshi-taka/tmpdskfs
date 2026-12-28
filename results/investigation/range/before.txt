@@ -1,0 +1,8 @@
+probe (ubuntu-24.04, 1)	Keep verified module and build experiments	2026-12-28T00:52:17.9089142Z AssertionError: ({'mode': 'base', 'test': 'full', 'error': 0}, 16)
+probe (ubuntu-24.04, 3)	Keep verified module and build experiments	2026-12-28T00:52:07.1216080Z AssertionError: ({'mode': 'base', 'test': 'full', 'error': 0}, 16)
+probe (ubuntu-24.04, 4)	Keep verified module and build experiments	2026-12-28T00:52:17.1663264Z AssertionError: ({'mode': 'base', 'test': 'full', 'error': 0}, 16)
+probe (ubuntu-24.04-arm, 4)	Keep verified module and build experiments	2026-12-28T00:52:05.4722763Z AssertionError: ({'mode': 'base', 'test': 'full', 'error': 0}, 16)
+probe (ubuntu-24.04-arm, 3)	Keep verified module and build experiments	2026-12-28T00:52:02.5534398Z AssertionError: ({'mode': 'base', 'test': 'full', 'error': 0}, 16)
+probe (ubuntu-24.04-arm, 1)	Keep verified module and build experiments	2026-12-28T00:52:00.1619648Z AssertionError: ({'mode': 'base', 'test': 'full', 'error': 0}, 16)
+probe (ubuntu-24.04, 2)	Keep verified module and build experiments	2026-12-28T00:52:07.9542441Z AssertionError: ({'mode': 'base', 'test': 'full', 'error': 0}, 16)
+probe (ubuntu-24.04-arm, 2)	Keep verified module and build experiments	2026-12-28T00:52:07.7794288Z AssertionError: ({'mode': 'base', 'test': 'full', 'error': 0}, 16)

@@ -1,0 +1,4 @@
+{"mode": "base", "test": "single", "sync": 0}
+{"mode": "base", "test": "full", "error": 28, "retry": [0, 0]}
+{"mode": "range", "test": "single", "sync": 0, "passes": 1, "groups": 1, "members": 97}
+{"mode": "range", "test": "full", "error": 28, "retry": [0, 0], "passes": 2, "groups": 2, "members": 197}
