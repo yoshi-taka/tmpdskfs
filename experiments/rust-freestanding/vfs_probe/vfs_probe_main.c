@@ -1848,12 +1848,28 @@ static int tmpdskfs_raw_reserve(struct folio *folio, size_t len)
 static void tmpdskfs_invalidate_folio(struct folio *folio, size_t offset,
 				      size_t length)
 {
-	if (!offset && length == folio_size(folio) && folio_test_private(folio)) {
+	if (!folio_test_private(folio))
+		return;
+	if (!offset && length == folio_size(folio)) {
 		unsigned long v = (unsigned long)folio_detach_private(folio);
 
 		tmpdskfs_raw_release(tmpdskfs_ctx(folio->mapping->host->i_sb),
 				     upper_32_bits(v));
+	} else if (offset && offset + length == folio_size(folio)) {
+		unsigned long v = (unsigned long)folio_get_private(folio);
+
+		/* A truncate can remove previously mapped bytes. Recheck
+		 * the holes if a later write grows past the new EOF. */
+		if (offset < lower_32_bits(v))
+			folio_change_private(folio, (void *)((v & ~0xffffffffUL) | offset));
 	}
+}
+
+static bool tmpdskfs_release_folio(struct folio *folio, gfp_t gfp)
+{
+	/* Splitting or reclaiming this dirty folio would separate its bytes
+	 * from their credit. The default helper expects buffer_heads. */
+	return !folio_test_private(folio);
 }
 
 static vm_fault_t tmpdskfs_raw_mkwrite(struct vm_fault *vmf)
@@ -1870,8 +1886,9 @@ static vm_fault_t tmpdskfs_raw_mkwrite(struct vm_fault *vmf)
 	size = i_size_read(inode);
 	if (folio->mapping != inode->i_mapping || folio_pos(folio) >= size) {
 		ret = VM_FAULT_NOPAGE;
-	} else if (tmpdskfs_raw_reserve(folio, min_t(size_t, folio_size(folio),
-						    size - folio_pos(folio)))) {
+	} else if (tmpdskfs_raw_reserve(folio, folio_size(folio))) {
+		/* A writable PTE can survive a same-page extension. Reserve
+		 * the entire folio; writeback still clips to the actual EOF. */
 		ret = VM_FAULT_SIGBUS;
 	} else {
 		folio_mark_dirty(folio);
@@ -2216,7 +2233,7 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
 		bvec_set_folio(&bvec[i], b->folios[i], b->lens[i], 0);
 		total += b->lens[i];
 		if (folio_test_private(b->folios[i])) {
-			unsigned long v = (unsigned long)folio_detach_private(b->folios[i]);
+			unsigned long v = (unsigned long)folio_get_private(b->folios[i]);
 
 			credit += upper_32_bits(v);
 		}
@@ -2226,8 +2243,31 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
 	/* Keep ENOSPC and other errors even after committing a prefix. */
 	err = tmpdskfs_write_range_direct(m, ctx, h, ino, b->start, &iter,
 					 &written, &submit, &credit);
-	if (credit)
-		tmpdskfs_raw_release(ctx, credit);
+	if (m->raw_limit) {
+		/* Allocation consumes the batch credit from the front. Keep
+		 * any unspent suffix attached to the folios being retried. */
+		size_t end = total;
+
+		for (i = b->nr; i-- > 0; end -= b->lens[i]) {
+			struct folio *folio = b->folios[i];
+			unsigned long v;
+			u64 left;
+
+			if (!folio_test_private(folio))
+				continue;
+			if (written >= end) {
+				folio_detach_private(folio);
+				continue;
+			}
+			v = (unsigned long)folio_get_private(folio);
+			left = min_t(u64, credit, upper_32_bits(v));
+			folio_change_private(folio, (void *)(unsigned long)
+					     ((left << 32) | lower_32_bits(v)));
+			credit -= left;
+		}
+		if (credit)
+			tmpdskfs_raw_release(ctx, credit);
+	}
 	if (err) {
 		/* Flusher callbacks have no caller to consume their return value.
 		 * Publish before ending writeback so syncfs and open file
@@ -2359,6 +2399,7 @@ static const struct address_space_operations tmpdskfs_aops = {
 	.dirty_folio = filemap_dirty_folio,
 	.writepages = tmpdskfs_writepages,
 	.invalidate_folio = tmpdskfs_invalidate_folio,
+	.release_folio = tmpdskfs_release_folio,
 #ifdef CONFIG_MIGRATION
 	/* filemap migration transfers the raw reservation with its folio. */
 	.migrate_folio = filemap_migrate_folio,
