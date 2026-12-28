@@ -1,10 +1,9 @@
 # tmpdskfs on GitHub Actions
 
 Status: experimental. Targets GitHub-hosted Linux runners (x86_64 and arm64).
-The current minimal implementation (OS-independent Core Engine, OS adapter,
-single backing, dense packing, sparse linear direct mapping, inline extent,
-bump allocation/bulk reclaim, direct mmap, fast Allocate/Clear) is fixed as
-release candidate `v0.1.0-rc3`. The action mounts one tmpdskfs workspace per job.
+Release candidate `v0.1.0-rc4` adds delayed allocation and buffered writeback
+to the sparse linear mapping introduced in `v0.1.0-rc3`. The action mounts
+one tmpdskfs workspace per job.
 
 Renamed from the former product name to **tmpdskfs (Temporary Disk File System)** on
 2026-12-22: repository `yoshi-taka/tmpdskfs`, Action `tmpdskfs`, kernel module
@@ -20,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # No Rust toolchain or kernel headers are needed for the prebuilt path.
-      - uses: yoshi-taka/tmpdskfs@instant-clone-kernel
+      - uses: yoshi-taka/tmpdskfs@v0.1.0-rc4
         id: ws
         with:
           mount-point: ${{ runner.temp }}/ws

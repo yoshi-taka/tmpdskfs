@@ -5,7 +5,7 @@ Coding Agent が使う短命 workspace 向けの、実験的なファイルシ�
 汎用 FS を目指さず、少数のデータ経路で **disk-backed の小ファイルを密に置き、
 DRAM 使用量と管理処理をできるだけ削ること**に集中しています。
 
-現在の製品実装は `v0.1.0-rc3` 系の最小構成です。過去の研究で棄却した
+`v0.1.0-rc4` は `v0.1.0-rc3` の最小構成に遅延割り当てを加えています。過去の研究で棄却した
 fused API、chunked32、sparse index、Node/FileData 統合、sharded backing、
 Core mutex 分割は製品経路に含めていません。
 
@@ -172,8 +172,11 @@ tmpdskfs は ext4 より create/rename/unlink/readdir/read/write が速く、tmp
   fuzz と x86_64 / aarch64 bare-target の OS/CPU 非依存チェックは
   `.github/workflows/rust-engine.yml`、Linux kernel module の
   write/read/mmap/truncate/ENOSPC/COW/clone/並行性/sparse 回帰は
-  `.github/workflows/vfs-probe.yml` で x86_64 / arm64 を検証します。
-  最終回帰（2026-12-22、fsync scope 修正 `6912195` / branch `d3f112b`）は `vfs-probe` run
+  `.github/workflows/rust-kmod.yml` の VFS ジョブで x86_64 を検証します。
+  rc4 のモジュールのソース `a0b689b` は `rust-kmod` run `52252823389`、
+  `rust-engine` run `52252823363` で検証済みです。x86_64 / arm64 両方の
+  VFS 回帰と 20 GiB の loop device での容量超過試験は run `52251465303` で実施しました。
+  改名時の回帰（2026-12-22、fsync scope 修正 `6912195` / branch `d3f112b`）は `vfs-probe` run
   `51001617112`（x86_64 / arm64 成功、fsync scope regression 含む）、`rust-engine` run
   `50926005425`（成功、engine crate は不変）、`module-release` run `50999318399`
   （3 kernel/arch の署名付き bundle を再生成）、`tmpdskfs-action` run `51001373241`
@@ -187,7 +190,7 @@ tmpdskfs は ext4 より create/rename/unlink/readdir/read/write が速く、tmp
   を含みます。
 - kernel-matched prebuilt module は `.github/workflows/module-release.yml` が
   x86_64 / arm64 でビルドし、SHA-256 と Sigstore attestation を付けて
-  `modules` release に公開します。最新は `module-release` run `50999318399`
+  `modules` release に公開します。rc4 は `module-release` run `52298458305`
   で署名付き module を再生成し、3 kernel/arch 分の `.bundle` をリポジトリ内の
   `.github/tmpdskfs-action/modules/` にも反映しています。workspace Action は
   attestation をオフライン検証してから、対応 kernel の bundled module を優先し、
