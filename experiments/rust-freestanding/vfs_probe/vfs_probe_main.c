@@ -3861,8 +3861,19 @@ static int tmpdskfs_statfs(struct dentry *dentry, struct kstatfs *buf)
 	return 0;
 }
 
+/* On final disposable detach, shrink_dcache_for_umount() drops most last
+ * references. Evict there instead of caching the inode for the following
+ * sync and eviction passes. A lazy detach with open files is still active. */
+static int tmpdskfs_drop_inode(struct inode *inode)
+{
+	struct tmpdskfs_mount *m = inode->i_sb->s_fs_info;
+
+	return (m && READ_ONCE(m->disposing)) || inode_generic_drop(inode);
+}
+
 static const struct super_operations tmpdskfs_super_operations = {
 	.statfs = tmpdskfs_statfs,
+	.drop_inode = tmpdskfs_drop_inode,
 	.evict_inode = tmpdskfs_evict_inode,
 	.put_super = tmpdskfs_put_super,
 };

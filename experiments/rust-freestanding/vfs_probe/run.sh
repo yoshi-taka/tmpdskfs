@@ -1166,6 +1166,28 @@ for opt in disposable defaults; do
 	[ "$(cat /sys/module/tmpdskfs/parameters/tmpdskfs_live_ctx)" = 0 ] || fail "$opt context leak"
 	rm -f "$RIMG"
 done
+truncate -s 256M "$RIMG" || fail "lazy backing"
+mount -t tmpdskfs -o disposable "$RIMG" "$MNT" || fail "lazy disposable mount"
+python3 - "$MNT" "$RIMG" <<'PY' || fail "lazy disposable last reference"
+import os, mmap, subprocess, sys
+root, image = sys.argv[1:]
+for i in range(1024):
+    with open(f"{root}/{i}", "wb") as f:
+        f.write(bytes([i % 251]) * 501)
+os.link(root+"/1", root+"/link")
+with open(root+"/0","r+b",buffering=0) as f:
+    with mmap.mmap(f.fileno(),501) as mm:
+        subprocess.run(["umount","-l",root],check=True)
+        mm[0:3] = b"abc"
+        assert os.pread(f.fileno(),3,0)==b"abc"
+        os.fsync(f.fileno())
+        assert os.stat(image).st_blocks == 8
+        mm[0:3] = b"xyz"
+        assert os.pread(f.fileno(),3,0)==b"xyz"
+PY
+timeout 30 bash -c 'until [ "$(cat /sys/module/tmpdskfs/parameters/tmpdskfs_live_ctx)" = 0 ]; do sleep .05; done' || fail "lazy disposable context leak"
+[ "$(stat -c %b "$RIMG")" = 8 ] || fail "lazy detach wrote other dirty files"
+rm -f "$RIMG"
 rmmod tmpdskfs || fail "disposable rmmod"
 # Capture now: later lifecycle churn can rotate the dmesg ring.
 
