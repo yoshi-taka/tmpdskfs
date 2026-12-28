@@ -16,6 +16,13 @@ const edits=index.slice(0,1000);
 const extract=()=>run('tar','xf',t+'/npm.tar','-C',m);
 const git=()=>run('git','-c','safe.directory=*','--git-dir='+t+'/project/.git','--work-tree='+m,'checkout-index','--all','--force','--prefix='+m+'/');
 const compare=()=>run('diff','-qr','--no-dereference',t+'/project/node_modules',m+'/node_modules');
+// pnpm writes absolute paths in executable wrappers. Generate the oracle
+// on host ext4 at the same pathname with exactly the same offline flags.
+const install=()=>run('pnpm','--dir',m,'install','--offline','--frozen-lockfile','--ignore-scripts','--store-dir',t+'/store','--reporter=silent','--package-import-method=copy');
+for(const f of ['package.json','pnpm-lock.yaml'])fs.copyFileSync(t+'/pnp/'+f,m+'/'+f);
+install();
+fs.renameSync(m+'/node_modules',work+'/oracle');
+for(const f of fs.readdirSync(m))fs.rmSync(m+'/'+f,{recursive:true});
 for(let rep=1;rep<=5;rep++){
   const order=tests.flatMap(test=>modes.map(mode=>({mode,test})));
   for(let i=order.length-1;i;i--){const j=randomInt(i+1);[order[i],order[j]]=[order[j],order[i]]}
@@ -44,7 +51,7 @@ for(let rep=1;rep<=5;rep++){
     if(test==='tar'||test==='discard')extract();
     if(test==='git')git();
     if(test==='npm')run('npm','--prefix',m,'ci','--offline','--cache',t+'/cache','--ignore-scripts','--no-audit','--no-fund');
-    if(test==='pnpm')run('pnpm','--dir',m,'install','--offline','--frozen-lockfile','--ignore-scripts','--store-dir',t+'/store','--reporter=silent','--package-import-method=copy');
+    if(test==='pnpm')install();
     if(test==='cargo')run('cargo','build','-q','--offline','-j4','--lib','--manifest-path',m+'/Cargo.toml');
     if(test==='edits'){
       for(const rel of edits){
@@ -72,7 +79,7 @@ for(let rep=1;rep<=5;rep++){
       assert(!fs.existsSync(m+'/'+rel+'.tmp'));
     }
     if(test==='cargo')for(const name of ['tmpdskfs_engine','tmpdskfs_engine_kernel'])assert(fs.statSync(m+'/target/debug/lib'+name+'.rlib').size>0);
-    if(test==='pnpm')run('diff','-qr','--no-dereference',t+'/pnp/node_modules/.pnpm',m+'/node_modules/.pnpm');
+    if(test==='pnpm')run('diff','-qr','--no-dereference',work+'/oracle/.pnpm',m+'/node_modules/.pnpm');
     const u=now();
     if(mod||mode==='tmpfs')run('umount',m);
     else fs.rmSync(m+'/node_modules',{force:true,recursive:true});
