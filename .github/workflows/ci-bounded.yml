@@ -1,0 +1,83 @@
+name: ci-bounded
+on:
+  push:
+    branches: [research/ci-bounded]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        rep: [1,2]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: ./
+        id: reference
+        with:
+          mount-point: ${{ runner.temp }}/reference
+          fallback: "false"
+      - name: Keep verified module and build experiments
+        shell: bash
+        run: |
+          test '${{ steps.reference.outputs.module-origin }}' = bundled
+          node .github/tmpdskfs-action/post.js
+          mkdir measures
+          cp "$RUNNER_TEMP"/tmpdskfs-module/*.ko bundled.ko
+          uname -a | tee measures/host
+          target=x86_64-unknown-none
+          if [[ $(uname -m) = aarch64 ]]; then target=aarch64-unknown-none-softfloat; fi
+          rustup target add "$target"
+          if [[ ! -d /lib/modules/$(uname -r)/build ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq "linux-headers-$(uname -r)"
+          fi
+          src=experiments/rust-freestanding/vfs_probe
+          lscpu >> measures/host
+          (sudo perf stat -e cycles,instructions,cache-misses true || true) &> measures/pmu
+          git fetch --depth=1 origin 10fa4256558b26f9528bc6965a2c5fcfa18aca11
+          mkdir rc
+          git archive 10fa4256558b26f9528bc6965a2c5fcfa18aca11 experiments | tar xf - -C rc
+          make -C "rc/$src" RUST_TARGET="$target" >/dev/null
+          cp "rc/$src/rustfs_probe.ko" rc.ko
+          fix=a1fad82a8be37190015c664036495bae7c8bef20
+          git fetch --depth=1 origin "$fix"
+          for v in base bounded; do
+            git restore --source="$fix" -- "$src"
+            if [[ $v == bounded ]]; then bash experiments/io-round/bounded.sh; fi
+            make -C "$src" clean >/dev/null
+            make -C "$src" RUST_TARGET="$target" >/dev/null
+            cp "$src/tmpdskfs.ko" "$v.ko"
+          done
+          sha256sum *.ko >> measures/host
+          size *.ko >> measures/host
+          gcc -Wall -O2 experiments/io-round/packed.c -o phases
+          gcc -Wall -O2 experiments/io-round/tiny.c -o tiny
+          mkdir "$RUNNER_TEMP/project"
+          (
+            cd "$RUNNER_TEMP/project"
+            npm install --cache "$RUNNER_TEMP/cache" --ignore-scripts --no-audit --no-fund eslint@9.17.0 webpack@5.97.1 express@4.21.2 react@19.0.0
+            sha256sum package-lock.json >> "$GITHUB_WORKSPACE/measures/host"
+            tar --format=gnu -cf "$RUNNER_TEMP/npm.tar" node_modules
+            node -v >> "$GITHUB_WORKSPACE/measures/host"
+            npm -v >> "$GITHUB_WORKSPACE/measures/host"
+            npm ci --cache "$RUNNER_TEMP/cache" --offline --ignore-scripts --no-audit --no-fund
+          )
+          export PATH="$(dirname "$(rustup which cargo)"):$PATH"
+          bash experiments/io-round/ci-prepare.sh "$RUNNER_TEMP"
+          sudo bash experiments/io-round/ci-check.sh "$RUNNER_TEMP" | tee measures/check
+          sudo env PATH="$RUNNER_TEMP/tools/node_modules/.bin:$PATH" CI=false node experiments/io-round/ci-work.mjs "$RUNNER_TEMP"
+          sudo bash experiments/io-round/ci-memory.sh "$RUNNER_TEMP" | tee measures/limited
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.runner }}-${{ matrix.rep }}
+          path: measures/
