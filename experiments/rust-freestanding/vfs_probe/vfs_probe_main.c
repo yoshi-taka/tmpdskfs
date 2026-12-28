@@ -2005,13 +2005,13 @@ static void tmpdskfs_submit_work(struct work_struct *work)
 	struct address_space *mapping = m->be->base->f_mapping;
 	u64 end = atomic64_read(&m->submit_end);
 	u64 start = max(m->submitted_end, end - min(end, 8 * TMPDSKFS_WINDOW));
-	int err;
 
-	if (start >= end)
+	if (start >= end || READ_ONCE(m->disposing))
 		return;
-	err = filemap_flush_range(mapping, start, end - 1);
-	if (err)
-		mapping_set_error(mapping, err);
+	/* A failed WB_SYNC_NONE hint is not a failed integrity sync. The
+	 * lower FS records its own writeback errors; never set errors on
+	 * the host superblock for a scheduling or allocation failure. */
+	filemap_flush_range(mapping, start, end - 1);
 	m->submitted_end = end;
 }
 
@@ -2063,8 +2063,8 @@ retry_segment:
 					return (int)cr;
 				/* Trigger on the first write into each new window.
 				 * Exclude the page that is still being packed. */
-				if (m->pipeline && ((doffs[i] - 1) ^
-				    (doffs[i] + n - 1)) >= TMPDSKFS_WINDOW)
+				if (m->pipeline && doffs[i] &&
+				    ((doffs[i] - 1) ^ (doffs[i] + n - 1)) >= TMPDSKFS_WINDOW)
 					*submit = round_down(doffs[i] + n - 1,
 							     TMPDSKFS_WINDOW);
 			}
@@ -2131,10 +2131,16 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
 	for (i = 0; i < b->nr; i++)
 		folio_unlock(b->folios[i]);
 	b->nr = 0;
-	if (submit && wbc->tagged_writepages && !wbc->for_background &&
-	    !wbc->for_kupdate) {
-		atomic64_set(&m->submit_end, submit);
-		queue_work(system_unbound_wq, &m->submit_work);
+	if (submit && !*errp && wbc->tagged_writepages && !wbc->for_background &&
+	    !wbc->for_kupdate && !READ_ONCE(m->disposing)) {
+		s64 prev = atomic64_read(&m->submit_end);
+
+		while (prev < submit) {
+			if (atomic64_try_cmpxchg(&m->submit_end, &prev, submit)) {
+				queue_work(system_unbound_wq, &m->submit_work);
+				break;
+			}
+		}
 	}
 }
 
@@ -3813,7 +3819,7 @@ static void tmpdskfs_put_super(struct super_block *sb)
 		return;
 	/* All upper inodes have been evicted; no new hints can be queued. */
 	if (m->pipeline)
-		cancel_work_sync(&m->submit_work);
+		disable_work_sync(&m->submit_work);
 	if (!m->clone)
 		tmpdskfs_save_checkpoint(m->ctx);
 	if (tmpdskfs_defer_release) {
@@ -3911,7 +3917,7 @@ static int tmpdskfs_drop_inode(struct inode *inode)
 {
 	struct tmpdskfs_mount *m = inode->i_sb->s_fs_info;
 
-	return (m && READ_ONCE(m->disposing)) || inode_generic_drop(inode);
+	return inode_generic_drop(inode) || (m && READ_ONCE(m->disposing));
 }
 
 static const struct super_operations tmpdskfs_super_operations = {

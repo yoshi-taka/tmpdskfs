@@ -213,6 +213,7 @@ tmpdskfs は ext4 より create/rename/unlink/readdir/read/write が速く、tmp
 - clone は共有 checkpoint/base image を読み取り専用で使い、書き込みを private backing に COW で置きます。direct mapping は clone では使わず、base image を変更しません。
 - Action は既存の backing file や checkpoint を削除・truncate しません。非空の mount point や、checkpoint / `reuse-backing` 指定のない非空 backing は拒否して fallback します。logical size は kernel の large-file 上限まで扱い、sparse hole は実 allocation を持ちません。data allocation は base/private の 1 TiB 境界が上限で、境界を超える write は EFBIG / ENOSPC として失敗します。
 - `-o disposable` は一時作業用です。対応モジュールでは最後のアンマウント時に未同期のデータを書き戻さず、メタデータの保存も省きます。利用中の `fsync` は通常どおりです。checkpoint・clone・ブロックデバイスでは無効です。Action がこの指定を使うのは、`source`・`checkpoint`・`reuse-backing: true` の指定がなく、既定の backing を新規作成する場合だけです。旧同梱モジュールはこの指定を無視します。
+- `-o disposable,pipeline` は専用の通常ファイルを backing に使い、展開後に `syncfs` と backing の `fsync` を行う場合の選択肢です。上層の一括書き戻し中に、新たに割り当てた領域が 4 MiB の境界を越えると、別のワーカーが下層の書き戻しを先に始めます。同期の完了条件は変わりません。未同期のまま破棄する作業では不要です。`disposable` が無効なマウントでは働きません。既定は無効で、旧同梱モジュールには含まれません。
 - 物理 disk の上限は host filesystem の空き容量・quota です。容量不足時は ENOSPC または部分書き込みを返し、コミット済みデータを壊しません。
 
 ### 領域回収
