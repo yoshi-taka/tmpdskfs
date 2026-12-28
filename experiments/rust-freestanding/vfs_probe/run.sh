@@ -465,6 +465,57 @@ run_mode() {
 		fail "$label blockdev mmap dmesg"
 	}
 	umount "$LOOPMNT" || fail "$label blockdev mmap umount"
+	for opts in overwrite overwrite,fsync_noop overwrite,large_folios; do
+		mount -t tmpdskfs -o "$opts" "$LOOP" "$LOOPMNT" || fail "$label raw capacity mount"
+		timeout 60 python3 - "$LOOPMNT" "$opts" <<-'PY' || fail "$label raw capacity $opts"
+		import os, sys, errno, mmap
+		os.chdir(sys.argv[1])
+		cap = 256 << 20
+		def free():
+		    st = os.statvfs(".")
+		    assert st.f_blocks * st.f_frsize == cap
+		    return st.f_bavail * st.f_frsize
+		assert free() == cap
+		with open("cancel","w+b",buffering=0) as f:
+		    f.write(b"D"*501)
+		    assert free() == cap-4096
+		    f.truncate(0)
+		    assert free() == cap
+		    f.truncate(2*cap)
+		    f.seek(cap+4096)
+		    f.write(b"Y"*4096)
+		    assert free() == cap-4096
+		os.unlink("cancel")
+		assert free() == cap
+		with open("keep","w+b",buffering=0) as f:
+		    f.truncate(4096)
+		    with mmap.mmap(f.fileno(),4096) as mm:
+		        mm[:] = b"K"*4096
+		    assert free() == cap-4096
+		    os.fsync(f.fileno())
+		with open("fill","w+b",buffering=0) as f:
+		    block = b"A"*(1<<20)
+		    total = 0
+		    for _ in range(260):
+		        try:
+		            n = f.write(block)
+		        except OSError as e:
+		            assert e.errno == errno.ENOSPC, e
+		            break
+		        assert n > 0
+		        total += n
+		    assert total == cap-4096 and free()==0, (total,free())
+		    os.fsync(f.fileno())
+		    assert os.pwrite(f.fileno(), b"B"*4096, 0)==4096
+		    os.fsync(f.fileno())
+		    if "noop" not in sys.argv[2]:
+		        os.posix_fadvise(f.fileno(),0,0,os.POSIX_FADV_DONTNEED)
+		    assert os.pread(f.fileno(),4096,0)==b"B"*4096
+		    assert os.pread(f.fileno(),4096,total-4096)==b"A"*4096
+		assert open("keep","rb").read()==b"K"*4096
+		PY
+		umount "$LOOPMNT" || fail "$label raw capacity umount"
+	done
 	losetup -d "$LOOP" || fail "$label losetup detach"
 	rm -f "$LOOPIMG"
 	# O_DIRECT: aligned I/O succeeds, misaligned offset/length is rejected

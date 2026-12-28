@@ -55,7 +55,10 @@
 #define TMPDSKFS_MAGIC 0x54444653u /* "TDFS" */
 #define TMPDSKFS_IO_SEGS 64
 
-extern bool tmpdskfs_ctx_create(u32 id, bool clone);
+extern bool tmpdskfs_ctx_create(u32 id, bool clone, u64 raw_limit);
+extern s64 tmpdskfs_raw_charge(u32 ctx, u32 h, u64 pos, u64 len, u64 old);
+extern void tmpdskfs_raw_release(u32 ctx, u64 bytes);
+extern u64 tmpdskfs_raw_free(u32 ctx);
 extern void tmpdskfs_ctx_destroy(u32 id);
 extern u32 tmpdskfs_restore(u32 id, const u8 *src, size_t len);
 extern ssize_t tmpdskfs_checkpoint(u32 id, u8 *dst, size_t cap);
@@ -70,7 +73,7 @@ extern s64 tmpdskfs_read_segments(u32 ctx, u32 h, u64 pos, u64 len,
 				u64 *doffs, u64 *lens, u32 max, u32 *count);
 extern s64 tmpdskfs_write_prepare(u32 ctx, u32 h, u64 pos, u64 len,
 				u64 *doffs, u64 *lens, u8 *is_new, u32 max,
-				u32 *count);
+				u32 *count, u64 *credit);
 extern s64 tmpdskfs_write_commit(u32 ctx, u32 h, u64 ino, u64 pos, u64 doff,
 			      u64 len);
 extern s64 tmpdskfs_write_set_size(u32 ctx, u64 ino, u64 size);
@@ -136,6 +139,7 @@ struct tmpdskfs_backend {
 
 /* Mount-private state. The Rust side only knows the numeric context id. */
 struct tmpdskfs_mount {
+	u64 raw_limit;
 	u32 ctx;
 	bool clone;
 	struct tmpdskfs_backend *be;
@@ -785,6 +789,13 @@ static int tmpdskfs_be_open(struct tmpdskfs_mount *m, struct fs_context *fc,
 			err = -EPERM;
 			goto fail;
 		}
+		/* The /dev inode describes a device node, not its capacity. */
+		m->raw_limit = min_t(u64, i_size_read(be->base->f_mapping->host),
+				     TMPDSKFS_BASE_LIMIT - 8);
+		if (!m->raw_limit) {
+			err = -ENOSPC;
+			goto fail;
+		}
 	}
 	if (clone) {
 		be->priv_path = kasprintf(GFP_KERNEL, "%s.priv.%u", fc->source,
@@ -1106,7 +1117,7 @@ static ssize_t tmpdskfs_write_kbuf_direct(struct tmpdskfs_mount *m, u32 ctx,
 
 		cov = tmpdskfs_write_prepare(ctx, h, pos + done, len - done,
 					   doffs, lens, is_new,
-					   TMPDSKFS_IO_SEGS, &cnt);
+					   TMPDSKFS_IO_SEGS, &cnt, NULL);
 		if (cov < 0)
 			return done ? (ssize_t)done : cov;
 		if (!cnt)
@@ -1297,7 +1308,7 @@ static ssize_t tmpdskfs_write_iter_direct(struct kiocb *iocb,
 
 		cov = tmpdskfs_write_prepare(ctx, h, (u64)pos, (u64)left,
 					   doffs, lens, is_new, TMPDSKFS_IO_SEGS,
-					   &cnt);
+					   &cnt, NULL);
 		if (cov < 0) {
 			*err_out = cov;
 			break;
@@ -1808,6 +1819,76 @@ static const struct vm_operations_struct tmpdskfs_direct_vm_ops = {
 	.page_mkwrite = tmpdskfs_direct_page_mkwrite,
 };
 
+/* A dirty raw folio owns a byte credit, never a backing offset. Keep the
+ * charged prefix as well: a later sparse extension need not write zeros
+ * past the original EOF. Both fields fit in one word on our 64-bit targets.
+ * All private changes are made with the folio locked. */
+static int tmpdskfs_raw_reserve(struct folio *folio, size_t len)
+{
+	struct inode *inode = folio->mapping->host;
+	unsigned long old = (unsigned long)folio_get_private(folio);
+	s64 credit;
+	void *value;
+
+	if (len <= lower_32_bits(old))
+		return 0;
+	credit = tmpdskfs_raw_charge(tmpdskfs_ctx(inode->i_sb),
+				    tmpdskfs_handle(inode), folio_pos(folio),
+				    len, upper_32_bits(old));
+	if (credit < 0)
+		return credit;
+	value = (void *)(unsigned long)(((u64)credit << 32) | len);
+	if (old)
+		folio_change_private(folio, value);
+	else
+		folio_attach_private(folio, value);
+	return 0;
+}
+
+static void tmpdskfs_invalidate_folio(struct folio *folio, size_t offset,
+				      size_t length)
+{
+	if (!offset && length == folio_size(folio) && folio_test_private(folio)) {
+		unsigned long v = (unsigned long)folio_detach_private(folio);
+
+		tmpdskfs_raw_release(tmpdskfs_ctx(folio->mapping->host->i_sb),
+				     upper_32_bits(v));
+	}
+}
+
+static vm_fault_t tmpdskfs_raw_mkwrite(struct vm_fault *vmf)
+{
+	struct file *file = vmf->vma->vm_file;
+	struct inode *inode = file_inode(file);
+	struct folio *folio = page_folio(vmf->page);
+	vm_fault_t ret = VM_FAULT_LOCKED;
+	loff_t size;
+
+	sb_start_pagefault(inode->i_sb);
+	file_update_time(file);
+	folio_lock(folio);
+	size = i_size_read(inode);
+	if (folio->mapping != inode->i_mapping || folio_pos(folio) >= size) {
+		ret = VM_FAULT_NOPAGE;
+	} else if (tmpdskfs_raw_reserve(folio, min_t(size_t, folio_size(folio),
+						    size - folio_pos(folio)))) {
+		ret = VM_FAULT_SIGBUS;
+	} else {
+		folio_mark_dirty(folio);
+		folio_wait_stable(folio);
+	}
+	if (ret != VM_FAULT_LOCKED)
+		folio_unlock(folio);
+	sb_end_pagefault(inode->i_sb);
+	return ret;
+}
+
+static const struct vm_operations_struct tmpdskfs_raw_vm_ops = {
+	.fault = filemap_fault,
+	.map_pages = filemap_map_pages,
+	.page_mkwrite = tmpdskfs_raw_mkwrite,
+};
+
 static int tmpdskfs_mmap(struct file *file, struct vm_area_struct *vma)
 {
 	struct inode *inode = file_inode(file);
@@ -1833,6 +1914,13 @@ static int tmpdskfs_mmap(struct file *file, struct vm_area_struct *vma)
 			vma->vm_ops = &tmpdskfs_direct_vm_ops;
 			return 0;
 		}
+	}
+	if (m && m->raw_limit && S_ISREG(inode->i_mode)) {
+		int err = generic_file_mmap(file, vma);
+
+		if (!err)
+			vma->vm_ops = &tmpdskfs_raw_vm_ops;
+		return err;
 	}
 	return generic_file_mmap(file, vma);
 }
@@ -1939,11 +2027,16 @@ static int tmpdskfs_write_begin(const struct kiocb *iocb, struct address_space *
 			       void **fsdata)
 {
 	struct folio *folio;
+	struct tmpdskfs_mount *m = mapping->host->i_sb->s_fs_info;
+	unsigned int order_len = len;
 	int err;
 
 	(void)iocb;
+	if (m->raw_limit && len > PAGE_SIZE &&
+	    tmpdskfs_raw_free(m->ctx) < len)
+		order_len = PAGE_SIZE;
 	folio = __filemap_get_folio(mapping, pos >> PAGE_SHIFT,
-				    FGP_WRITEBEGIN | fgf_set_order(len),
+				    FGP_WRITEBEGIN | fgf_set_order(order_len),
 				    mapping_gfp_mask(mapping));
 	if (IS_ERR(folio))
 		return PTR_ERR(folio);
@@ -1952,6 +2045,18 @@ static int tmpdskfs_write_begin(const struct kiocb *iocb, struct address_space *
 	 * Leave it !uptodate until write_end sees a complete copy. */
 	if (!folio_test_uptodate(folio) && !tmpdskfs_skip_fill(folio, pos, len)) {
 		err = tmpdskfs_folio_fill(folio);
+		if (err) {
+			folio_unlock(folio);
+			folio_put(folio);
+			return err;
+		}
+	}
+	if (m->raw_limit) {
+		loff_t start = folio_pos(folio);
+		loff_t end = max_t(loff_t, pos + len, i_size_read(mapping->host));
+
+		err = tmpdskfs_raw_reserve(folio, min_t(size_t, end - start,
+						       folio_size(folio)));
 		if (err) {
 			folio_unlock(folio);
 			folio_put(folio);
@@ -1972,6 +2077,9 @@ static int tmpdskfs_write_end(const struct kiocb *iocb, struct address_space *ma
 
 	(void)iocb;
 	(void)fsdata;
+	if (folio_test_private(folio) && !folio_test_dirty(folio) &&
+	    (!copied || (!folio_test_uptodate(folio) && copied != len)))
+		tmpdskfs_invalidate_folio(folio, 0, folio_size(folio));
 	if (!folio_test_uptodate(folio)) {
 		/* generic_perform_write reverts the iterator and retries with
 		 * the copied prefix. The retry must preserve the old suffix. */
@@ -2023,7 +2131,7 @@ static void tmpdskfs_submit_work(struct work_struct *work)
 static int tmpdskfs_write_range_direct(struct tmpdskfs_mount *m, u32 ctx,
 				      u32 h, u64 ino, u64 pos,
 				      struct iov_iter *from, size_t *written,
-				      u64 *submit)
+				      u64 *submit, u64 *credit)
 {
 	size_t len = iov_iter_count(from);
 	size_t done = 0;
@@ -2036,7 +2144,7 @@ static int tmpdskfs_write_range_direct(struct tmpdskfs_mount *m, u32 ctx,
 
 		cov = tmpdskfs_write_prepare(ctx, h, pos + done, len - done,
 					   doffs, lens, is_new,
-					   TMPDSKFS_IO_SEGS, &cnt);
+					   TMPDSKFS_IO_SEGS, &cnt, credit);
 		if (cov < 0)
 			return (int)cov;
 		if (!cnt)
@@ -2098,7 +2206,7 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
 	struct bio_vec bvec[TMPDSKFS_WP_BATCH];
 	struct iov_iter iter;
 	size_t total = 0, done = 0, written = 0;
-	u64 submit = 0;
+	u64 submit = 0, credit = 0;
 	int err;
 	unsigned int i;
 
@@ -2107,12 +2215,19 @@ static void tmpdskfs_wp_flush(struct tmpdskfs_wp_batch *b,
 	for (i = 0; i < b->nr; i++) {
 		bvec_set_folio(&bvec[i], b->folios[i], b->lens[i], 0);
 		total += b->lens[i];
+		if (folio_test_private(b->folios[i])) {
+			unsigned long v = (unsigned long)folio_detach_private(b->folios[i]);
+
+			credit += upper_32_bits(v);
+		}
 		folio_start_writeback(b->folios[i]);
 	}
 	iov_iter_bvec(&iter, ITER_SOURCE, bvec, b->nr, total);
 	/* Keep ENOSPC and other errors even after committing a prefix. */
 	err = tmpdskfs_write_range_direct(m, ctx, h, ino, b->start, &iter,
-					 &written, &submit);
+					 &written, &submit, &credit);
+	if (credit)
+		tmpdskfs_raw_release(ctx, credit);
 	if (err) {
 		/* Flusher callbacks have no caller to consume their return value.
 		 * Publish before ending writeback so syncfs and open file
@@ -2182,11 +2297,14 @@ static int tmpdskfs_writepages_common(struct address_space *mapping,
 
 		if (!folio_test_uptodate(folio) || pos >= isize) {
 			/* Whole folio past EOF: never file data. */
+			tmpdskfs_invalidate_folio(folio, 0, folio_size(folio));
 			folio_unlock(folio);
 			continue;
 		}
 		if ((u64)len > (u64)(isize - pos))
 			len = isize - pos;
+		if (folio_test_private(folio))
+			len = min_t(size_t, len, lower_32_bits((unsigned long)folio_get_private(folio)));
 		if (READ_ONCE(tmpdskfs_stats_enabled)) {
 			atomic64_inc(&tmpdskfs_stat_mmap_wp_folios);
 			atomic64_add(len, &tmpdskfs_stat_mmap_wp_bytes);
@@ -2240,8 +2358,9 @@ static const struct address_space_operations tmpdskfs_aops = {
 	.write_end = tmpdskfs_write_end,
 	.dirty_folio = filemap_dirty_folio,
 	.writepages = tmpdskfs_writepages,
+	.invalidate_folio = tmpdskfs_invalidate_folio,
 #ifdef CONFIG_MIGRATION
-	/* Plain data folios with no private state; compaction needs this. */
+	/* filemap migration transfers the raw reservation with its folio. */
 	.migrate_folio = filemap_migrate_folio,
 #endif
 	/* O_DIRECT open support; the iter paths do the real work. */
@@ -3466,7 +3585,7 @@ static int tmpdskfs_tar_file(u32 ctx, const char *path, u32 mode, u64 size,
 		/* A newly created handle has no extents. No other writer is
 		 * visible. At most seven padding bytes separate packed runs. */
 		r = tmpdskfs_write_prepare(ctx, h, 0, size, &off, &len, &fresh,
-					   1, &count);
+					   1, &count, NULL);
 		if (r < 0)
 			return (int)r;
 		if (count != 1 || !fresh || len != size)
@@ -3891,7 +4010,11 @@ static int tmpdskfs_statfs(struct dentry *dentry, struct kstatfs *buf)
 	buf->f_type = sb->s_magic;
 	buf->f_bsize = sb->s_blocksize;
 	buf->f_frsize = sb->s_blocksize;
-	if ((unsigned long)st.f_bsize == sb->s_blocksize) {
+	if (m->raw_limit) {
+		buf->f_blocks = m->raw_limit >> PAGE_SHIFT;
+		buf->f_bfree = tmpdskfs_raw_free(m->ctx) >> PAGE_SHIFT;
+		buf->f_bavail = buf->f_bfree;
+	} else if ((unsigned long)st.f_bsize == sb->s_blocksize) {
 		buf->f_blocks = st.f_blocks;
 		buf->f_bfree = st.f_bfree;
 		buf->f_bavail = st.f_bavail;
@@ -4012,7 +4135,7 @@ static int tmpdskfs_fill_super(struct super_block *sb, struct fs_context *fc)
 		goto fail_backend;
 	}
 
-	if (!tmpdskfs_ctx_create(m->ctx, clone)) {
+	if (!tmpdskfs_ctx_create(m->ctx, clone, m->raw_limit)) {
 		err = -ENOMEM;
 		goto fail_ctx;
 	}

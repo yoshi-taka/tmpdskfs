@@ -511,6 +511,9 @@ struct Ctx {
     meta_live: u32,
     ns: Ns,
     data_next: u64,
+    // Zero limit denotes a growable backing. Pending bytes have no offset.
+    raw_limit: u64,
+    raw_pending: u64,
     clone: bool,
 }
 
@@ -596,19 +599,29 @@ fn ns_of(id: u32) -> Option<&'static mut Ns> {
 /// page alignment for whole pages and long runs (direct mmap), and for
 /// reclaimable runs when last-unlink hole punching is enabled. Unaligned
 /// mappings already use the VFS folio path; no new on-disk state.
-fn dense_alloc(id: u32, len: u64) -> Option<u64> {
+fn dense_alloc(id: u32, len: u64, credit: &mut u64) -> Option<u64> {
     let len = len.checked_add(7)? & !7;
     let clone = clone_of(id);
     let align = PAGE_SIZE as u64;
     unsafe {
         let p = ctx_field!(id, data_next)?;
         let mut off = *p;
-        if len >= align && (len >= 64 * 1024 || len & (align - 1) == 0 || kfs_punch_enabled()) {
+        let limit = *ctx_field!(id, raw_limit)?;
+        if limit == 0 && len >= align && (len >= 64 * 1024 || len & (align - 1) == 0 || kfs_punch_enabled()) {
             off = off.checked_add(align - 1)? & !(align - 1);
         }
         let end = off.checked_add(len)?;
         if !clone && end >= BASE_LIMIT {
             return None;
+        }
+        if limit != 0 {
+            let pending = ctx_field!(id, raw_pending)?;
+            let used = len.min(*credit);
+            if end.checked_add((*pending).checked_sub(used)?)? > limit {
+                return None;
+            }
+            *pending -= used;
+            *credit -= used;
         }
         *p = end;
         Some(if clone { BASE_LIMIT + off } else { off })
@@ -1243,7 +1256,7 @@ pub extern "C" fn tmpdskfs_ns_readdir(
 
 /// Create the engine state for context `id`.
 #[no_mangle]
-pub extern "C" fn tmpdskfs_ctx_create(id: u32, clone: bool) -> bool {
+pub extern "C" fn tmpdskfs_ctx_create(id: u32, clone: bool, raw_limit: u64) -> bool {
     let _g = Guard::new(id);
     if ctx_base(id).is_some() {
         return false;
@@ -1265,6 +1278,8 @@ pub extern "C" fn tmpdskfs_ctx_create(id: u32, clone: bool) -> bool {
         core::ptr::addr_of_mut!((*c).meta_live).write(0);
         core::ptr::addr_of_mut!((*c).ns).write(ns);
         core::ptr::addr_of_mut!((*c).data_next).write(0);
+        core::ptr::addr_of_mut!((*c).raw_limit).write(raw_limit);
+        core::ptr::addr_of_mut!((*c).raw_pending).write(0);
         core::ptr::addr_of_mut!((*c).clone).write(clone);
         CTX_USED[id as usize] = true;
     }
@@ -2139,6 +2154,56 @@ pub extern "C" fn tmpdskfs_read_segments(
     total as i64
 }
 
+// Charge only the holes writeback will fill, including dense packing padding.
+// The folio lock serializes changes to this particular reservation. The same
+// context lock protects the sum, allocation cursor and direct writes.
+#[no_mangle]
+pub extern "C" fn tmpdskfs_raw_charge(ctx: u32, h: u32, pos: u64, len: u64, old: u64) -> i64 {
+    let _g = Guard::new(ctx);
+    let Some(files) = files_of(ctx) else { return -5 };
+    let Some(fd) = files.get(h as usize) else { return -5 };
+    let mut need = 0;
+    for s in fd.map.segments_ctx(pos, len, &ctx) {
+        if s.doff.is_none() {
+            need += (s.len + 7) & !7;
+        }
+    }
+    if need <= old {
+        return old as i64;
+    }
+    unsafe {
+        let Some(limit) = ctx_field!(ctx, raw_limit) else { return -5 };
+        let Some(next) = ctx_field!(ctx, data_next) else { return -5 };
+        let Some(pending) = ctx_field!(ctx, raw_pending) else { return -5 };
+        if need - old > (*limit).saturating_sub(*next + *pending) {
+            return -28;
+        }
+        *pending += need - old;
+    }
+    need as i64
+}
+
+#[no_mangle]
+pub extern "C" fn tmpdskfs_raw_release(ctx: u32, bytes: u64) {
+    let _g = Guard::new(ctx);
+    unsafe {
+        if let Some(p) = ctx_field!(ctx, raw_pending) {
+            *p -= bytes;
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn tmpdskfs_raw_free(ctx: u32) -> u64 {
+    let _g = Guard::new(ctx);
+    unsafe {
+        let Some(limit) = ctx_field!(ctx, raw_limit) else { return 0 };
+        let Some(next) = ctx_field!(ctx, data_next) else { return 0 };
+        let Some(pending) = ctx_field!(ctx, raw_pending) else { return 0 };
+        (*limit).saturating_sub(*next + *pending)
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn tmpdskfs_write_prepare(
     ctx: u32,
@@ -2150,6 +2215,7 @@ pub extern "C" fn tmpdskfs_write_prepare(
     is_new: *mut u8,
     max: u32,
     count: *mut u32,
+    credit: *mut u64,
 ) -> i64 {
     let _g = Guard::new(ctx);
     unsafe { kfs_stat_extent() };
@@ -2157,6 +2223,9 @@ pub extern "C" fn tmpdskfs_write_prepare(
         return -22;
     }
     let Some(end) = pos.checked_add(len) else { return -75 };
+    let raw = unsafe { ctx_field!(ctx, raw_limit).is_some_and(|p| *p != 0) };
+    let mut zero = 0;
+    let remaining = unsafe { credit.as_mut() }.unwrap_or(&mut zero);
     let mut off = pos;
     let mut i = 0u32;
     let mut covered = 0u64;
@@ -2179,7 +2248,9 @@ pub extern "C" fn tmpdskfs_write_prepare(
         if gap == 0 {
             return -5;
         }
-        if let Some((d, l)) = direct_write_prepare(ctx, h, off, end) {
+        // A raw device cannot promise zero-filled sparse growth beyond
+        // the bytes written or spend another dirty folio's reservation.
+        if let Some((d, l)) = if raw { None } else { direct_write_prepare(ctx, h, off, end) } {
             debug_assert!(l > 0 && l <= gap);
             unsafe {
                 doffs.add(i as usize).write(d);
@@ -2193,8 +2264,11 @@ pub extern "C" fn tmpdskfs_write_prepare(
             i += 1;
             continue;
         }
-        let Some(d) = dense_alloc(ctx, gap) else {
-            return -12;
+        let Some(d) = dense_alloc(ctx, gap, remaining) else {
+            if raw && i != 0 {
+                break;
+            }
+            return if raw { -28 } else { -12 };
         };
         unsafe {
             doffs.add(i as usize).write(d);
