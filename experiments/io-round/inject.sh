@@ -4,7 +4,13 @@ cat experiments/io-round/many.rs >> "${src%/*}/vfs_probe_rust.rs"
 if [[ $1 == tiny ]]; then
   git apply experiments/io-round/revise.patch
   sed -i '
-    /^struct tmpdskfs_mount {$/a\	struct page *pool; size_t remaining; spinlock_t pool_lock;
+    /^struct tmpdskfs_mount {$/a\	struct page *pool; size_t remaining; spinlock_t pool_lock; struct inode **pending; unsigned int count; spinlock_t pending_lock; struct mutex drain_lock;
+    /tmpdskfs_ns_set_size(tmpdskfs_ctx(inode->i_sb), inode->i_ino, left);/{n;s/mark_inode_dirty(inode);/note_tiny(inode);/;}
+    /iocb->ki_pos += left;/{n;s/mark_inode_dirty(inode);/if (!quiet) mark_inode_dirty(inode);/;}
+    /mutex_init(&m->direct_lock);/a\	spin_lock_init(\&m->pending_lock); mutex_init(\&m->drain_lock); if (indexed) m->pending = kvcalloc(SLOTS, sizeof(struct inode *), GFP_KERNEL_ACCOUNT);
+    /kfree(m);/i\	kvfree(m->pending);
+    /^static const struct super_operations tmpdskfs_super_operations = {/a\	.sync_fs = drain_sync,
+    /kill_anon_super(sb);/i\	if (sb->s_root \&\& m \&\& m->pending) drain_pending(sb);
     /mutex_init(&m->direct_lock);/a\	spin_lock_init(\&m->pool_lock);
     /kfree(m);/i\	if (m->pool) put_page(m->pool);
     /module_param(page_bytes, bool, 0444);/a#include "../../io-round/arena.h"

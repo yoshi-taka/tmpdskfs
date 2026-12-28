@@ -4,6 +4,14 @@
 #define SNAP 16384
 #define GROUP 256
 #define CAP 65536
+#ifndef TINY_PACK
+#define lean false
+#endif
+static unsigned long scan_ns, collect_ns, put_ns, alloc_ns;
+module_param(scan_ns, ulong, 0444);
+module_param(collect_ns, ulong, 0444);
+module_param(put_ns, ulong, 0444);
+module_param(alloc_ns, ulong, 0444);
 struct piece { u32 h, len, at; int rc; };
 extern s64 pack_reserve(u32, const struct piece *, size_t);
 extern void pack_commit(u32, struct piece *, size_t, u64, size_t);
@@ -89,7 +97,8 @@ finish:
 			filemap_invalidate_unlock(map);
 		}
 #endif
-		inode_unlock(in);
+		if (!lean)
+			inode_unlock(in);
 	}
 	p->nr = p->used = 0;
 	return err == -EAGAIN ? 0 : err;
@@ -106,7 +115,7 @@ static int collect_one(struct tmpdskfs_mount *m, struct pack *p, struct inode *i
 	size_t size, at;
 	int err = 0;
 	s64 r;
-	if (!inode_trylock(in))
+	if (!lean && !inode_trylock(in))
 		return 0;
 	size = i_size_read(in);
 	if (!in->i_nlink || !size || size > PAGE_SIZE || (many && size > 4088) || mapping_mapped(map))
@@ -116,11 +125,13 @@ static int collect_one(struct tmpdskfs_mount *m, struct pack *p, struct inode *i
 		if (!down_write_trylock(&map->invalidate_lock))
 			goto skip;
 		src = map->i_private_data;
-		if (!src)
+		if (!src || size != i_size_read(in))
 			goto release;
 	} else
 #endif
 	{
+		if (lean)
+			goto skip;
 		f = __filemap_get_folio(map, 0, FGP_LOCK | FGP_NOWAIT, 0);
 		if (IS_ERR(f))
 			goto skip;
@@ -165,25 +176,37 @@ release:
 	} else
 		filemap_invalidate_unlock(map);
 skip:
-	inode_unlock(in);
+	if (!lean)
+		inode_unlock(in);
 	return err;
 }
 
-static long pack_pass(struct file *file, unsigned int cmd, unsigned long arg)
+static int do_pass(struct super_block *sb, bool queue)
 {
-	struct super_block *sb = file_inode(file)->i_sb;
 	struct tmpdskfs_mount *m = sb->s_fs_info;
 	struct inode *in, **list;
 	struct pack *p;
 	int i, nr = 0, err = 0;
-	if (cmd != 0xB701 || !capable(CAP_SYS_ADMIN) || m->clone || tmpdskfs_ckpt)
-		return -ENOTTY;
+	u64 t = ktime_get_ns();
 	p = kvzalloc(sizeof(*p), GFP_KERNEL_ACCOUNT);
 	list = kvmalloc_array(SNAP, sizeof(*list), GFP_KERNEL_ACCOUNT);
 	if (!p || !list) {
 		err = -ENOMEM;
 		goto out;
 	}
+	if (tmpdskfs_stats_enabled)
+		alloc_ns += ktime_get_ns() - t;
+	t = ktime_get_ns();
+#ifdef TINY_PACK
+	if (queue) {
+		spin_lock(&m->pending_lock);
+		nr = m->count;
+		memcpy(list, m->pending, nr * sizeof(*list));
+		m->count = 0;
+		spin_unlock(&m->pending_lock);
+	} else
+#endif
+	{
 	spin_lock(&sb->s_inode_list_lock);
 	list_for_each_entry(in, &sb->s_inodes, i_sb_list) {
 		if (S_ISREG(in->i_mode) && i_size_read(in) <= PAGE_SIZE &&
@@ -194,14 +217,72 @@ static long pack_pass(struct file *file, unsigned int cmd, unsigned long arg)
 		}
 	}
 	spin_unlock(&sb->s_inode_list_lock);
-	for (i = nr - 1; i >= 0 && !err; i--)
-		err = collect_one(m, p, list[i]);
+	}
+	if (tmpdskfs_stats_enabled)
+		scan_ns += ktime_get_ns() - t;
+	t = ktime_get_ns();
+	for (i = 0; i < nr && !err; i++)
+		err = collect_one(m, p, list[queue ? i : nr - i - 1]);
 	if (!err)
 		err = drain_pack(m, p);
-	for (i = 0; i < nr; i++)
+	if (tmpdskfs_stats_enabled)
+		collect_ns += ktime_get_ns() - t;
+	t = ktime_get_ns();
+	for (i = 0; i < nr; i++) {
+		if (queue && list[i]->i_nlink &&
+		    READ_ONCE(list[i]->i_mapping->i_private_data))
+			mark_inode_dirty(list[i]);
 		iput(list[i]);
+	}
+	if (tmpdskfs_stats_enabled)
+		put_ns += ktime_get_ns() - t;
 out:
 	kvfree(list);
 	kvfree(p);
 	return err;
+}
+
+#ifdef TINY_PACK
+static int drain_pending(struct super_block *sb)
+{
+	struct tmpdskfs_mount *m = sb->s_fs_info;
+	int err = 0;
+	mutex_lock(&m->drain_lock);
+	if (READ_ONCE(m->count))
+		err = do_pass(sb, true);
+	if (err == -ENOMEM) {
+		for (;;) {
+			struct inode *in;
+			spin_lock(&m->pending_lock);
+			in = m->count ? m->pending[--m->count] : NULL;
+			spin_unlock(&m->pending_lock);
+			if (!in)
+				break;
+			if (in->i_nlink)
+				mark_inode_dirty(in);
+			iput(in);
+		}
+	}
+	mutex_unlock(&m->drain_lock);
+	return err;
+}
+static int drain_sync(struct super_block *sb, int wait)
+{
+	struct tmpdskfs_mount *m = sb->s_fs_info;
+	if (!m || !m->pending || !wait)
+		return 0;
+	return drain_pending(sb);
+}
+#endif
+static long pack_pass(struct file *file, unsigned int cmd, unsigned long arg)
+{
+	struct super_block *sb = file_inode(file)->i_sb;
+	struct tmpdskfs_mount *m = sb->s_fs_info;
+	if (cmd != 0xB701 || !capable(CAP_SYS_ADMIN) || m->clone || tmpdskfs_ckpt)
+		return -ENOTTY;
+#ifdef TINY_PACK
+	if (m->pending)
+		return drain_pending(sb);
+#endif
+	return do_pass(sb, false);
 }
