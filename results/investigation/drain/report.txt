@@ -1,0 +1,410 @@
+allocation-failure ubuntu-24.04-1 churn auto 1 false 8192 0
+allocation-failure ubuntu-24.04-1 churn auto 2 false 4096 0
+allocation-failure ubuntu-24.04-1 churn auto 3 false 4096 0
+allocation-failure ubuntu-24.04-1 churn auto 4 false 4096 0
+allocation-failure ubuntu-24.04-1 churn auto 5 false 8192 0
+allocation-failure ubuntu-24.04-1 churn auto 5 true 4096 0
+allocation-failure ubuntu-24.04-2 churn auto 1 false 4096 0
+allocation-failure ubuntu-24.04-2 churn auto 2 false 4096 0
+allocation-failure ubuntu-24.04-2 churn auto 3 false 8192 0
+allocation-failure ubuntu-24.04-2 churn auto 4 false 8192 0
+allocation-failure ubuntu-24.04-2 churn auto 5 false 8192 0
+allocation-failure ubuntu-24.04-2 half auto 5 true 2527232 2523136
+allocation-failure ubuntu-24.04-2 churn auto 5 true 8192 0
+allocation-failure ubuntu-24.04-3 churn auto 1 false 4096 0
+allocation-failure ubuntu-24.04-3 churn auto 2 false 4096 0
+allocation-failure ubuntu-24.04-3 churn auto 3 false 8192 0
+allocation-failure ubuntu-24.04-3 churn auto 4 false 4096 0
+allocation-failure ubuntu-24.04-3 churn auto 5 false 4096 0
+allocation-failure ubuntu-24.04-3 churn auto 5 true 4096 0
+allocation-failure ubuntu-24.04-4 churn auto 1 false 12288 0
+allocation-failure ubuntu-24.04-4 half auto 1 false 2527232 2523136
+allocation-failure ubuntu-24.04-4 half auto 2 false 2527232 2523136
+allocation-failure ubuntu-24.04-4 churn auto 2 false 16384 0
+allocation-failure ubuntu-24.04-4 half auto 3 false 2527232 2523136
+allocation-failure ubuntu-24.04-4 churn auto 3 false 12288 0
+allocation-failure ubuntu-24.04-4 churn auto 4 false 12288 0
+allocation-failure ubuntu-24.04-4 half auto 4 false 2527232 2523136
+allocation-failure ubuntu-24.04-4 churn auto 5 false 12288 0
+allocation-failure ubuntu-24.04-4 half auto 5 false 2527232 2523136
+allocation-failure ubuntu-24.04-4 half auto 5 true 2527232 2523136
+allocation-failure ubuntu-24.04-4 churn auto 5 true 12288 0
+ubuntu-24.04
+501 base total=72.0938 create=42.7259 unlink=0.0023 pack=0.0018 syncfs=17.4228 backing=7.0747 alloc=5042176 calls=10000/10000/10000/10000
+501 shared total=55.6511 create=30.9197 unlink=0.002 pack=4.22 syncfs=2.8326 backing=6.2564 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0331 scan_ms=0.6976 collect_ms=3.3601 put_ms=0.1427
+delta 501 shared base -30.9175 20 -34.0806/-28.572/-34.5789/-30.5472 total=-23.2542 create=-11.7779 unlink=-0.0001 pack=4.218 syncfs=-14.5188 backing=-0.2312
+501 index total=57.5149 create=31.6386 unlink=0.002 pack=3.7932 syncfs=3.0366 backing=8.0411 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0337 scan_ms=0.0048 collect_ms=3.4525 put_ms=0.2456
+delta 501 index shared 1.4479 7 5.0399/1.7767/-5.8868/1.0996 total=0.9757 create=0.2839 unlink=0 pack=-0.4569 syncfs=0.1569 backing=0.1874
+501 lean total=54.946 create=31.8537 unlink=0.0021 pack=3.6405 syncfs=3.1284 backing=9.3229 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.03 scan_ms=0.0042 collect_ms=3.3626 put_ms=0.2566
+delta 501 lean index -0.4056 11 -10.572/-1.8826/16.2663/-0.6727 total=-0.3201 create=0.0546 unlink=0.0001 pack=-0.1289 syncfs=0.0345 backing=0.0872
+501 quiet total=51.6595 create=30.5102 unlink=0.002 pack=3.7127 syncfs=0.058 backing=8.0452 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0264 scan_ms=0.0047 collect_ms=3.4116 put_ms=0.233
+delta 501 quiet index -8.1079 15 -8.1205/-7.4208/0.5098/-8.9495 total=-4.4852 create=-1.1562 unlink=0 pack=-0.0454 syncfs=-2.9661 backing=0.0202
+501 fast total=50.0551 create=31.1423 unlink=0.0018 pack=3.6313 syncfs=0.0531 backing=6.6068 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0288 scan_ms=0.0038 collect_ms=3.2984 put_ms=0.2367
+delta 501 fast quiet 1.3183 9 -6.2469/3.2018/0.7812/-0.5941 total=0.5607 create=0.0442 unlink=-0.0001 pack=-0.0792 syncfs=-0.0015 backing=0.6231
+delta 501 fast lean -7.2315 16 -8.065/-1.9522/-14.7547/-6.6284 total=-4.9027 create=-1.0341 unlink=-0.0002 pack=0.0427 syncfs=-3.0246 backing=-0.047
+delta 501 fast shared -5.0699 16 -3.779/-2.7591/-4.6681/-9.2804 total=-3.4625 create=-0.7302 unlink=-0.0002 pack=-0.5208 syncfs=-2.744 backing=0.3572
+501 auto total=52.6305 create=30.7875 unlink=0.0021 pack=0.0016 syncfs=3.815 backing=9.2431 alloc=5042176 calls=88/84/80/106 members=9989/9993/9997/9971 groups=77/77/77/77 alloc_ms=0.0318 scan_ms=0.0043 collect_ms=3.2713 put_ms=0.2427
+delta 501 auto fast 1.4258 8 10.3901/0.4895/10.5635/-1.6611 total=0.6497 create=-0.0248 unlink=0.0003 pack=-3.6295 syncfs=3.7668 backing=0.7335
+delta 501 auto shared -5.7927 12 1.5835/-4.4651/-7.5052/-14.7299 total=-2.8306 create=-0.6541 unlink=0.0001 pack=-4.218 syncfs=0.9082 backing=1.4796
+delta 501 auto base -34.1876 19 -33.1007/-32.6001/-34.2438/-39.2164 total=-24.9542 create=-12.2098 unlink=0 pack=0 syncfs=-13.5591 backing=0.7309
+delta 501 auto bundled 2.8134 8 8.7467/9.3238/2.2909/-4.512 total=1.094 create=-3.4971 unlink=0.0001 pack=-0.0001 syncfs=3.8115 backing=0.7673
+501 bundled total=49.7835 create=33.9602 unlink=0.0021 pack=0.0017 syncfs=0.0031 backing=9.1778 alloc=5042176
+501 rc total=51.2688 create=33.6243 unlink=0.002 pack=0.0016 syncfs=0.003 backing=7.3427 alloc=5042176
+501 ext4 total=296.7075 create=108.8475 unlink=0.0024 pack=0.0021 syncfs=170.6095 backing=0.0002
+501 tmpfs total=42.8631 create=42.8565 unlink=0.0021 pack=0.0016 syncfs=0.0025 backing=0
+half base total=70.0022 create=43.0835 unlink=13.3531 pack=0.0022 syncfs=8.9782 backing=1.5697 alloc=2523136 calls=5000/5000/5000/5000
+half shared total=47.5189 create=30.8013 unlink=10.0569 pack=2.2199 syncfs=1.4239 backing=1.2854 alloc=2523136 calls=39/39/39/39 members=5000/5000/5000/5000 groups=39/39/39/39 alloc_ms=0.0335 scan_ms=0.3752 collect_ms=1.8389 put_ms=0.0852
+delta half shared base -29.1391 20 -30.2/-27.5943/-29.4602/-27.0464 total=-20.1617 create=-11.8562 unlink=-3.6384 pack=2.2181 syncfs=-7.4436 backing=-0.1844
+half index total=52.4547 create=31.9627 unlink=6.2167 pack=6.2976 syncfs=1.5899 backing=1.4443 alloc=2523136 calls=39/39/39/39 members=5000/5000/5000/5000 groups=39/39/39/39 alloc_ms=0.0326 scan_ms=0.0055 collect_ms=1.9442 put_ms=4.4624
+delta half index shared -2.2648 12 3.9154/-3.5743/-3.2583/-3.1611 total=-1.3799 create=0.4673 unlink=-3.9092 pack=3.9781 syncfs=0.042 backing=0.0368
+half lean total=52.742 create=32.115 unlink=6.1216 pack=6.1378 syncfs=1.5433 backing=1.3397 alloc=2523136 calls=39/39/39/39 members=5000/5000/5000/5000 groups=39/39/39/39 alloc_ms=0.0311 scan_ms=0.004 collect_ms=1.7018 put_ms=4.2793
+delta half lean index -0.5935 14 -3.2976/-0.4582/-1.094/-0.3359 total=-0.3984 create=-0.1335 unlink=-0.0272 pack=-0.2284 syncfs=0.0016 backing=-0.0541
+half quiet total=45.9312 create=30.2868 unlink=6.0942 pack=5.9933 syncfs=0.0469 backing=1.3453 alloc=2523136 calls=39/39/39/39 members=5000/5000/5000/5000 groups=39/39/39/39 alloc_ms=0.0279 scan_ms=0.0045 collect_ms=1.8983 put_ms=3.9291
+delta half quiet index -5.0915 16 -7.4767/-5.1075/-3.0555/-5.0755 total=-3.5107 create=-1.1579 unlink=-0.0557 pack=-0.3977 syncfs=-1.5324 backing=-0.0431
+half fast total=45.2596 create=30.6871 unlink=6.1348 pack=5.8529 syncfs=0.0505 backing=1.2221 alloc=2523136 calls=39/39/39/39 members=5000/5000/5000/5000 groups=39/39/39/39 alloc_ms=0.0294 scan_ms=0.0043 collect_ms=1.6778 put_ms=3.8936
+delta half fast quiet -1.0502 13 -0.5937/-6.049/-0.885/-0.432 total=-0.5206 create=-0.1287 unlink=0.0089 pack=-0.1864 syncfs=0.0013 backing=-0.0058
+delta half fast lean -6.839 19 -5.5638/-10.6279/-7.25/-6.1766 total=-3.7987 create=-1.3336 unlink=-0.007 pack=-0.2274 syncfs=-1.4923 backing=-0.0322
+delta half fast shared -6.3965 20 -4.5539/-6.8306/-5.9623/-7.8854 total=-3.2773 create=-0.873 unlink=-3.8757 pack=3.5055 syncfs=-1.377 backing=-0.0553
+half auto total=47.9562 create=30.7075 unlink=6.2315 pack=0.0019 syncfs=5.9984 backing=1.3784 alloc=2523136 calls=42/53/49/61 members=4999/4993/4993/4987 groups=39/39/39/39 alloc_ms=0.031 scan_ms=0.004 collect_ms=1.7171 put_ms=4.0783
+delta half auto fast 2.9876 6 -0.0207/8.0922/2.4396/1.0138 total=1.3634 create=0.1534 unlink=0.113 pack=-5.8508 syncfs=5.9512 backing=0.0416
+delta half auto shared -4.7529 17 -5.7093/-3.6436/-1.9745/-7.413 total=-2.5319 create=-0.3976 unlink=-3.9053 pack=-2.2183 syncfs=4.4626 backing=-0.0008
+delta half auto base -33.1514 20 -36.4819/-29.5277/-32.9815/-31.9599 total=-22.8045 create=-12.2664 unlink=-7.3712 pack=0 syncfs=-3.2169 backing=-0.193
+delta half auto bundled -13.1439 19 -18.384/-17.9701/-11.4034/-5.1685 total=-8.0961 create=-3.3417 unlink=-3.043 pack=-0.0002 syncfs=5.9944 backing=-8.0928
+half bundled total=61.5716 create=34.0867 unlink=9.2623 pack=0.002 syncfs=0.0036 backing=10.9908 alloc=5042176
+half rc total=55.4542 create=34.029 unlink=8.8266 pack=0.0018 syncfs=0.0035 backing=6.1579 alloc=5042176
+half ext4 total=241.5818 create=108.6196 unlink=30.8671 pack=0.0024 syncfs=95.8366 backing=0.0002
+half tmpfs total=56.6287 create=42.6626 unlink=13.5693 pack=0.0019 syncfs=0.0024 backing=0
+churn base total=70.1453 create=41.9685 unlink=27.2482 pack=0.0021 syncfs=0.0035 backing=0.3737 alloc=0 calls=0/0/0/0
+churn shared total=52.4428 create=31.2179 unlink=20.418 pack=0.0402 syncfs=0.0032 backing=0.3136 alloc=0 calls=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0329 scan_ms=0.0001 collect_ms=0.0001 put_ms=0
+delta churn shared base -24.0571 20 -26.2519/-24.1356/-24.3323/-22.6644 total=-17.7929 create=-11.2432 unlink=-6.7859 pack=0.038 syncfs=-0.0001 backing=-0.0008
+churn index total=53.5117 create=31.5962 unlink=11.822 pack=8.5188 syncfs=0.0035 backing=0.3435 alloc=0 calls=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0308 scan_ms=0.0052 collect_ms=0.3347 put_ms=7.9396
+delta churn index shared -0.8854 11 -0.6174/0.7207/0.1607/-1.3163 total=-0.5858 create=0.38 unlink=-8.7505 pack=8.4743 syncfs=0.0005 backing=0.0156
+churn lean total=52.4022 create=31.7987 unlink=11.7119 pack=8.3299 syncfs=0.0037 backing=0.4221 alloc=0 calls=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0309 scan_ms=0.0049 collect_ms=0.1139 put_ms=8.167
+delta churn lean index -0.3527 11 -0.3052/0.6022/2.9041/-1.4861 total=-0.1873 create=0.0879 unlink=-0.1347 pack=-0.135 syncfs=-0.0001 backing=-0.005
+churn quiet total=51.7111 create=31.3854 unlink=12.0064 pack=8.086 syncfs=0.0036 backing=0.3338 alloc=0 calls=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0309 scan_ms=0.004 collect_ms=0.2725 put_ms=7.3011
+delta churn quiet index -2.5352 16 -4.1832/-1.0361/-1.3949/-4.7687 total=-1.8932 create=-1.2573 unlink=-0.0044 pack=-0.4608 syncfs=0 backing=-0.0138
+churn fast total=51.0603 create=30.8706 unlink=11.7341 pack=7.9344 syncfs=0.0033 backing=0.3172 alloc=0 calls=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0315 scan_ms=0.005 collect_ms=0.1078 put_ms=7.4086
+delta churn fast quiet -1.4323 15 -4.3172/-0.3947/-2.1785/-1.316 total=-1.1847 create=-0.3302 unlink=-0.1433 pack=-0.3779 syncfs=0 backing=-0.0181
+delta churn fast lean -3.659 17 -4.2994/-2.508/-4.4765/-4.0073 total=-2.0419 create=-1.256 unlink=-0.0151 pack=-0.7047 syncfs=-0.0003 backing=-0.0376
+delta churn fast shared -5.012 19 -4.4035/-3.719/-0.363/-6.1952 total=-2.9186 create=-0.9211 unlink=-8.928 pack=7.889 syncfs=0.0003 backing=-0.0156
+churn auto total=51.0624 create=30.3811 unlink=11.5387 pack=0.0018 syncfs=7.7938 backing=0.5405 alloc=8192 calls=6/9/4/22 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0318 scan_ms=0.004 collect_ms=0.1093 put_ms=7.7988
+delta churn auto fast 0.3721 10 1.049/-0.3048/-1.4363/1.3043 total=0.1718 create=-0.1399 unlink=-0.2387 pack=-7.9324 syncfs=7.79 backing=0.2565
+delta churn auto shared -4.2836 18 -4.1706/-2.2118/-3.4355/-6.0378 total=-2.446 create=-1.2075 unlink=-8.6113 pack=-0.0379 syncfs=7.7901 backing=0.2324
+delta churn auto base -27.6028 20 -29.3276/-27.5481/-26.5679/-27.316 total=-20.2484 create=-12.3164 unlink=-15.4757 pack=-0.0001 syncfs=7.7897 backing=0.2266
+delta churn auto bundled -14.4245 20 -15.6777/-25.8985/-14.1894/-10.0787 total=-10.6936 create=-3.5683 unlink=-7.5057 pack=-0.0001 syncfs=7.7898 backing=-5.4462
+churn bundled total=64.0399 create=33.7637 unlink=18.8085 pack=0.0019 syncfs=0.0032 backing=6.4779 alloc=5042176
+churn rc total=64.8666 create=33.4997 unlink=18.3342 pack=0.0019 syncfs=0.0033 backing=6.9936 alloc=5042176
+churn ext4 total=194.4393 create=109.0913 unlink=62.3185 pack=0.0025 syncfs=20.2537 backing=0.0002
+churn tmpfs total=70.5564 create=41.5265 unlink=29.2703 pack=0.0021 syncfs=0.0026 backing=0
+edit base total=78.2891 create=47.4377 unlink=0.0023 pack=0.0018 syncfs=17.1056 backing=5.84 alloc=5042176 calls=10000/10000/10000/10000
+edit shared total=60.9427 create=35.5765 unlink=0.0021 pack=4.2018 syncfs=2.8696 backing=5.1815 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0332 scan_ms=0.6071 collect_ms=3.281 put_ms=0.1521
+delta edit shared base -29.7395 20 -29.5752/-24.4477/-35.4253/-30.7402 total=-23.095 create=-12.4167 unlink=-0.0001 pack=4.1999 syncfs=-14.3531 backing=0.2732
+edit index total=60.5868 create=35.3721 unlink=0.0021 pack=3.7209 syncfs=2.9526 backing=8.9436 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0305 scan_ms=0.0052 collect_ms=3.3888 put_ms=0.2461
+delta edit index shared 0.7107 7 -2.386/-3.6744/6.4678/0.7016 total=0.6533 create=0.4864 unlink=0.0001 pack=-0.367 syncfs=0.2495 backing=0.1868
+edit lean total=57.7199 create=35.7512 unlink=0.0019 pack=3.6433 syncfs=3.1471 backing=7.1037 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0339 scan_ms=0.0047 collect_ms=3.3217 put_ms=0.2629
+delta edit lean index -1.6874 12 -8.0941/-4.5615/2.1189/0.2603 total=-0.9791 create=0.2799 unlink=0 pack=-0.0573 syncfs=0.0009 backing=-1.0669
+edit quiet total=54.3522 create=34.7131 unlink=0.002 pack=3.722 syncfs=0.0676 backing=7.0583 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0311 scan_ms=0.0039 collect_ms=3.3333 put_ms=0.2265
+delta edit quiet index -9.0474 17 -12.5105/-3.1195/-12.0908/-8.926 total=-6.4331 create=-1.4019 unlink=0 pack=-0.0279 syncfs=-2.843 backing=-0.1118
+edit fast total=50.6648 create=34.5175 unlink=0.002 pack=3.5891 syncfs=0.059 backing=6.8592 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0366 scan_ms=0.0045 collect_ms=3.2566 put_ms=0.2568
+delta edit fast quiet -2.3021 11 4.3107/-5.8463/-9.1802/0.7693 total=-1.4853 create=-0.2055 unlink=-0.0001 pack=-0.1533 syncfs=-0.0008 backing=-0.0368
+delta edit fast lean -8.909 17 -3.6696/-7.965/-17.5073/-7.9361 total=-6.0748 create=-1.6903 unlink=-0.0002 pack=-0.0826 syncfs=-3.0393 backing=-0.0532
+delta edit fast shared -7.5178 17 -13.7691/-7.3334/-9.025/-6.4901 total=-6.1468 create=-1.1839 unlink=-0.0001 pack=-0.5777 syncfs=-2.7537 backing=-0.1064
+edit auto total=51.0066 create=34.6457 unlink=0.0021 pack=0.0019 syncfs=3.7751 backing=7.4231 alloc=5042176 calls=86/88/92/112 members=9991/9989/9985/9965 groups=77/77/77/77 alloc_ms=0.0301 scan_ms=0.0037 collect_ms=3.2901 put_ms=0.2361
+delta edit auto fast -1.7343 12 -1.9998/-3.8498/1.3498/-2.134 total=-0.9861 create=0.2109 unlink=0.0003 pack=-3.587 syncfs=3.6621 backing=-0.2517
+delta edit auto shared -8.8792 17 -9.0639/-8.6945/-2.1737/-9.4652 total=-5.9437 create=-1.022 unlink=0.0001 pack=-4.1998 syncfs=0.8189 backing=0.0064
+delta edit auto base -35.9056 20 -34.3241/-31.3127/-36.5491/-36.6835 total=-26.6722 create=-12.9353 unlink=-0.0001 pack=0.0001 syncfs=-13.6095 backing=-0.226
+delta edit auto bundled -8.3917 16 -5.223/-7.2022/-6.4714/-10.1858 total=-4.5916 create=-6.1824 unlink=0.0002 pack=0 syncfs=3.7714 backing=-0.2925
+edit bundled total=53.4674 create=40.2547 unlink=0.0021 pack=0.0017 syncfs=0.0031 backing=9.3049 alloc=5042176
+edit rc total=56.6742 create=40.1945 unlink=0.0023 pack=0.0018 syncfs=0.003 backing=7.9727 alloc=5042176
+edit ext4 total=301.9244 create=115.0755 unlink=0.0024 pack=0.0022 syncfs=171.6651 backing=0.0002
+edit tmpfs total=46.1601 create=46.1532 unlink=0.0021 pack=0.0019 syncfs=0.0022 backing=0
+read base total=81.0196 create=45.5994 unlink=0.0024 pack=0.0018 syncfs=17.1524 backing=7.0876 alloc=5042176 calls=10000/10000/10000/10000
+read shared total=53.6931 create=34.4931 unlink=0.0021 pack=4.3264 syncfs=2.9706 backing=7.1717 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0296 scan_ms=0.6982 collect_ms=3.3674 put_ms=0.1657
+delta read shared base -31.1413 20 -29.4311/-31.788/-31.0292/-31.7049 total=-24.7236 create=-11.9108 unlink=-0.0002 pack=4.3242 syncfs=-14.2841 backing=-1.1913
+read index total=53.8409 create=35.2171 unlink=0.0021 pack=3.7583 syncfs=3.1026 backing=9.3113 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0305 scan_ms=0.0051 collect_ms=3.426 put_ms=0.2377
+delta read index shared 0.9788 8 4.8216/-2.1163/-0.1432/1.0685 total=0.7541 create=0.9294 unlink=0 pack=-0.4152 syncfs=0.1611 backing=0.0905
+read lean total=53.5377 create=34.674 unlink=0.0019 pack=3.625 syncfs=3.053 backing=8.4276 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0303 scan_ms=0.0045 collect_ms=3.3733 put_ms=0.2616
+delta read lean index -0.0145 10 0.7427/-0.3232/-0.6223/0.2941 total=0.0344 create=-0.1734 unlink=0 pack=-0.0908 syncfs=-0.0116 backing=0.381
+read quiet total=49.7665 create=33.3129 unlink=0.0019 pack=3.7975 syncfs=0.0541 backing=9.1371 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0318 scan_ms=0.0043 collect_ms=3.4811 put_ms=0.2293
+delta read quiet index -9.1858 19 -11.1021/-8.3003/-10.8824/-7.9201 total=-5.7442 create=-1.7551 unlink=-0.0001 pack=0.0211 syncfs=-2.9163 backing=-0.1526
+read fast total=53.085 create=33.7038 unlink=0.002 pack=3.6112 syncfs=0.0556 backing=5.9375 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0296 scan_ms=0.0049 collect_ms=3.3758 put_ms=0.2607
+delta read fast quiet 0.5448 9 -9.9286/1.3086/1.7863/-0.5256 total=0.3512 create=-0.3118 unlink=0 pack=-0.144 syncfs=0.0017 backing=1.0386
+delta read fast lean -10.9399 17 -17.3686/-14.9203/-13.1116/-8.0684 total=-7.8121 create=-1.4893 unlink=-0.0002 pack=0.0228 syncfs=-2.997 backing=-0.2529
+delta read fast shared -7.8981 18 -7.9271/-8.1103/-6.9645/-6.2375 total=-4.6916 create=-0.9977 unlink=-0.0001 pack=-0.5159 syncfs=-2.9211 backing=-0.0156
+read auto total=50.8038 create=33.9088 unlink=0.0021 pack=0.0018 syncfs=3.8886 backing=7.6395 alloc=5042176 calls=83/88/82/100 members=9994/9989/9995/9977 groups=77/77/77/77 alloc_ms=0.0382 scan_ms=0.0055 collect_ms=3.417 put_ms=0.3048
+delta read auto fast -1.4016 11 9.7147/9.719/-1.3182/-1.9578 total=-0.6927 create=0.1564 unlink=0.0001 pack=-3.6093 syncfs=3.809 backing=0.0457
+delta read auto shared -8.944 16 -10.1399/-5.8441/-11.6667/-9.4635 total=-5.2139 create=-0.8648 unlink=0 pack=-4.3244 syncfs=0.6964 backing=-0.1316
+delta read auto base -36.1805 20 -36.5867/-31.9049/-33.7116/-37.9543 total=-26.6233 create=-12.129 unlink=-0.0001 pack=-0.0001 syncfs=-13.481 backing=-0.6452
+delta read auto bundled -3.8517 14 -2.4291/-2.266/2.4301/-9.3904 total=-2.1822 create=-5.3822 unlink=-0.0001 pack=0.0001 syncfs=3.8849 backing=-0.6186
+read bundled total=53.3478 create=39.5877 unlink=0.0022 pack=0.0016 syncfs=0.0029 backing=8.0648 alloc=5042176
+read rc total=53.6644 create=38.4578 unlink=0.0021 pack=0.0018 syncfs=0.0031 backing=10.1655 alloc=5042176
+read ext4 total=298.9701 create=112.3362 unlink=0.0026 pack=0.0021 syncfs=170.8675 backing=0.0002
+read tmpfs total=46.1876 create=46.1805 unlink=0.0022 pack=0.0019 syncfs=0.0023 backing=0
+4096 base total=211.0801 create=42.3398 unlink=0.0023 pack=0.0018 syncfs=31.5912 backing=140.1322 alloc=40960000 calls=10000/10000/10000/10000
+4096 shared total=211.3064 create=42.5982 unlink=0.0022 pack=1.3062 syncfs=31.1625 backing=140.2101 alloc=40960000 calls=10000/10000/10000/10000 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0298 scan_ms=0.7556 collect_ms=0.3277 put_ms=0.1729
+delta 4096 shared base -0.0015 10 0.5102/-1.6454/0.3325/1.6404 total=-0.0491 create=0.2482 unlink=0.0001 pack=1.3044 syncfs=-0.3999 backing=-0.0446
+4096 index total=210.4703 create=42.0446 unlink=0.0022 pack=0.004 syncfs=31.1865 backing=138.6438 alloc=40960000 calls=10000/10000/10000/10000 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0 scan_ms=0 collect_ms=0 put_ms=0
+delta 4096 index shared -0.5795 14 -0.6175/0.3729/-1.2899/-1.7438 total=-1.2354 create=-0.2867 unlink=0 pack=-1.3023 syncfs=0.5057 backing=-0.2623
+4096 lean total=214.6293 create=43.4058 unlink=0.0021 pack=0.0037 syncfs=32.0967 backing=142.4675 alloc=40960000 calls=10000/10000/10000/10000 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0 scan_ms=0 collect_ms=0 put_ms=0
+delta 4096 lean index 0.85 8 1.4985/0.1152/3.5078/-0.8086 total=1.6316 create=0.6633 unlink=-0.0001 pack=-0.0001 syncfs=0.3303 backing=1.6473
+4096 quiet total=208.9619 create=42.7048 unlink=0.0025 pack=0.0042 syncfs=32.3546 backing=137.3822 alloc=40960000 calls=10000/10000/10000/10000 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0 scan_ms=0 collect_ms=0 put_ms=0
+delta 4096 quiet index 1.0266 6 1.2222/4.5476/0.6976/0.6174 total=2.1476 create=0.5139 unlink=-0.0001 pack=0.0002 syncfs=0.313 backing=1.2178
+4096 fast total=210.1517 create=42.9088 unlink=0.0022 pack=0.0036 syncfs=31.7048 backing=139.625 alloc=40960000 calls=10000/10000/10000/10000 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0 scan_ms=0 collect_ms=0 put_ms=0
+delta 4096 fast quiet -0.5969 11 1.515/-2.7385/-0.0501/0.6988 total=-1.2623 create=-0.0115 unlink=-0.0001 pack=-0.0003 syncfs=-0.3122 backing=0.8389
+delta 4096 fast lean -0.113 10 -1.5596/1.344/-2.8396/-0.3156 total=-0.1408 create=-0.6327 unlink=0 pack=0.0001 syncfs=-0.4024 backing=1.1668
+delta 4096 fast shared 0.0427 9 -0.003/1.2265/-0.6511/-0.5277 total=0.0908 create=-0.1592 unlink=0 pack=-1.3021 syncfs=0.5413 backing=0.8649
+4096 auto total=211.6625 create=42.6918 unlink=0.0022 pack=0.0019 syncfs=31.6899 backing=141.4951 alloc=40960000 calls=10000/10000/10000/10000 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0 scan_ms=0 collect_ms=0 put_ms=0
+delta 4096 auto fast 0.3605 7 0.0291/0.8052/1.5619/-0.5573 total=0.7629 create=0.0895 unlink=0 pack=-0.002 syncfs=0.0317 backing=0.6143
+delta 4096 auto shared 0.3225 9 -0.9299/4.8184/0.4864/-0.3063 total=0.5958 create=-0.0752 unlink=0 pack=-1.3042 syncfs=0.5645 backing=1.8313
+delta 4096 auto base 0.8108 7 0.4498/1.4643/0.7391/-1.1313 total=1.6645 create=-0.0007 unlink=0.0001 pack=0 syncfs=0.0956 backing=1.8636
+delta 4096 auto bundled 15.4304 0 14.8738/14.4363/14.9608/43.9272 total=30.0806 create=-4.9588 unlink=0.0001 pack=-0.0001 syncfs=31.687 backing=1.8692
+4096 bundled total=184.1335 create=47.2579 unlink=0.002 pack=0.0018 syncfs=0.0032 backing=138.6675 alloc=40960000
+4096 rc total=185.9139 create=47.4925 unlink=0.0023 pack=0.0019 syncfs=0.0032 backing=140.9931 alloc=40960000
+4096 ext4 total=298.761 create=109.6925 unlink=0.0025 pack=0.0022 syncfs=170.1341 backing=0.0002
+4096 tmpfs total=42.0018 create=41.996 unlink=0.0021 pack=0.0017 syncfs=0.0024 backing=0
+tar base total=194.5397 create=60.4869 syncfs=27.2789 alloc=33251328 calls=5866/5866/5866/5866
+tar shared total=189.7147 create=58.1847 syncfs=23.8894 alloc=33251328 calls=1600/1600/1600/1600 members=4337/4337/4337/4337 groups=71/71/71/71 alloc_ms=0.03 scan_ms=0.5101 collect_ms=3.3353 put_ms=0.0784
+delta tar shared base -4.3729 18 -3.3883/-4.1165/-2.6656/-7.5566 total=-8.9655 create=-2.6439 syncfs=-3.3072
+tar index total=190.7144 create=58.1371 syncfs=24.6942 alloc=33255424 calls=3133/3133/3133/3133 members=2754/2754/2754/2754 groups=21/21/21/21 alloc_ms=0.03 scan_ms=0.0017 collect_ms=1.1046 put_ms=0.0721
+delta tar index shared 1.1191 5 -0.3355/0.5647/1.6896/1.1463 total=1.9814 create=0.4926 syncfs=0.8133
+tar lean total=189.9889 create=57.5525 syncfs=24.5307 alloc=33251328 calls=3327/3327/3327/3327 members=2554/2554/2554/2554 groups=15/15/15/15 alloc_ms=0.0299 scan_ms=0.0017 collect_ms=0.8146 put_ms=0.0667
+delta tar lean index -0.3414 11 -2.0043/2.6082/-0.6733/-0.4516 total=-0.5621 create=-0.6227 syncfs=0.3451
+tar quiet total=191.8115 create=57.8855 syncfs=24.8568 alloc=33255424 calls=3133/3133/3133/3133 members=2754/2754/2754/2754 groups=21/21/21/21 alloc_ms=0.0366 scan_ms=0.0017 collect_ms=1.1574 put_ms=0.0798
+delta tar quiet index -0.5487 12 1.5055/-0.8201/-0.2773/-0.8688 total=-1.022 create=-0.8137 syncfs=0.2719
+tar fast total=192.3029 create=58.2674 syncfs=24.8834 alloc=33251328 calls=3327/3327/3327/3327 members=2554/2554/2554/2554 groups=15/15/15/15 alloc_ms=0.0297 scan_ms=0.0017 collect_ms=0.8389 put_ms=0.0715
+delta tar fast quiet -0.0807 11 -3.6126/-1.8007/1.1027/-0.1322 total=-0.1372 create=0.2829 syncfs=0.1908
+delta tar fast lean -0.4665 12 0.6407/-3.3202/0.6487/-0.3549 total=-0.837 create=0.2542 syncfs=-0.288
+delta tar fast shared 1.3303 8 -0.7942/2.2322/2.5258/1.1436 total=2.1774 create=-0.0644 syncfs=0.8453
+tar auto total=190.466 create=59.0162 syncfs=25.7521 alloc=33251328 calls=5866/5866/5866/5866 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0388 scan_ms=0.0017 collect_ms=0.0947 put_ms=0.0653
+delta tar auto fast 0.1063 10 0.9322/1.5575/-3.2634/2.1471 total=0.2576 create=-0.4957 syncfs=0.8711
+delta tar auto shared 1.4912 7 0.2185/1.4858/-0.82/2.0998 total=2.7188 create=-0.1497 syncfs=1.8627
+delta tar auto base -4.0307 18 -3.1282/-3.2802/-1.3855/-4.3879 total=-7.5388 create=-2.5679 syncfs=-1.6443
+delta tar auto bundled -3.1533 13 -3.293/-3.5916/-3.4485/8.0274 total=-6.5693 create=-5.241 syncfs=21.903
+tar bundled total=197.5693 create=62.6559 syncfs=4.0704 alloc=38361088
+tar rc total=195.7546 create=62.7788 syncfs=4.1415 alloc=38359040
+tar ext4 total=338.8651 create=108.0599 syncfs=221.755
+tar tmpfs total=64.1292 create=59.1892 syncfs=1.9114
+ci base total=1509.3038 create=1341.1061 syncfs=26.9555 alloc=33394688 calls=5869/5869/5869/5869
+ci shared total=1481.3121 create=1338.3548 syncfs=23.8969 alloc=33386496 calls=1601/1601/1601/1601 members=4338/4338/4338/4338 groups=70/70/70/70 alloc_ms=0.03 scan_ms=0.5544 collect_ms=3.5815 put_ms=0.0831
+delta ci shared base -0.8687 15 -0.6097/0.5124/-1.8311/-0.7634 total=-15.5862 create=-7.5298 syncfs=-2.9857
+ci index total=1483.3933 create=1330.6292 syncfs=24.7716 alloc=33378304 calls=3217/3217/3217/3217 members=2669/2669/2669/2669 groups=17/17/17/17 alloc_ms=0.0296 scan_ms=0.0018 collect_ms=1.0426 put_ms=0.075
+delta ci index shared -0.0071 10 -0.0478/-0.4517/-1.0036/0.3241 total=-0.0403 create=-0.7714 syncfs=0.7318
+ci lean total=1498.8322 create=1344.56 syncfs=24.5815 alloc=33382400 calls=3323/3323/3323/3323 members=2560/2560/2560/2560 groups=14/14/14/14 alloc_ms=0.0301 scan_ms=0.0018 collect_ms=0.8508 put_ms=0.0762
+delta ci lean index 0.7596 5 1.9974/2.0146/0.6019/-0.2992 total=11.4373 create=6.5928 syncfs=0.1809
+ci quiet total=1501.3423 create=1357.7882 syncfs=23.9617 alloc=33374208 calls=3217/3217/3217/3217 members=2669/2669/2669/2669 groups=17/17/17/17 alloc_ms=0.0303 scan_ms=0.0017 collect_ms=1.0532 put_ms=0.0773
+delta ci quiet index 0.0253 10 1.8799/1.4334/-0.3931/-0.3224 total=0.6057 create=2.2538 syncfs=-0.7947
+ci fast total=1493.4691 create=1338.0341 syncfs=23.9474 alloc=33382400 calls=3323/3323/3323/3323 members=2560/2560/2560/2560 groups=14/14/14/14 alloc_ms=0.03 scan_ms=0.0018 collect_ms=0.9281 put_ms=0.1004
+delta ci fast quiet -0.5397 11 3.1497/-2.3691/5.5042/-0.7654 total=-8.4464 create=-6.1633 syncfs=0.2674
+delta ci fast lean -0.0922 11 1.0821/-2.2581/1.0677/-0.1306 total=-1.5709 create=-5.2246 syncfs=-0.6444
+delta ci fast shared 0.172 8 2.4515/-1.7152/0.5138/0.1596 total=3.0578 create=-1.1925 syncfs=0.2879
+ci auto total=1491.2358 create=1351.5978 syncfs=24.9643 alloc=33392640 calls=4419/4366/4413/4506 members=1458/1511/1464/1370 groups=8/8/8/7 alloc_ms=0.0314 scan_ms=0.0018 collect_ms=0.5588 put_ms=0.0747
+delta ci auto fast 0.5562 7 -0.8745/1.8601/0.545/0.5674 total=8.9187 create=8.4831 syncfs=0.6326
+delta ci auto shared 0.5928 7 0.7475/0.4368/-1.0914/0.7236 total=8.7112 create=9.4313 syncfs=0.7835
+delta ci auto base -0.2116 10 0.212/0.7258/-1.4577/-0.5083 total=-3.4965 create=1.866 syncfs=-2.4744
+delta ci auto bundled 0.2253 9 -1.2648/1.679/-1.5759/1.6621 total=3.7141 create=-3.7861 syncfs=22.8983
+ci bundled total=1486.4243 create=1346.1447 syncfs=2.0142 alloc=38475776
+ci rc total=1495.9194 create=1351.7597 syncfs=2.0369 alloc=38455296
+ci ext4 total=1604.7893 create=1346.0545 syncfs=221.7685
+ci tmpfs total=1353.4736 create=1349.0116 syncfs=1.9833
+allocation-failure ubuntu-24.04-arm-1 churn auto 1 false 8192 0
+allocation-failure ubuntu-24.04-arm-1 churn auto 2 false 8192 0
+allocation-failure ubuntu-24.04-arm-1 churn auto 3 false 4096 0
+allocation-failure ubuntu-24.04-arm-1 churn auto 4 false 8192 0
+allocation-failure ubuntu-24.04-arm-1 churn auto 5 false 8192 0
+allocation-failure ubuntu-24.04-arm-1 churn auto 5 true 8192 0
+allocation-failure ubuntu-24.04-arm-2 churn auto 1 false 4096 0
+allocation-failure ubuntu-24.04-arm-2 churn auto 2 false 4096 0
+allocation-failure ubuntu-24.04-arm-2 churn auto 3 false 8192 0
+allocation-failure ubuntu-24.04-arm-2 churn auto 4 false 4096 0
+allocation-failure ubuntu-24.04-arm-2 churn auto 5 false 4096 0
+allocation-failure ubuntu-24.04-arm-2 churn auto 5 true 8192 0
+allocation-failure ubuntu-24.04-arm-3 churn auto 1 false 4096 0
+allocation-failure ubuntu-24.04-arm-3 churn auto 2 false 8192 0
+allocation-failure ubuntu-24.04-arm-3 half auto 2 false 2527232 2523136
+allocation-failure ubuntu-24.04-arm-3 churn auto 3 false 4096 0
+allocation-failure ubuntu-24.04-arm-3 churn auto 4 false 8192 0
+allocation-failure ubuntu-24.04-arm-3 churn auto 5 false 4096 0
+allocation-failure ubuntu-24.04-arm-3 churn auto 5 true 4096 0
+allocation-failure ubuntu-24.04-arm-4 churn auto 1 false 4096 0
+allocation-failure ubuntu-24.04-arm-4 churn auto 2 false 8192 0
+allocation-failure ubuntu-24.04-arm-4 churn auto 3 false 8192 0
+allocation-failure ubuntu-24.04-arm-4 churn auto 4 false 8192 0
+allocation-failure ubuntu-24.04-arm-4 churn auto 5 false 4096 0
+allocation-failure ubuntu-24.04-arm-4 churn auto 5 true 8192 0
+ubuntu-24.04-arm
+501 base total=81.7999 create=49.2424 unlink=0.0038 pack=0.0015 syncfs=19.3075 backing=14.3151 alloc=5042176 calls=10000/10000/10000/10000
+501 shared total=57.275 create=36.6284 unlink=0.0035 pack=4.3409 syncfs=2.6973 backing=12.451 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0096 scan_ms=0.5 collect_ms=3.6355 put_ms=0.2407
+delta 501 shared base -31.7937 17 -34.0729/-28.8464/-32.4928/-30.0738 total=-25.3575 create=-12.2569 unlink=-0.0002 pack=4.3396 syncfs=-16.651 backing=-0.7527
+501 index total=56.4307 create=37.0389 unlink=0.0037 pack=4.3343 syncfs=2.6548 backing=12.9576 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0096 scan_ms=0.0057 collect_ms=3.7877 put_ms=0.4521
+delta 501 index shared -2.1099 12 -2.2852/-2.0949/0.645/-2.1249 total=-1.2 create=0.1528 unlink=0.0004 pack=-0.1213 syncfs=-0.0256 backing=-0.3153
+501 lean total=57.0669 create=37.0096 unlink=0.0037 pack=4.0533 syncfs=2.7003 backing=14.072 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0091 scan_ms=0.0056 collect_ms=3.3199 put_ms=0.4298
+delta 501 lean index 1.0544 8 1.6564/-2.3644/-6.3604/1.0766 total=0.5977 create=0.1598 unlink=0 pack=-0.3127 syncfs=0.0142 backing=0.3368
+501 quiet total=53.9621 create=36.4276 unlink=0.0037 pack=4.5264 syncfs=0.0634 backing=12.609 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.009 scan_ms=0.0052 collect_ms=3.3779 put_ms=0.3539
+delta 501 quiet index -3.2313 15 -3.0577/13.1765/-3.3925/-6.0247 total=-1.7587 create=-0.4735 unlink=-0.0003 pack=0.0823 syncfs=-2.5935 backing=0.6213
+501 fast total=52.5927 create=36.3984 unlink=0.0035 pack=3.895 syncfs=0.0628 backing=12.1219 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0102 scan_ms=0.0054 collect_ms=3.3987 put_ms=0.4447
+delta 501 fast quiet -3.1095 15 -2.9062/-17.5531/-4.1725/-0.1867 total=-1.6709 create=-0.2212 unlink=-0.0002 pack=-0.5389 syncfs=0.0003 backing=-0.943
+delta 501 fast lean -6.6644 17 -9.5214/-6.8525/-3.8387/-6.0286 total=-3.7988 create=-0.791 unlink=-0.0002 pack=-0.0658 syncfs=-2.6323 backing=-0.3182
+delta 501 fast shared -8.254 19 -7.7372/-7.483/-10.008/-8.7709 total=-4.6311 create=-0.4774 unlink=-0.0001 pack=-0.546 syncfs=-2.6372 backing=-0.9809
+501 auto total=53.3072 create=36.592 unlink=0.0036 pack=0.0014 syncfs=4.1926 backing=12.1737 alloc=5042176 calls=82/90/81/87 members=9995/9987/9996/9990 groups=77/77/77/77 alloc_ms=0.0098 scan_ms=0.0053 collect_ms=3.39 put_ms=0.4214
+delta 501 auto fast 1.8952 4 1.7242/1.9616/3.2178/1.2681 total=1.009 create=0.0694 unlink=0.0002 pack=-3.8938 syncfs=4.1307 backing=0.3932
+delta 501 auto shared -7.5922 18 -7.9514/-4.7252/-8.3886/-5.1386 total=-4.0463 create=-0.2553 unlink=0.0001 pack=-4.3396 syncfs=1.47 backing=-0.2258
+delta 501 auto base -35.5572 19 -37.4844/-33.3511/-38.3203/-33.7621 total=-28.9296 create=-12.7711 unlink=0 pack=-0.0002 syncfs=-15.0332 backing=-0.6571
+delta 501 auto bundled 0.3785 9 2.8574/0.89/0.7335/-0.2393 total=0.1938 create=-3.9046 unlink=-0.0001 pack=-0.0001 syncfs=4.1881 backing=-0.2972
+501 bundled total=53.9216 create=40.4452 unlink=0.0038 pack=0.0014 syncfs=0.0042 backing=14.1531 alloc=5042176
+501 rc total=53.9566 create=40.0789 unlink=0.0037 pack=0.0015 syncfs=0.0043 backing=13.9961 alloc=5042176
+501 ext4 total=240.508 create=104.3932 unlink=0.0037 pack=0.0016 syncfs=136.0616 backing=0.0001
+501 tmpfs total=46.5355 create=46.5271 unlink=0.0035 pack=0.0015 syncfs=0.0032 backing=0
+half base total=80.0159 create=49.7202 unlink=15.0119 pack=0.0015 syncfs=9.9094 backing=4.5826 alloc=2523136 calls=5000/5000/5000/5000
+half shared total=55.261 create=36.6635 unlink=9.7904 pack=2.2776 syncfs=1.3762 backing=6.5389 alloc=2523136 calls=39/39/39/39 members=5000/5000/5000/5000 groups=39/39/39/39 alloc_ms=0.0126 scan_ms=0.2921 collect_ms=1.9479 put_ms=0.1221
+delta half shared base -31.1054 19 -31.7027/-30.4417/-31.0869/-30.3739 total=-24.743 create=-12.7162 unlink=-4.7818 pack=2.2761 syncfs=-8.5894 backing=-0.4264
+half index total=56.989 create=37.0983 unlink=6.858 pack=5.8475 syncfs=1.408 backing=6.9984 alloc=2523136 calls=39/39/39/39 members=5000/5000/5000/5000 groups=39/39/39/39 alloc_ms=0.0147 scan_ms=0.0062 collect_ms=2.1609 put_ms=3.5352
+delta half index shared 2.1842 3 2.423/2.8787/0.6618/1.3756 total=1.206 create=0.3363 unlink=-3.1119 pack=3.7362 syncfs=0.0519 backing=0.0848
+half lean total=55.6112 create=37.2416 unlink=6.8997 pack=5.7665 syncfs=1.3989 backing=4.3745 alloc=2523136 calls=39/39/39/39 members=5000/5000/5000/5000 groups=39/39/39/39 alloc_ms=0.0135 scan_ms=0.0064 collect_ms=1.8044 put_ms=3.7533
+delta half lean index -0.9711 12 -1.6022/-3.5386/-0.342/1.2339 total=-0.5533 create=0.0543 unlink=-0.0235 pack=-0.5973 syncfs=-0.016 backing=-0.0177
+half quiet total=54.8478 create=36.2961 unlink=6.795 pack=5.6333 syncfs=0.0612 backing=6.6293 alloc=2523136 calls=39/39/39/39 members=5000/5000/5000/5000 groups=39/39/39/39 alloc_ms=0.0134 scan_ms=0.0063 collect_ms=2.147 put_ms=3.3762
+delta half quiet index -5.0936 16 -1.0203/-3.8781/-12.3777/-6.5627 total=-2.9492 create=-0.5318 unlink=-0.0601 pack=-0.1405 syncfs=-1.3515 backing=-0.354
+half fast total=53.942 create=36.2758 unlink=6.6962 pack=5.1595 syncfs=0.0616 backing=4.2372 alloc=2523136 calls=39/39/39/39 members=5000/5000/5000/5000 groups=39/39/39/39 alloc_ms=0.0137 scan_ms=0.0066 collect_ms=1.7755 put_ms=3.4659
+delta half fast quiet -1.9205 15 -5.4285/-2.1264/-2.2529/-0.0067 total=-1.045 create=-0.2025 unlink=-0.1294 pack=-0.6621 syncfs=0.0002 backing=0.0245
+delta half fast lean -6.1759 20 -5.6425/-2.2638/-8.1173/-7.1382 total=-3.3958 create=-0.7405 unlink=-0.2337 pack=-0.4268 syncfs=-1.3353 backing=-0.0538
+delta half fast shared -3.512 19 -4.3353/-2.4397/-7.4938/-3.9285 total=-1.9937 create=-0.3268 unlink=-3.334 pack=3.0011 syncfs=-1.3216 backing=0.0006
+half auto total=53.9682 create=36.4767 unlink=6.8041 pack=0.0015 syncfs=5.5723 backing=6.8031 alloc=2523136 calls=47/46/48/44 members=4996/4997/4996/4996 groups=39/39/39/39 alloc_ms=0.0132 scan_ms=0.0066 collect_ms=1.76 put_ms=3.5051
+delta half auto fast 0.5503 6 0.3636/0.5568/2.2959/0.4587 total=0.2939 create=0.2376 unlink=0.0203 pack=-5.1579 syncfs=5.5103 backing=0.0026
+delta half auto shared -2.7179 16 -3.2753/-1.9563/-5.37/-2.3655 total=-1.4981 create=-0.2663 unlink=-3.1728 pack=-2.2761 syncfs=4.1764 backing=-0.0188
+delta half auto base -33.0022 20 -34.7101/-32.2196/-32.2358/-33.1721 total=-25.8183 create=-12.8285 unlink=-8.2571 pack=0 syncfs=-4.6622 backing=-0.3849
+delta half auto bundled -12.8329 20 -13.1534/-12.6875/-12.8294/-11.4086 total=-7.8532 create=-3.765 unlink=-1.9902 pack=0.0001 syncfs=5.568 backing=-7.6542
+half bundled total=61.9745 create=40.2814 unlink=8.7337 pack=0.0013 syncfs=0.0047 backing=12.7886 alloc=5042176
+half rc total=62.6837 create=40.2063 unlink=8.6362 pack=0.0014 syncfs=0.0047 backing=14.1228 alloc=5042176
+half ext4 total=220.6098 create=105.0286 unlink=34.5111 pack=0.0015 syncfs=80.9941 backing=0.0001
+half tmpfs total=60.4526 create=46.344 unlink=14.1116 pack=0.0016 syncfs=0.0038 backing=0
+churn base total=80.4504 create=49.6201 unlink=30.1158 pack=0.0014 syncfs=0.0048 backing=0.4128 alloc=0 calls=0/0/0/0
+churn shared total=56.7483 create=36.7362 unlink=19.5355 pack=0.0228 syncfs=0.0048 backing=0.391 alloc=0 calls=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0126 scan_ms=0.0003 collect_ms=0.0003 put_ms=0
+delta churn shared base -29.2527 20 -29.0489/-31.8329/-29.4564/-27.8734 total=-23.1972 create=-13.0853 unlink=-10.5699 pack=0.0212 syncfs=-0.0002 backing=-0.0368
+churn index total=56.5437 create=36.7937 unlink=12.4429 pack=6.931 syncfs=0.0063 backing=0.3458 alloc=0 calls=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0139 scan_ms=0.0056 collect_ms=0.6652 put_ms=6.4481
+delta churn index shared -0.449 11 -0.3997/0.11/-7.0062/0.4864 total=-0.2743 create=0.1623 unlink=-7.1339 pack=6.9062 syncfs=0.0019 backing=0.0179
+churn lean total=57.0934 create=37.0689 unlink=12.6077 pack=6.5085 syncfs=0.0063 backing=0.363 alloc=0 calls=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0147 scan_ms=0.0061 collect_ms=0.137 put_ms=6.7123
+delta churn lean index 0.2576 9 -1.0962/1.415/4.5512/-1.0398 total=0.1418 create=0.2446 unlink=0.1498 pack=-0.3927 syncfs=-0.0001 backing=0.0055
+churn quiet total=56.0878 create=36.3809 unlink=12.5061 pack=6.8717 syncfs=0.0067 backing=0.3726 alloc=0 calls=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0152 scan_ms=0.0068 collect_ms=0.7078 put_ms=6.383
+delta churn quiet index 0.5875 8 0.0684/1.4344/1.7428/-2.9666 total=0.3324 create=-0.4496 unlink=0.2589 pack=-0.0789 syncfs=0.0003 backing=-0.0096
+churn fast total=55.8704 create=36.1824 unlink=12.5373 pack=6.2674 syncfs=0.0065 backing=0.3796 alloc=0 calls=0/0/0/0 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0158 scan_ms=0.0055 collect_ms=0.1411 put_ms=6.3566
+delta churn fast quiet -2.0774 15 -1.4242/-4.3804/-0.0814/0.2113 total=-1.184 create=-0.2132 unlink=-0.2026 pack=-0.8903 syncfs=-0.0004 backing=0.0156
+delta churn fast lean -2.161 17 -0.6409/-3.2156/-2.558/-1.0381 total=-1.1864 create=-0.7792 unlink=0.0774 pack=-0.3931 syncfs=-0.0001 backing=-0.0151
+delta churn fast shared -2.4318 15 -1.5654/-2.6855/-2.8255/-1.1381 total=-1.3593 create=-0.4642 unlink=-7.1691 pack=6.2431 syncfs=0.002 backing=-0.0016
+churn auto total=57.26 create=36.6212 unlink=12.8726 pack=0.0016 syncfs=6.7507 backing=0.6907 alloc=6144 calls=9/9/6/12 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0143 scan_ms=0.0069 collect_ms=0.1381 put_ms=6.3402
+delta churn auto fast 2.1191 3 1.4087/4.8041/1.5388/1.1086 total=1.188 create=0.2182 unlink=0.2418 pack=-6.2657 syncfs=6.7439 backing=0.3122
+delta churn auto shared 0.2068 10 -1.1489/1.8528/-2.1261/0.6852 total=0.1196 create=-0.2995 unlink=-7.0036 pack=-0.0212 syncfs=6.7461 backing=0.3048
+delta churn auto base -28.6209 20 -29.073/-28.6708/-29.1289/-27.906 total=-23.7601 create=-13.1329 unlink=-17.278 pack=0.0001 syncfs=6.7455 backing=0.2465
+delta churn auto bundled -17.5903 19 -10.8766/-22.1833/-12.7337/-22.5966 total=-12.4494 create=-3.9872 unlink=-4.833 pack=0.0001 syncfs=6.7457 backing=-11.1777
+churn bundled total=70.4244 create=40.3481 unlink=17.3675 pack=0.0014 syncfs=0.0047 backing=13.0299 alloc=5042176
+churn rc total=70.7228 create=40.0014 unlink=17.1858 pack=0.0014 syncfs=0.0048 backing=13.1951 alloc=5042176
+churn ext4 total=194.5117 create=104.4221 unlink=68.4006 pack=0.0015 syncfs=20.9837 backing=0.0001
+churn tmpfs total=76.5769 create=46.5306 unlink=30.1681 pack=0.0016 syncfs=0.0035 backing=0
+edit base total=86.8186 create=54.4318 unlink=0.0039 pack=0.0016 syncfs=19.5134 backing=14.1084 alloc=5042176 calls=10000/10000/10000/10000
+edit shared total=61.9542 create=41.6994 unlink=0.0035 pack=4.7301 syncfs=2.782 backing=14.1342 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0098 scan_ms=0.5992 collect_ms=3.866 put_ms=0.2638
+delta edit shared base -28.3921 19 -29.8942/-28.2414/-31.8726/-28.0044 total=-26.1224 create=-12.839 unlink=-0.0005 pack=4.7286 syncfs=-16.8522 backing=-0.2288
+edit index total=61.8927 create=41.6656 unlink=0.0039 pack=4.4701 syncfs=2.7431 backing=12.7018 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0099 scan_ms=0.0072 collect_ms=4.0905 put_ms=0.5057
+delta edit index shared -2.342 13 -7.4966/0.9637/-4.6218/-3.0754 total=-1.5056 create=-0.0402 unlink=0.0004 pack=-0.1563 syncfs=-0.0534 backing=-0.2368
+edit lean total=61.9611 create=41.6849 unlink=0.0036 pack=3.9697 syncfs=2.7011 backing=14.1038 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0103 scan_ms=0.0071 collect_ms=3.5927 put_ms=0.5084
+delta edit lean index 0.869 8 6.2887/-0.2878/2.1991/0.6795 total=0.5433 create=0.0079 unlink=-0.0001 pack=-0.477 syncfs=-0.0385 backing=0.2386
+edit quiet total=58.7006 create=41.1049 unlink=0.0037 pack=4.5379 syncfs=0.0687 backing=12.5422 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0096 scan_ms=0.0066 collect_ms=4.0849 put_ms=0.5428
+delta edit quiet index -4.5765 15 0.1942/-5.1214/-7.5793/-4.4421 total=-2.8639 create=-0.5897 unlink=0 pack=0.034 syncfs=-2.6792 backing=0.1994
+edit fast total=58.5708 create=41.0582 unlink=0.0035 pack=4.0347 syncfs=0.0671 backing=12.3782 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0091 scan_ms=0.0071 collect_ms=3.6312 put_ms=0.5231
+delta edit fast quiet -1.4843 13 -2.9519/-0.7551/-4.6505/-1.6606 total=-1.0073 create=-0.0042 unlink=-0.0001 pack=-0.4737 syncfs=-0.0025 backing=-0.1041
+delta edit fast lean -5.4771 17 -10.0291/-4.7758/-10.0886/-5.3539 total=-3.4195 create=-0.4533 unlink=0 pack=0.0104 syncfs=-2.631 backing=-0.3142
+delta edit fast shared -5.9622 16 -10.0529/-4.3767/-8.9859/-5.819 total=-3.5452 create=-0.2763 unlink=-0.0001 pack=-0.5194 syncfs=-2.7179 backing=-0.3575
+edit auto total=57.9814 create=41.0379 unlink=0.0036 pack=0.0015 syncfs=4.0716 backing=12.6012 alloc=5042176 calls=93/94/90/95 members=9984/9983/9987/9982 groups=77/77/77/77 alloc_ms=0.0101 scan_ms=0.0068 collect_ms=3.5572 put_ms=0.515
+delta edit auto fast -0.4358 12 1.8404/-0.5435/1.203/-0.7992 total=-0.2582 create=-0.2344 unlink=0.0002 pack=-4.0333 syncfs=4.0038 backing=-0.1455
+delta edit auto shared -6.5465 20 -8.3975/-5.7523/-4.9758/-7.2553 total=-4.0655 create=-0.7847 unlink=0.0001 pack=-4.7288 syncfs=1.376 backing=-0.4382
+delta edit auto base -35.3706 20 -39.055/-32.4017/-36.8622/-33.7271 total=-30.567 create=-13.747 unlink=-0.0003 pack=-0.0001 syncfs=-15.7206 backing=-0.4661
+delta edit auto bundled -5.1067 20 -4.9966/-5.483/-7.2494/-4.2599 total=-3.1603 create=-6.6167 unlink=0.0002 pack=0 syncfs=4.0677 backing=-0.5142
+edit bundled total=60.7345 create=47.6869 unlink=0.0035 pack=0.0014 syncfs=0.004 backing=12.4425 alloc=5042176
+edit rc total=60.6762 create=47.7682 unlink=0.0037 pack=0.0014 syncfs=0.0042 backing=12.7962 alloc=5042176
+edit ext4 total=247.0098 create=110.4018 unlink=0.0038 pack=0.0016 syncfs=137.2819 backing=0.0001
+edit tmpfs total=50.5297 create=50.5215 unlink=0.0039 pack=0.0015 syncfs=0.003 backing=0
+read base total=88.124 create=54.1767 unlink=0.0037 pack=0.0015 syncfs=19.851 backing=12.9473 alloc=5042176 calls=10000/10000/10000/10000
+read shared total=60.7829 create=40.637 unlink=0.0034 pack=4.2413 syncfs=2.6732 backing=12.5437 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0096 scan_ms=0.54 collect_ms=3.744 put_ms=0.2473
+delta read shared base -31.535 19 -33.084/-29.8191/-33.1094/-30.8382 total=-27.2627 create=-13.5442 unlink=-0.0002 pack=4.2398 syncfs=-17.1414 backing=-0.7763
+read index total=60.7792 create=40.8177 unlink=0.0034 pack=4.2994 syncfs=2.6508 backing=13.7986 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0094 scan_ms=0.0066 collect_ms=4.0664 put_ms=0.5271
+delta read index shared 2.0714 7 9.9609/-1.0888/3.212/0.0649 total=1.2319 create=0.2617 unlink=-0.0001 pack=-0.0736 syncfs=-0.0521 backing=0.3
+read lean total=60.8481 create=40.7214 unlink=0.0036 pack=3.9392 syncfs=2.663 backing=14.1821 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0098 scan_ms=0.0063 collect_ms=3.4965 put_ms=0.5067
+delta read lean index 0.5464 9 -5.602/-1.02/2.2774/10.5345 total=0.3182 create=-0.0367 unlink=0.0002 pack=-0.5413 syncfs=-0.0112 backing=0.4722
+read quiet total=57.8033 create=40.6872 unlink=0.0036 pack=4.5861 syncfs=0.064 backing=14.0947 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0094 scan_ms=0.0064 collect_ms=4.0079 put_ms=0.4875
+delta read quiet index -3.8587 15 -9.187/-5.7768/-3.8696/-2.0247 total=-2.2736 create=-0.5077 unlink=0.0002 pack=0.0446 syncfs=-2.5881 backing=0.0235
+read fast total=58.1872 create=40.4018 unlink=0.0035 pack=4.0558 syncfs=0.0645 backing=14.119 alloc=5042176 calls=77/77/77/77 members=10000/10000/10000/10000 groups=77/77/77/77 alloc_ms=0.0097 scan_ms=0.006 collect_ms=3.4056 put_ms=0.4645
+delta read fast quiet -0.4097 11 4.9397/-0.079/-5.5506/-0.7404 total=-0.2417 create=0.021 unlink=-0.0001 pack=-0.4701 syncfs=0.0016 backing=0.3999
+delta read fast lean -4.5872 15 5.7532/-5.1708/-9.8318/-13.911 total=-2.7993 create=-0.5661 unlink=-0.0001 pack=0.0024 syncfs=-2.6011 backing=0.1111
+delta read fast shared -4.0445 15 2.7513/-7.5301/-9.0147/-3.8976 total=-2.4281 create=-0.2613 unlink=0 pack=-0.5582 syncfs=-2.6125 backing=0.5261
+read auto total=57.4249 create=40.522 unlink=0.0034 pack=0.0013 syncfs=4.0793 backing=12.2625 alloc=5042176 calls=84/84/87/87 members=9993/9993/9990/9990 groups=77/77/77/77 alloc_ms=0.0097 scan_ms=0.0064 collect_ms=3.5467 put_ms=0.4737
+delta read auto fast 0.1034 9 -1.1177/0.0653/5.8911/-0.8586 total=0.0598 create=0.0343 unlink=-0.0001 pack=-4.0543 syncfs=3.995 backing=0.0209
+delta read auto shared -5.6697 17 -4.9402/-6.0117/-5.5146/-5.0139 total=-3.3173 create=-0.313 unlink=0.0001 pack=-4.2402 syncfs=1.3568 backing=-0.1072
+delta read auto base -35.0425 20 -36.2115/-34.5096/-36.734/-35.1476 total=-30.7997 create=-13.9198 unlink=-0.0002 pack=-0.0002 syncfs=-15.7152 backing=-0.4473
+delta read auto bundled -4.4651 17 -0.1057/-4.4943/-3.3987/-10.4979 total=-2.7216 create=-6.0166 unlink=0.0001 pack=0 syncfs=4.0754 backing=-0.8421
+read bundled total=59.686 create=46.1957 unlink=0.0034 pack=0.0013 syncfs=0.0041 backing=12.8561 alloc=5042176
+read rc total=59.5264 create=46.5871 unlink=0.0034 pack=0.0013 syncfs=0.0042 backing=13.2382 alloc=5042176
+read ext4 total=247.825 create=109.6194 unlink=0.0035 pack=0.0015 syncfs=138.4415 backing=0.0001
+read tmpfs total=50.4872 create=50.4787 unlink=0.0038 pack=0.0014 syncfs=0.0031 backing=0
+4096 base total=198.9253 create=49.3749 unlink=0.004 pack=0.0015 syncfs=34.9211 backing=114.5024 alloc=40960000 calls=10000/10000/10000/10000
+4096 shared total=202.2937 create=50.5697 unlink=0.0037 pack=1.3721 syncfs=35.5206 backing=114.8457 alloc=40960000 calls=10000/10000/10000/10000 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0102 scan_ms=0.5813 collect_ms=0.5568 put_ms=0.1987
+delta 4096 shared base 2.0382 5 1.1933/2.2205/2.6641/1.423 total=4.1485 create=0.6651 unlink=-0.0003 pack=1.3708 syncfs=0.406 backing=0.6704
+4096 index total=198.6392 create=49.8885 unlink=0.004 pack=0.0051 syncfs=35.1901 backing=114.2276 alloc=40960000 calls=10000/10000/10000/10000 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0 scan_ms=0 collect_ms=0 put_ms=0
+delta 4096 index shared -0.9211 13 0.7659/-1.6791/-0.8838/-2.2694 total=-1.8264 create=0.0976 unlink=0.0003 pack=-1.367 syncfs=-0.1678 backing=0.0532
+4096 lean total=199.4329 create=49.854 unlink=0.0041 pack=0.005 syncfs=35.3749 backing=114.5862 alloc=40960000 calls=10000/10000/10000/10000 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0 scan_ms=0 collect_ms=0 put_ms=0
+delta 4096 lean index -0.2204 10 -0.8465/0.0624/1.7717/-1.4103 total=-0.4424 create=-0.3138 unlink=0.0001 pack=-0.0001 syncfs=0.2009 backing=-0.3994
+4096 quiet total=199.7496 create=50.0514 unlink=0.004 pack=0.0051 syncfs=35.1128 backing=114.7205 alloc=40960000 calls=10000/10000/10000/10000 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0 scan_ms=0 collect_ms=0 put_ms=0
+delta 4096 quiet index 0.7777 8 0.8046/0.7509/1.7718/0.1154 total=1.5616 create=-0.064 unlink=0 pack=-0.0001 syncfs=-0.1742 backing=-0.0891
+4096 fast total=199.3275 create=50.0738 unlink=0.0041 pack=0.005 syncfs=34.944 backing=114.5896 alloc=40960000 calls=10000/10000/10000/10000 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0 scan_ms=0 collect_ms=0 put_ms=0
+delta 4096 fast quiet -0.3163 11 0.7865/0.0415/-1.3823/-0.2977 total=-0.6387 create=0.0657 unlink=0.0001 pack=-0.0003 syncfs=-0.6444 backing=-0.0508
+delta 4096 fast lean 0.2946 9 0.0599/-0.4976/-2.9297/1.141 total=0.5902 create=0.1716 unlink=-0.0001 pack=-0.0001 syncfs=-0.4321 backing=0.1965
+delta 4096 fast shared -2.5198 15 -0.6963/-0.0473/-3.4439/-2.2971 total=-5.132 create=-0.2608 unlink=0.0002 pack=-1.3669 syncfs=-0.0214 backing=-0.1289
+4096 auto total=199.1666 create=49.7636 unlink=0.0038 pack=0.0016 syncfs=35.6217 backing=114.5429 alloc=40960000 calls=10000/10000/10000/10000 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0 scan_ms=0 collect_ms=0 put_ms=0
+delta 4096 auto fast -0.0386 10 -1.1452/0.1158/1.4679/0.1271 total=-0.0785 create=-0.0989 unlink=-0.0003 pack=-0.0034 syncfs=1.0629 backing=0.0761
+delta 4096 auto shared -1.7292 15 -0.8272/-0.4337/-3.8583/-2.1729 total=-3.5259 create=-0.1325 unlink=0 pack=-1.3706 syncfs=0.3467 backing=-2.3959
+delta 4096 auto base 0.417 8 -0.6681/0.4845/1.2569/0.0823 total=0.8303 create=0.4713 unlink=-0.0002 pack=0.0001 syncfs=0.4045 backing=0.0295
+delta 4096 auto bundled 17.0319 3 16.3935/18.7812/18.7868/-0.0403 total=28.6317 create=-5.4767 unlink=-0.0004 pack=0 syncfs=35.6175 backing=-0.7878
+4096 bundled total=169.8045 create=55.4879 unlink=0.0042 pack=0.0016 syncfs=0.0042 backing=114.6911 alloc=40960000
+4096 rc total=169.1639 create=55.1606 unlink=0.0039 pack=0.0016 syncfs=0.0044 backing=114.4485 alloc=40960000
+4096 ext4 total=242.1987 create=105.3 unlink=0.0036 pack=0.0017 syncfs=137.3215 backing=0.0001
+4096 tmpfs total=46.6991 create=46.6907 unlink=0.0038 pack=0.0015 syncfs=0.0032 backing=0
+tar base total=198.2415 create=71.446 syncfs=31.442 alloc=33263616 calls=5866/5866/5866/5866
+tar shared total=192.9175 create=69.545 syncfs=28.4385 alloc=33243136 calls=1600/1600/1600/1600 members=4337/4337/4337/4337 groups=71/71/71/71 alloc_ms=0.0103 scan_ms=0.4098 collect_ms=4.4198 put_ms=0.1355
+delta tar shared base -2.9763 15 -3.0868/-3.6322/-2.8658/0.8039 total=-5.9094 create=-3.0839 syncfs=-3.2421
+tar index total=192.6835 create=69.4082 syncfs=28.9257 alloc=33255424 calls=3129/3129/3129/3129 members=2758/2758/2758/2758 groups=21/21/21/21 alloc_ms=0.0107 scan_ms=0.0026 collect_ms=1.4706 put_ms=0.1965
+delta tar index shared -0.2048 10 0.0736/0.3374/0.4465/-1.2325 total=-0.3956 create=0.035 syncfs=0.722
+tar lean total=193.6341 create=69.5711 syncfs=28.5139 alloc=33255424 calls=3329/3329/3329/3329 members=2552/2552/2552/2552 groups=15/15/15/15 alloc_ms=0.0098 scan_ms=0.0023 collect_ms=1.0374 put_ms=0.1989
+delta tar lean index 1.8885 8 2.1414/-1.1586/2.6246/7.8139 total=3.5868 create=0.1486 syncfs=-0.3385
+tar quiet total=194.217 create=69.1564 syncfs=28.5912 alloc=33255424 calls=3129/3129/3129/3129 members=2758/2758/2758/2758 groups=21/21/21/21 alloc_ms=0.0103 scan_ms=0.0019 collect_ms=1.4688 put_ms=0.2164
+delta tar quiet index 1.0228 9 1.628/6.6272/-0.5824/-0.3306 total=1.9962 create=0.0468 syncfs=-0.1474
+tar fast total=192.9476 create=69.0429 syncfs=28.9898 alloc=33255424 calls=3329/3329/3329/3329 members=2552/2552/2552/2552 groups=15/15/15/15 alloc_ms=0.011 scan_ms=0.0021 collect_ms=1.0155 put_ms=0.1933
+delta tar fast quiet -2.2124 13 -2.7502/-13.2813/1.3905/-0.0796 total=-4.2263 create=-0.4844 syncfs=0.3829
+delta tar fast lean -1.5956 12 -2.4138/1.3403/-3.09/-7.9501 total=-3.0697 create=-0.3561 syncfs=0.3488
+delta tar fast shared 0.2086 10 -0.0965/0.5136/1.3266/-3.5807 total=0.4013 create=-0.1127 syncfs=0.8076
+tar auto total=192.6195 create=68.7467 syncfs=29.514 alloc=33263616 calls=5866/5866/5866/5866 members=0/0/0/0 groups=0/0/0/0 alloc_ms=0.0135 scan_ms=0.0026 collect_ms=0.1188 put_ms=0.2524
+delta tar auto fast -0.0257 10 -0.7377/-0.6961/1.269/1.7355 total=-0.0448 create=-0.7748 syncfs=0.0961
+delta tar auto shared 0.992 8 1.7993/1.1859/1.1313/-1.9074 total=1.8661 create=-0.5687 syncfs=0.7925
+delta tar auto base -1.5254 17 -1.2934/-2.4894/-1.5224/-1.1188 total=-3.0004 create=-2.6728 syncfs=-1.7027
+delta tar auto bundled 2.3188 7 1.7133/1.8319/3.1575/3.6362 total=4.3794 create=-6.1755 syncfs=25.8941
+tar bundled total=189.6205 create=75.1521 syncfs=3.7314 alloc=38379520
+tar rc total=190.9773 create=75.5622 syncfs=3.7988 alloc=38379520
+tar ext4 total=292.2995 create=118.3044 syncfs=174.2147
+tar tmpfs total=73.5153 create=68.1364 syncfs=2.1461
+ci base total=1687.3729 create=1553.1696 syncfs=30.3139 alloc=33402880 calls=5869/5869/5869/5869
+ci shared total=1681.3832 create=1533.4963 syncfs=27.0584 alloc=33390592 calls=1601/1601/1601/1601 members=4338/4338/4338/4338 groups=70/70/70/70 alloc_ms=0.0099 scan_ms=0.5404 collect_ms=4.5057 put_ms=0.1479
+delta ci shared base -0.1996 11 0.4004/0.423/1.6627/-2.2298 total=-3.3058 create=-10.8146 syncfs=-2.79
+ci index total=1663.1913 create=1539.0397 syncfs=28.2707 alloc=33382400 calls=3217/3217/3217/3217 members=2669/2669/2669/2669 groups=17/17/17/17 alloc_ms=0.0102 scan_ms=0.0027 collect_ms=1.4679 put_ms=0.2488
+delta ci index shared 0.1478 9 0.1814/-1.0093/0.3828/0.2315 total=2.4667 create=7.6863 syncfs=0.8722
+ci lean total=1665.3303 create=1541.6047 syncfs=27.5364 alloc=33390592 calls=3323/3323/3323/3323 members=2560/2560/2560/2560 groups=14/14/14/14 alloc_ms=0.0095 scan_ms=0.0027 collect_ms=1.1692 put_ms=0.223
+delta ci lean index -0.8019 13 -1.5062/-1.9413/-0.4621/0.2878 total=-13.5255 create=-9.6494 syncfs=-0.0184
+ci quiet total=1661.4484 create=1533.4488 syncfs=26.8628 alloc=33382400 calls=3217/3217/3217/3217 members=2669/2669/2669/2669 groups=17/17/17/17 alloc_ms=0.0104 scan_ms=0.0027 collect_ms=1.4691 put_ms=0.2481
+delta ci quiet index -0.3535 10 -1.1662/-1.6142/-1.0135/2.4875 total=-5.4789 create=-17.1787 syncfs=-1.2381
+ci fast total=1672.5 create=1540.164 syncfs=27.1336 alloc=33392640 calls=3323/3323/3323/3323 members=2560/2560/2560/2560 groups=14/14/14/14 alloc_ms=0.0099 scan_ms=0.0029 collect_ms=1.2368 put_ms=0.2257
+delta ci fast quiet -0.5519 13 -0.1819/-0.5851/-0.3045/-1.6251 total=-8.8681 create=-7.6036 syncfs=0.472
+delta ci fast lean -0.3012 11 0.0704/-0.1855/-0.868/-0.4169 total=-5.0152 create=-6.5438 syncfs=-0.2743
+delta ci fast shared 0.3928 8 0.8021/-0.1119/0.4893/0.2963 total=6.4466 create=6.992 syncfs=0.0081
+ci auto total=1654.6378 create=1512.6958 syncfs=26.963 alloc=33394688 calls=4493/4479/4459/4471 members=1383/1397/1417/1406 groups=7/7/7/8 alloc_ms=0.0124 scan_ms=0.0028 collect_ms=0.7125 put_ms=0.2483
+delta ci auto fast 0.0315 10 -1.6277/-0.8264/1.5503/0.8895 total=0.7877 create=-10.7279 syncfs=0.1424
+delta ci auto shared -0.4938 13 -0.8309/-2.0962/-0.0967/-0.5084 total=-8.4313 create=-2.7711 syncfs=0.0498
+delta ci auto base -0.5462 13 -0.4415/-1.682/1.2232/-1.0618 total=-9.4271 create=-8.7669 syncfs=-2.5922
+delta ci auto bundled -0.1802 11 0.4232/-0.2916/-1.2317/-0.5077 total=-3.0029 create=-13.5269 syncfs=24.9187
+ci bundled total=1670.0484 create=1533.5761 syncfs=2.2165 alloc=38436864
+ci rc total=1680.9053 create=1558.4557 syncfs=2.1738 alloc=38414336
+ci ext4 total=1716.5128 create=1535.5161 syncfs=178.2282
+ci tmpfs total=1534.8282 create=1529.1007 syncfs=2.1091
