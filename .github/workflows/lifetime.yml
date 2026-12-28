@@ -50,9 +50,13 @@ jobs:
           cp "rc/$src/rustfs_probe.ko" rc.ko
           fix=a1fad82a8be37190015c664036495bae7c8bef20
           git fetch --depth=1 origin "$fix"
-          for v in base pipe; do
-            git restore --source="$fix" -- "$src"
-            if [[ $v == pipe ]]; then bash experiments/io-round/pipe.sh; fi
+          candidate=1ac18f2f00bd916298a129d0e6a1a81ec087be11
+          git fetch --depth=2 origin "$candidate"
+          for v in base drop pipe; do
+            rev=$fix
+            if [[ $v == drop ]]; then rev="$candidate^"; fi
+            if [[ $v == pipe ]]; then rev=$candidate; fi
+            git restore --source="$rev" -- "$src"
             make -C "$src" clean >/dev/null
             make -C "$src" RUST_TARGET="$target" >/dev/null
             cp "$src/tmpdskfs.ko" "$v.ko"
@@ -74,6 +78,7 @@ jobs:
           export PATH="$(dirname "$(rustup which cargo)"):$PATH"
           bash experiments/io-round/ci-prepare.sh "$RUNNER_TEMP"
           sudo env PATH="$RUNNER_TEMP/tools/node_modules/.bin:$PATH" CI=false node experiments/io-round/lifetime.mjs "$RUNNER_TEMP"
+          sudo env RUST_TARGET="$target" PATH="$PATH" HOME="$HOME" bash "$src/run.sh" "$PWD/regression"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
